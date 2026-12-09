@@ -1,0 +1,77 @@
+---
+{
+  "title": "Git 配置",
+  "slug": "git-config",
+  "type": "series",
+  "date": "2022-08-13",
+  "summary": "Git 配置文件、别名与常用设置。",
+  "tags": [
+    "工具",
+    "Git"
+  ],
+  "series": "workbench",
+  "chapter": 5,
+  "section": "Git",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h2>Git配置文件常用配置</h2>
+<pre><code class="language-bash">root% vi ~/.gitconfig
+</code></pre>
+<p>配置文件内容如下</p>
+<pre><code class="language-bash">[user]
+    name = your_name
+    email = your_email
+[alias]
+    ci = commit -m
+    co = checkout
+    st = status
+    br = branch
+    wc = whatchanged
+    df = diff
+    pom = push origin master
+    unstage = reset HEAD
+    last = log -1 HEAD
+    sl = shortlog -s
+    lg = log -p
+    gl = log --all --graph --pretty=format:'%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%cr) %C(bold blue)&lt;%an&gt;%Creset' --abbrev-commit --date=relative
+    praise = blame
+[core]
+    autocrlf = input
+    quotepath = false
+    ignorecase = false
+    pager = diff-so-fancy | less --tabs=4 -RFX
+    whitespace = trailing-space,space-before-tab,indent-with-non-tab
+    editor = /usr/bin/vim
+[merge]
+    ff = false
+[pull]
+    rebase = false
+[push]
+    default = matching
+[color]
+    status = auto
+    branch = auto
+    diff = auto
+    ui = true
+    pager = true
+[color &quot;branch&quot;]
+    current = green reverse
+    local = yellow
+    remote = red
+[color &quot;diff&quot;]
+    meta = yellow bold
+    frag = magenta bold
+    old = red bold
+    new = green bold
+[color &quot;status&quot;]
+    added = yellow bold
+    changed = red bold
+    untracked = white bold
+[color &quot;diff-highlight&quot;]
+    oldNormal = red bold
+    oldHighlight = red bold 52
+    newNormal = green bold
+    newHighlight = green bold 22
+</code></pre>

@@ -1,0 +1,82 @@
+---
+{
+  "title": "Nginx 反向代理配置",
+  "slug": "docker-nginx",
+  "type": "series",
+  "date": "2022-08-13",
+  "summary": "为 Harbor 配置 Nginx 反向代理的示例。",
+  "tags": [
+    "云原生",
+    "Docker"
+  ],
+  "series": "cloud-native",
+  "chapter": 7,
+  "section": "Docker",
+  "visibility": "public",
+  "listed": true
+}
+---
+<p class="lead">Nginx反向代理</p>
+<p>以下是Harbor反向代理的简单配置，下面是将配置放在了/etc/nginx/nginx.conf里面</p>
+<pre><code>  user nginx;
+  worker_processes 1;
+
+  error_log /var/log/nginx/error.log warn;
+
+  pid /var/run/nginx.pid;
+
+  events {
+      worker_connections 1024;
+  }
+
+  http {
+    upstream hub {
+      server 106.54.22.232:80;
+    }
+
+    access_log  /var/log/nginx/access.log;
+
+    client_max_body_size 500m;
+
+
+    server {
+      listen 443 ssl;   #SSL协议访问端口号为443。此处如未添加ssl，可能会造成Nginx无法启动。
+      server_name www.seepre.com;  #将localhost修改为您证书绑定的域名，例如：www.example.com。
+      root html;
+      index index.html index.htm;
+      ssl_certificate cert/ssl.pem;   #将domain name.pem替换成您证书的文件名。
+      ssl_certificate_key cert/ssl.key;   #将domain name.key替换成您证书的密钥文件名。
+      ssl_session_timeout 5m;
+      ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4;  #使用此加密套件。
+      ssl_protocols TLSv1 TLSv1.1 TLSv1.2;   #使用该协议进行配置。
+      ssl_prefer_server_ciphers on;
+
+      location / {
+        proxy_pass http://hub;
+        root html;
+        index index.html index.htm;
+      }
+    }
+
+    server {
+      listen 80;
+      server_name www.seepre.com;   #将localhost修改为您证书绑定的域名，例如：www.example.com。
+      rewrite ^(.*)$ https://$host$1 permanent;   #将所有http请求通过rewrite重定向到https。
+      location / {
+        index index.html index.htm;
+      }
+    }
+  }  
+</code></pre>
+<p>通过脚本的方式启动Nginx</p>
+<pre><code>#!/bin/bash
+docker stop nginx
+docker rm nginx
+docker run -idt --net=host --name nginx -v /etc/nginx/nginx.conf:/etc/nginx/nginx.conf nginx:1.13.12
+</code></pre>
+<p>在harbor新建一个项目hub
+然后在本地找一个镜像打一上tag
+docker tag nginx:1.13.12 harbor.seepre.com/hub/nginx:1.13.12</p>
+<p>遇到以下错误
+error parsing HTTP 413 response body: invalid character '&lt;' looking for beginning of value: "&lt;html&gt;\r\n&lt;head&gt;&lt;title&gt;413 Request Entity Too Large&lt;/title&gt;&lt;/head&gt;\r\n&lt;body&gt;\r\n&lt;center&gt;&lt;/center&gt;\r\n<hr>&lt;center&gt;nginx/1.19.1&lt;/center&gt;\r\n&lt;/body&gt;\r\n&lt;/html&gt;\r\n"</p>
+<p>设置nginx配置client_max_body_size 200 M </p>

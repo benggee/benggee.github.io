@@ -1,0 +1,56 @@
+---
+{
+  "title": "内核安装与升级",
+  "slug": "linux-kernel",
+  "type": "series",
+  "date": "2020-12-05",
+  "summary": "通过 RPM 或源码编译升级 Linux 内核。",
+  "tags": [
+    "Linux"
+  ],
+  "series": "linux",
+  "chapter": 4,
+  "section": "基础",
+  "visibility": "public",
+  "listed": true
+}
+---
+<p>查看内核版本</p>
+<pre><code class="language-shell"># uname -r 
+</code></pre>
+<p>升级内核版本</p>
+<pre><code class="language-shell"># yum install kernel-3.10.0 
+</code></pre>
+<p>升级已安装的其它软件包和补丁</p>
+<pre><code class="language-shell"># yum update
+</code></pre>
+<h2>源代码编译安装内核</h2>
+<h3>安装依赖</h3>
+<pre><code class="language-shell"># yum install gcc gcc-c++ make ncurses-devel openssl-devel elfutils-libelf-devel
+</code></pre>
+<p>小技巧</p>
+<pre><code class="language-shell"># yum install epel-release -y  // 扩展centos 的软件仓库
+</code></pre>
+<h3>下载并解压内核</h3>
+<p>https://www.kernel.org</p>
+<pre><code class="language-shell"># tar xvf linux-5.1.10.tar.xz -C /usr/src/kernels
+</code></pre>
+<h3>配置内核编译参数</h3>
+<pre><code class="language-shell"># cd /usr/src/kernels/linux-5.1.10/
+// menuconfig 是菜单式的配置
+// allyesconfig 有的功能全都配置上
+// allnoconfig 最小内核，这种是有可能启动不了的
+# make menuconfig/allyesconfig/allnoconfig
+</code></pre>
+<p>除了自己make一个配置文件，还可以使用已有的配置文件</p>
+<pre><code class="language-shell"># cp /boot/config-kernelversion.platform /usr/src/kernels/linux-5.1.10/.config
+</code></pre>
+<p>查看cpu信息</p>
+<pre><code class="language-shell"># lscpu
+// -j2 是根据lscpu里的信息来设置的
+# make -j2 all  // all表示所有的都要安装
+</code></pre>
+<h3>安装内核</h3>
+<pre><code class="language-shell"># make modules_install
+# make install
+</code></pre>

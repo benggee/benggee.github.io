@@ -1,70 +1,329 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-base="/">
 <head>
-  <meta charset="UTF-8">
-  <title>程序员班吉 - 程序员的知识库</title>
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
-  <meta name="description" content="程序员班吉 - 一个面向程序员的个人知识库，涵盖数据结构算法、网络协议、Linux、编程语言、云原生、中间件等核心技术领域">
-  <meta name="keywords" content="程序员,知识库,编程,开发,学习,技术文档,Golang,Python,Linux,Kubernetes,Docker">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-  <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>程序员班吉 · BENGGEE</title>
+  <meta name="description" content="程序员班吉的个人知识库：数据结构、网络、Linux、编程语言、中间件与云原生，以及日常开发工具。" />
+  <link rel="canonical" href="https://benggee.github.io/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="程序员班吉 — 我懂你的温柔，你不懂我的二进制。" />
+  <meta property="og:description" content="程序员班吉的个人知识库：数据结构、网络、Linux、编程语言、中间件与云原生，以及日常开发工具。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="程序员班吉 — 我懂你的温柔，你不懂我的二进制。" />
+  <meta name="twitter:description" content="程序员班吉的个人知识库：数据结构、网络、Linux、编程语言、中间件与云原生，以及日常开发工具。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  
 </head>
-<body>
-  <div id="app"></div>
-  <script>
-    window.$docsify = {
-      name: '程序员班吉',
-      repo: '',
-      loadSidebar: true,
-      logo: '/_media/benggee.png',
-      maxLevel: 4,
-      subMaxLevel: 3,
-      search: {
-        maxAge: 86400000,
-        paths: 'auto',
-        placeholder: '搜索',
-        noData: '没有找到结果',
-        depth: 6
-      },
-      copyCode: {
-        buttonText: '复制',
-        errorText: '错误',
-        successText: '已复制'
-      },
-      pagination: {
-        previousText: '上一页',
-        nextText: '下一页'
-      },
-      plugins: [
-   		 function(hook, vm) {
-      		var footer = [
-        		'<hr/>',
-        		'<footer style="text-align:center;color:#999;font-size:14px;padding:20px 0;">',
-        		'<p><a href="https://benggee.com" style="color:#999;text-decoration:none;">程序员班吉</a> &copy; 2025</p>',
-        		'<p>Proudly published with <a href="https://github.com/docsifyjs/docsify" target="_blank" style="color:#42b983;">docsify</a></p>',
-        		'<p style="font-size:12px;margin-top:10px;">',
-        		'<a href="https://beian.miit.gov.cn/" target="_blank" style="color:#999;text-decoration:none;">鄂ICP备20001545号-2</a>',
-        		' | ',
-        		'<img src="_media/gongan.png" style="width:14px;vertical-align:middle;margin-right:4px;"/>',
-        		'<a target="_blank" href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=51010602001781" style="color:#999;text-decoration:none;">川公网安备 51010602001781号</a>',
-        		'</p>',
-        		'</footer>'
-      		].join('');
+<body class="page-home">
+  <a class="skip-link" href="#main">跳到正文</a>
+  
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/" class="is-active" aria-current="page">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+      <section class="hero">
+        <div class="hero-grid">
+          <div class="hero-main">
+            <p class="eyebrow"><span class="eyebrow-line"></span>Knowledge Base · Since 2020</p>
+            <h1 class="hero-title">把零散的知识，<br />整理成一张网。</h1>
+            <p class="lede hero-lede">这是程序员班吉的个人知识库。整理数据结构、网络、Linux、编程语言、中间件与云原生，也记录日常开发中用得上的工具和经验。没有信息流，只有可以慢慢查、慢慢读的页面。</p>
+            <div class="hero-actions">
+              <a class="button button--primary" href="/notes/">开始阅读 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+              <a class="text-link" href="/series/">浏览系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+            </div>
+            <p class="hero-meta">66 篇文字 · 6 个系列 · 最近更新 2026.03.03</p>
+          </div>
+          <aside class="hero-side" aria-label="正在连载">
+    <div class="hero-side__top">
+      <span class="mono-label">NOW SERIALIZING</span>
+      <span class="hero-side__status"><i></i>已完结</span>
+    </div>
+    <a class="hero-side__title" href="/series/network/">网络与协议</a>
+    <p class="hero-side__desc">从 TCP/IP 到抓包分析：网络工具、协议细节与排障笔记。</p>
+    <div class="hero-side__foot">
+      <span>第 3 章 · 2022 年 8 月</span>
+      <span class="hero-side__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+    </div>
+    <a class="hero-side__cover" href="/series/network/" aria-label="阅读系列：网络与协议"></a>
+  </aside>
+        </div>
+      </section>
 
-      		hook.afterEach(function(html) {
-        		return html + footer;
-      		});
-    	 }
-  	  ]
-	};
-  </script>
-  <!-- Docsify v4 -->
-  <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
-  <!-- Search Plugin -->
-  <script src="//cdn.jsdelivr.net/npm/docsify@4/lib/plugins/search.min.js"></script>
-  <!-- Copy Code Plugin -->
-  <script src="//cdn.jsdelivr.net/npm/docsify-copy-code@2"></script>
-  <!-- Pagination Plugin -->
-  <script src="//cdn.jsdelivr.net/npm/docsify-pagination@2/dist/docsify-pagination.min.js"></script>
+      <section class="home-section">
+        <div class="section-head">
+  <div>
+    <p class="eyebrow eyebrow-small"><span class="eyebrow-line"></span>Recent</p>
+    <h2>最近更新</h2>
+  </div>
+  <a class="text-link" href="/notes/">全部笔记 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+</div>
+        <ol class="post-list"><li class="post-row" data-post-item data-tags="compilers programming" data-type="note">
+  <time class="post-row__date" datetime="2026-03-03">
+    <span class="post-row__year">2026</span>
+    <span class="post-row__md">03.03</span>
+  </time>
+  <div class="post-row__body">
+    <p class="post-row__kicker">笔记</p>
+    <h3 class="post-row__title"><a href="/posts/compilers.html">编译原理</a></h3>
+    <p class="post-row__summary">编译器的核心流程：词法、语法、语义、优化与目标代码生成。</p>
+    
+  </div>
+  <span class="post-row__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+</li><li class="post-row" data-post-item data-tags="cloud-native config-management" data-type="series">
+  <time class="post-row__date" datetime="2026-03-03">
+    <span class="post-row__year">2026</span>
+    <span class="post-row__md">03.03</span>
+  </time>
+  <div class="post-row__body">
+    <p class="post-row__kicker">系列 · 第 10 章 · 云原生</p>
+    <h3 class="post-row__title"><a href="/posts/conf.html">配置管理</a></h3>
+    <p class="post-row__summary">分布式配置中心的选型与 Apollo 索引。</p>
+    
+  </div>
+  <span class="post-row__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+</li><li class="post-row" data-post-item data-tags="embedded hardware" data-type="note">
+  <time class="post-row__date" datetime="2026-03-03">
+    <span class="post-row__year">2026</span>
+    <span class="post-row__md">03.03</span>
+  </time>
+  <div class="post-row__body">
+    <p class="post-row__kicker">笔记</p>
+    <h3 class="post-row__title"><a href="/posts/embedded.html">嵌入式与单片机</a></h3>
+    <p class="post-row__summary">嵌入式开发与单片机学习路线，从 51、STM32 到嵌入式 Linux。</p>
+    
+  </div>
+  <span class="post-row__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+</li><li class="post-row" data-post-item data-tags="design-patterns design" data-type="note">
+  <time class="post-row__date" datetime="2026-03-03">
+    <span class="post-row__year">2026</span>
+    <span class="post-row__md">03.03</span>
+  </time>
+  <div class="post-row__body">
+    <p class="post-row__kicker">笔记</p>
+    <h3 class="post-row__title"><a href="/posts/design-pattern.html">设计模式</a></h3>
+    <p class="post-row__summary">常见设计模式的分类与索引：创建型、结构型与行为型。</p>
+    
+  </div>
+  <span class="post-row__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+</li><li class="post-row" data-post-item data-tags="programming cpp" data-type="series">
+  <time class="post-row__date" datetime="2026-03-03">
+    <span class="post-row__year">2026</span>
+    <span class="post-row__md">03.03</span>
+  </time>
+  <div class="post-row__body">
+    <p class="post-row__kicker">系列 · 第 11 章 · 编程语言</p>
+    <h3 class="post-row__title"><a href="/posts/cpp.html">C/C++ 编程语言</a></h3>
+    <p class="post-row__summary">C/C++ 的学习路径：内存、对象、STL 与现代 C++。</p>
+    
+  </div>
+  <span class="post-row__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+</li></ol>
+      </section>
+
+      <section class="home-section home-series">
+        <div class="section-head">
+  <div>
+    <p class="eyebrow eyebrow-small"><span class="eyebrow-line"></span>Series</p>
+    <h2>系列</h2>
+  </div>
+  <a class="text-link" href="/series/">全部系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+</div>
+        <div class="series-grid"><article class="series-card">
+  <div class="series-card__top">
+    <span class="series-card__index">SERIES 01</span>
+    <span class="series-status is-complete"><i></i>已完结</span>
+  </div>
+  <h3 class="series-card__title"><a href="/series/network/">网络与协议</a></h3>
+  <p class="series-card__desc">从 TCP/IP 到抓包分析：网络工具、协议细节与排障笔记。</p>
+  <div class="series-card__tags"><a href="/tags/network/">#网络</a><a href="/tags/network-protocol/">#网络协议</a><a href="/tags/packet-capture/">#抓包</a></div>
+  <div class="series-card__foot">
+    <span>3 章</span>
+    <span class="series-card__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span>更新至 2022.08.14</span>
+    <span class="series-card__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+  </div>
+  <a class="series-card__cover-link" href="/series/network/" aria-label="阅读系列：网络与协议"></a>
+</article><article class="series-card">
+  <div class="series-card__top">
+    <span class="series-card__index">SERIES 02</span>
+    <span class="series-status is-complete"><i></i>已完结</span>
+  </div>
+  <h3 class="series-card__title"><a href="/series/linux/">Linux</a></h3>
+  <p class="series-card__desc">系统管理、Shell 编程、性能优化与日常排障的长期笔记。</p>
+  <div class="series-card__tags"><a href="/tags/linux/">#Linux</a><a href="/tags/shell/">#Shell</a><a href="/tags/performance/">#性能优化</a></div>
+  <div class="series-card__foot">
+    <span>16 章</span>
+    <span class="series-card__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span>更新至 2021.07.01</span>
+    <span class="series-card__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+  </div>
+  <a class="series-card__cover-link" href="/series/linux/" aria-label="阅读系列：Linux"></a>
+</article><article class="series-card">
+  <div class="series-card__top">
+    <span class="series-card__index">SERIES 03</span>
+    <span class="series-status is-complete"><i></i>已完结</span>
+  </div>
+  <h3 class="series-card__title"><a href="/series/programming/">编程语言</a></h3>
+  <p class="series-card__desc">Golang、Python、C/C++、Rust、Java 的语言笔记与工程实践。</p>
+  <div class="series-card__tags"><a href="/tags/programming/">#编程语言</a><a href="/tags/python/">#Python</a><a href="/tags/golang/">#Golang</a></div>
+  <div class="series-card__foot">
+    <span>14 章</span>
+    <span class="series-card__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span>更新至 2022.08.13</span>
+    <span class="series-card__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+  </div>
+  <a class="series-card__cover-link" href="/series/programming/" aria-label="阅读系列：编程语言"></a>
+</article><article class="series-card">
+  <div class="series-card__top">
+    <span class="series-card__index">SERIES 04</span>
+    <span class="series-status is-complete"><i></i>已完结</span>
+  </div>
+  <h3 class="series-card__title"><a href="/series/middleware/">中间件</a></h3>
+  <p class="series-card__desc">MySQL、Redis、Kafka、Etcd 的安装、配置与常见问题。</p>
+  <div class="series-card__tags"><a href="/tags/middleware/">#中间件</a><a href="/tags/mysql/">#MySQL</a><a href="/tags/redis/">#Redis</a></div>
+  <div class="series-card__foot">
+    <span>7 章</span>
+    <span class="series-card__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span>更新至 2022.08.13</span>
+    <span class="series-card__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+  </div>
+  <a class="series-card__cover-link" href="/series/middleware/" aria-label="阅读系列：中间件"></a>
+</article><article class="series-card">
+  <div class="series-card__top">
+    <span class="series-card__index">SERIES 05</span>
+    <span class="series-status is-complete"><i></i>已完结</span>
+  </div>
+  <h3 class="series-card__title"><a href="/series/cloud-native/">云原生</a></h3>
+  <p class="series-card__desc">Kubernetes、Docker、gRPC、配置管理与 go-zero 的实践记录。</p>
+  <div class="series-card__tags"><a href="/tags/cloud-native/">#云原生</a><a href="/tags/kubernetes/">#Kubernetes</a><a href="/tags/docker/">#Docker</a></div>
+  <div class="series-card__foot">
+    <span>12 章</span>
+    <span class="series-card__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span>更新至 2026.03.03</span>
+    <span class="series-card__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+  </div>
+  <a class="series-card__cover-link" href="/series/cloud-native/" aria-label="阅读系列：云原生"></a>
+</article><article class="series-card">
+  <div class="series-card__top">
+    <span class="series-card__index">SERIES 06</span>
+    <span class="series-status is-complete"><i></i>已完结</span>
+  </div>
+  <h3 class="series-card__title"><a href="/series/workbench/">程序员工作台</a></h3>
+  <p class="series-card__desc">Vim、Git、Mac、GDB 与字符编码：每天都会用到的工具。</p>
+  <div class="series-card__tags"><a href="/tags/tools/">#工具</a><a href="/tags/vim/">#Vim</a><a href="/tags/git/">#Git</a></div>
+  <div class="series-card__foot">
+    <span>9 章</span>
+    <span class="series-card__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+    <span>更新至 2022.08.14</span>
+    <span class="series-card__arrow" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg></span>
+  </div>
+  <a class="series-card__cover-link" href="/series/workbench/" aria-label="阅读系列：程序员工作台"></a>
+</article></div>
+      </section>
+
+      <section class="home-about">
+        <div class="home-about__label">
+          <p class="eyebrow eyebrow-small"><span class="eyebrow-line"></span>About</p>
+          <span class="home-about__number">01</span>
+        </div>
+        <div class="home-about__body">
+          <h2>班吉，写代码，也整理知识。</h2>
+          <p>程序员班吉。写代码，也整理知识。相信把复杂的东西讲清楚，是一种长期的手艺。</p>
+          <a class="text-link" href="/about.html">关于我 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
 </body>
 </html>

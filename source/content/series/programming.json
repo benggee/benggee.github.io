@@ -1,0 +1,17 @@
+{
+  "slug": "programming",
+  "title": "编程语言",
+  "description": "Golang、Python、C/C++、Rust、Java 的语言笔记与工程实践。",
+  "visibility": "public",
+  "status": "complete",
+  "startDate": "2021-01-03",
+  "tags": [
+    "编程语言",
+    "Python",
+    "Golang",
+    "Java",
+    "C/C++",
+    "Rust"
+  ],
+  "order": 4
+}

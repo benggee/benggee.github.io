@@ -1,0 +1,171 @@
+---
+{
+  "title": "Python 迭代器与生成器",
+  "slug": "python-iterator",
+  "type": "series",
+  "date": "2021-01-03",
+  "summary": "Python 迭代器协议、生成器与惰性求值。",
+  "tags": [
+    "编程语言",
+    "Python"
+  ],
+  "series": "programming",
+  "chapter": 9,
+  "section": "Python",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h2>1. 迭代器</h2>
+<h3>1.1. 什么是迭代器？</h3>
+<p>迭代器协议是访问集合内元素的一种方式，用来遍历数据，和以下标方式访问不一样，迭代器是不能返回的，迭代器提供了一种惰性访问数据的方式，来看下面的代码：</p>
+<pre><code class="language-python">from collections.abc import Iterable,Iterator
+a = [1,2]
+iter_rator = iter(a)  # 这是一个迭代器
+print(isinstance(a,Iterable))
+print(isinstance(iter_rator, Iterator))
+</code></pre>
+<h3>1.2. 迭代对象和迭代方法</h3>
+<p>Iterable表示可迭代类型的对象，Iterator表示一个迭代对象，他们是有很大区别的。通常我们说的可以迭代对象，比如list，set， tugle 都是一种可迭代的类型，并不是一个迭代器。这些对象都实现了__iter__方法，可以认为是可迭代的对象。迭代器是实现了__next__方法的。</p>
+<h3>1.3. 自定义迭代器</h3>
+<pre><code class="language-python">from collections.abc import Iterator
+class Company:
+    def __init__(self,employee_list):
+        self.employee = employee_list
+    # 这里实现__iter__方法，在调用iter()函数的的时候返回一个迭代器对象
+    def __iter__(self):
+        return MyIterator(self.employee)
+
+# 实现迭代器 继承Iterator对象
+class MyIterator(Iterator):
+    def __init__(self,employee_list):
+        self.iter_list = employee_list
+        self.index = 0
+
+    def __next__(self):
+        try:
+            item = self.iter_list[self.index]
+        except IndexError:
+            raise StopIteration # 这个地方很关键，当取不到元素的时候抛出一个StopIteration异常
+        self.index += 1
+        return item
+if __name__ == &quot;__main__&quot;:
+    company = Company([&quot;tom&quot;, &quot;bob&quot;, &quot;jane&quot;])
+    my_itor = iter(company)
+    for item in my_itor:
+        print(item)
+</code></pre>
+<h2>2. 生成器</h2>
+<h3>2.1. 生成器函数</h3>
+<p>带有yield关键字的函数叫做生成器函数</p>
+<pre><code class="language-python">def gen_func():
+    yield 1
+</code></pre>
+<p>生成器函数返回的是一个生成器对象，可以对其进行遍历，如下：</p>
+<pre><code class="language-python">def gen_func():
+    yield 1
+    yield 2
+    yield 3
+
+yield_obj = gen_func()
+for ob in yield_obj:
+    print(ob)
+# 返回结果如下：
+1
+2
+3
+</code></pre>
+<p>下面来看一个具体例子，我们用yield来生成斐波那契数列</p>
+<pre><code class="language-python">def gen_fib(index):
+    n,a,b = 0,0,1
+    while n&lt;index:
+        yield b
+        a,b = b, a+b
+        n += 1
+
+for data in gen_fib(10):
+    print(data)
+</code></pre>
+<h3>2.2. 生成器的工作原理</h3>
+<p>python.exe会用一个叫做PyEval_EvalFramEx(c函数)去执行foo函数，首先会创建一个栈帧（stack frame) 所有的栈帧都是分配在堆内存上的，这就决定了栈帧可以独立于调用者存在，让生成器成为了可能。</p>
+<p>python的dis库提供了一个方法可以查看对象的字节码，如下：</p>
+<pre><code class="language-python">def gen_func():
+    yield 1
+    name = &quot;bobby&quot;
+    yield 2
+    age = 20
+    return &quot;heads&quot;
+
+gen = gen_func()
+print(dis.dis(gen))
+</code></pre>
+<p>最终结果：</p>
+<p><img alt="img" src="files/python-iterator/inline-1.jpg" /></p>
+<h3>2.3. 通过UserList来看生成器的应用</h3>
+<p>通常我们使用的list是通过C语言来写的，看不到源码，但是python为我们实现了一个list，叫UserList,我们可以通过查看源来看理解其中的原理</p>
+<p>from collections import UserList</p>
+<pre><code class="language-python">class UserList(MutableSequence[_T]):
+    def __init__(self, initlist: Optional[Iterable[_T]] = ...) -&gt; None: ...
+    def __lt__(self, other: object) -&gt; bool: ...
+    def __le__(self, other: object) -&gt; bool: ...
+    def __gt__(self, other: object) -&gt; bool: ...
+    def __ge__(self, other: object) -&gt; bool: ...
+    def __contains__(self, item: object) -&gt; bool: ...
+    def __len__(self) -&gt; int: ...
+    @overload
+    def __getitem__(self, i: int) -&gt; _T: ...
+    @overload
+    def __getitem__(self, i: slice) -&gt; MutableSequence[_T]: ...
+    @overload
+    def __setitem__(self, i: int, o: _T) -&gt; None: ...
+    @overload
+    def __setitem__(self, i: slice, o: Iterable[_T]) -&gt; None: ...
+    def __delitem__(self, i: Union[int, slice]) -&gt; None: ...
+    def __add__(self: _UserListT, other: Iterable[_T]) -&gt; _UserListT: ...
+    def __iadd__(self: _UserListT, other: Iterable[_T]) -&gt; _UserListT: ...
+    def __mul__(self: _UserListT, n: int) -&gt; _UserListT: ...
+    def __imul__(self: _UserListT, n: int) -&gt; _UserListT: ...
+    def append(self, item: _T) -&gt; None: ...
+    def insert(self, i: int, item: _T) -&gt; None: ...
+    def pop(self, i: int = ...) -&gt; _T: ...
+    def remove(self, item: _T) -&gt; None: ...
+    def clear(self) -&gt; None: ...
+    def copy(self: _UserListT) -&gt; _UserListT: ...
+    def count(self, item: _T) -&gt; int: ...
+    def index(self, item: _T, *args: Any) -&gt; int: ...
+    def reverse(self) -&gt; None: ...
+    def sort(self, *args: Any, **kwds: Any) -&gt; None: ...
+    def extend(self, other: Iterable[_T]) -&gt; None: ...
+
+_UserStringT = TypeVar('_UserStringT', bound=UserString)
+</code></pre>
+<p>UserList继承了MutableSequence，而MutableSequence又继承了Sequence，在Sequence里面我们可以看到基实现了了__Iter__</p>
+<pre><code class="language-python">def __iter__(self):
+    i = 0
+    try:
+        while True:
+            v = self[i]
+            yield v
+            i += 1
+    except IndexError:
+        return
+</code></pre>
+<h3>2.4. 生成器实现大文件读取</h3>
+<pre><code class="language-python">#500G, 特殊 一行
+def myreadlines(f, newline):
+  buf = &quot;&quot;
+  while True:
+    while newline in buf:
+      pos = buf.index(newline)
+      yield buf[:pos]
+      buf = buf[pos + len(newline):]
+    chunk = f.read(4096)
+    if not chunk:
+      #说明已经读到了文件结尾
+      yield buf
+      break
+    buf += chunk
+with open(&quot;input.txt&quot;) as f:
+    for line in myreadlines(f, &quot;{|}&quot;):
+        print (line)
+</code></pre>

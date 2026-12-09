@@ -1,0 +1,56 @@
+---
+{
+  "title": "创建 Python 模块",
+  "slug": "python-module",
+  "type": "series",
+  "date": "2022-08-13",
+  "summary": "创建、打包和发布一个 Python 模块。",
+  "tags": [
+    "编程语言",
+    "Python"
+  ],
+  "series": "programming",
+  "chapter": 10,
+  "section": "Python",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h2>一、创建一个文件夹</h2>
+<p>/test</p>
+<h2>二、将自己的python文件复制到文件夹</h2>
+<p>/test/list.py</p>
+<h2>三、创建setup.py文件加入以下内容</h2>
+<pre><code class="language-python">from  distutils.core  import  setup
+setup(
+    name               = 'test',
+    version            = '1.0.0',
+    py_modules         = ['test'],                
+    author             = 'heads',
+    author_email       = 'seepre@seepre.com',
+    url                = 'www.seepre.com',
+    description        = 'test  list',
+)
+</code></pre>
+<h2>四、构建发布文件</h2>
+<pre><code class="language-shell">&gt;  python3  setup.py  sdist
+</code></pre>
+<h2>五、将发布包安装在本地Python副本中</h2>
+<pre><code class="language-shell">&gt;  python3  setup.py  install
+</code></pre>
+<h2>六、导入并使用</h2>
+<p>import  test </p>
+<p>... ...</p>
+<p><strong>注意：</strong></p>
+<p>一、这里的test是一个命名空间在使用test中的函数的时候应该使用 test.fun()来限定</p>
+<p>二、如果想直接使用，可以在导入的时候使用  from test  import fun   但是如果当前命名空间有一个名叫fun的函数会被覆盖</p>
+<p>最后，可以将代码发布到PyPI网站</p>
+<p>http://pypi.python.org   注册一个帐号</p>
+<p>然后  </p>
+<pre><code class="language-shell">&gt; python3  setup.py  register
+</code></pre>
+<p>输入用户名密码</p>
+<p>发布</p>
+<pre><code class="language-shell">&gt; python3  setup.py  sdist  upload
+</code></pre>
+<p>如果要更新版本 则修改setup.py文件里的version  然后  python3 setup.py sdist upload</p>

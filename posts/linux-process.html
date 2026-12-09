@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>进程管理 · 程序员班吉</title>
+  <meta name="description" content="进程查看、控制、优先级与常用监控命令。" />
+  <link rel="canonical" href="https://benggee.github.io/posts/linux-process.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="进程管理" />
+  <meta property="og:description" content="进程查看、控制、优先级与常用监控命令。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/posts/linux-process.html" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  <meta property="article:published_time" content="2020-12-06" />
+    <meta property="article:modified_time" content="2020-12-06" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="进程管理" />
+  <meta name="twitter:description" content="进程查看、控制、优先级与常用监控命令。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"进程管理","description":"进程查看、控制、优先级与常用监控命令。","datePublished":"2020-12-06","dateModified":"2020-12-06","author":{"@type":"Person","name":"班吉"},"publisher":{"@type":"Organization","name":"程序员班吉"},"inLanguage":"zh-CN","articleSection":["Linux"],"mainEntityOfPage":"https://benggee.github.io/posts/linux-process.html"}</script>
+</head>
+<body class="page-post page-chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/" class="is-active" aria-current="page">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+    <details class="mobile-toc">
+    <summary>
+      <span>系列目录 · 第 5 / 16 章</span>
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="mobile-toc__body">
+      <div class="mobile-series">
+        <a class="mobile-series__title" href="/series/linux/">Linux</a>
+        <ol class="rail-chapters">
+          <li class="rail-chapters__group"><span>基础</span></li><li class=""><a href="/posts/linux-network.html"><span class="rail-chapters__num">01</span><span class="rail-chapters__title">Linux 网络配置与查看</span></a></li><li class=""><a href="/posts/linux-shell.html"><span class="rail-chapters__num">02</span><span class="rail-chapters__title">Linux Shell 编程</span></a></li><li class=""><a href="/posts/linux-packages.html"><span class="rail-chapters__num">03</span><span class="rail-chapters__title">软件包管理</span></a></li><li class=""><a href="/posts/linux-kernel.html"><span class="rail-chapters__num">04</span><span class="rail-chapters__title">内核安装与升级</span></a></li><li class="is-current"><a href="/posts/linux-process.html" aria-current="page"><span class="rail-chapters__num">05</span><span class="rail-chapters__title">进程管理</span></a></li><li class=""><a href="/posts/linux-grub.html"><span class="rail-chapters__num">06</span><span class="rail-chapters__title">GRUB 配置</span></a></li><li class=""><a href="/posts/linux-disk.html"><span class="rail-chapters__num">07</span><span class="rail-chapters__title">文件系统与磁盘管理</span></a></li><li class=""><a href="/posts/linux-monitor.html"><span class="rail-chapters__num">08</span><span class="rail-chapters__title">系统综合状态观测</span></a></li><li class=""><a href="/posts/linux-selinux.html"><span class="rail-chapters__num">09</span><span class="rail-chapters__title">SELinux</span></a></li><li class=""><a href="/posts/linux-firewall.html"><span class="rail-chapters__num">10</span><span class="rail-chapters__title">Linux 防火墙</span></a></li><li class=""><a href="/posts/linux-cmake.html"><span class="rail-chapters__num">11</span><span class="rail-chapters__title">CMake 编译安装</span></a></li><li class=""><a href="/posts/linux-awk.html"><span class="rail-chapters__num">12</span><span class="rail-chapters__title">AWK 原理与使用</span></a></li><li class=""><a href="/posts/linux-sed.html"><span class="rail-chapters__num">13</span><span class="rail-chapters__title">sed 快速上手</span></a></li><li class=""><a href="/posts/linux-grep-find.html"><span class="rail-chapters__num">14</span><span class="rail-chapters__title">文本查找与匹配</span></a></li><li class="rail-chapters__group"><span>性能优化</span></li><li class=""><a href="/posts/linux-performance.html"><span class="rail-chapters__num">15</span><span class="rail-chapters__title">Linux 性能优化</span></a></li><li class=""><a href="/posts/linux-cpu.html"><span class="rail-chapters__num">16</span><span class="rail-chapters__title">CPU 性能优化</span></a></li>
+        </ol>
+        
+      </div>
+      <nav class="toc toc--mobile" aria-label="本页目录">
+  <p class="rail-label">本页目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>进程的控制</a></li><li class="toc__item toc__item--h2"><a href="#section-2" data-toc-link>守护进程</a></li><li class="toc__item toc__item--h2"><a href="#section-3" data-toc-link>Service 服务管理</a></li><li class="toc__item toc__item--h2"><a href="#section-4" data-toc-link>Systemctl管理服务</a></li>
+  </ol>
+</nav>
+    </div>
+  </details>
+    <div class="article-layout has-rail">
+      <article class="article">
+        <header class="article-head">
+          <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/series/linux/">Linux</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">进程管理</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span>第 5 章 · Linux</p>
+          <h1>进程管理</h1>
+          <p class="article-summary">进程查看、控制、优先级与常用监控命令。</p>
+          <div class="article-meta">
+            <span class="meta-item"><time datetime="2020-12-06">2020 年 12 月 6 日</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><span>5 分钟阅读</span></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><a href="/series/linux/">Linux · 第 5 章</a></span>
+          </div>
+        </header>
+        <div class="prose">
+          <h4>查看进程</h4>
+<p>ps、pstree、top</p>
+<pre><code class="language-shell"># ps 
+# ps -e  // 查看所有进程
+# ps -el // 显示UID等更多其它信息
+# ps -elf // 显示线程
+</code></pre>
+<p>其它更多用法可以使用 man  ps   </p>
+<pre><code class="language-shell"># pstree 
+</code></pre>
+<pre><code class="language-shell"># top
+</code></pre>
+<p>top 按1  可以显示所有逻辑cpu的信息</p>
+<p>top 按s  可以修改刷新时间间隔</p>
+<h2 id="section-1">进程的控制</h2>
+<p><strong>进程优先级调整</strong></p>
+<p>nice、renice</p>
+<pre><code class="language-shell"># nice -n 10 ./a.sh    // 这种方式会启动一个新的a.sh进程
+# renice -n 10 1982    // 这种方式会将已经启动的进程1982的优先级调整为10
+</code></pre>
+<p>进程前后台运行、切换</p>
+<pre><code class="language-shell"># ./a.sh  &amp;    // 后台运行 
+# jobs    // 查看所有后台进程
+# fg  1   // 将1号后台进程调入到前台
+</code></pre>
+<p>然后使用Ctrl + z 可以将进程调入后台</p>
+<p><strong>进程间通信与信号</strong></p>
+<pre><code class="language-shell"># kill -l   // 查看所有信号
+</code></pre>
+<p>然后我们可以使用kill  + 信号 来发送信息到进程，比如kill -9 </p>
+<h2 id="section-2">守护进程</h2>
+<p>nohup可以实现和守护进程差不多的效果，使用nohup与&amp; 符号运行一个命令，nohup命令使进程忽略hangup(挂起)信号</p>
+<pre><code class="language-shell"># nohup tail -f /var/log/messages  &amp; // 关掉终端还继续运行
+</code></pre>
+<p>忽略输入并把输出追加到当前目录的“nohup.out”文件</p>
+<p>此时，我们可以去/proc目录查看进程信息，proc目录下是将进程的内存信息以文件的形式保存起来的</p>
+<p>假设上面的tail进程的进程号是2810</p>
+<pre><code class="language-shell"># cd /proc/2810   // 进入到进程2810的目录
+# ls -l cwd   // 当前在哪个位置，这个取决于运行这个程序的终端使用的是哪个用户，如果是root，那对应的就是/root
+# ls -l fd    // 输入输出信息  0 标准输入 1、2 标准输出 
+</code></pre>
+<p>可以查看一个daemon的例子</p>
+<pre><code class="language-shell"># ps -ef | grep sshd  // 查看sshd的进程ID
+# cd /proc/ssh进程ID
+# ls -l cwd   // 当前所在的位置是/目录
+</code></pre>
+<p>通过上面nohup和daemon的对比，我们可以看到最大区别在于所以目录的不一样，nohup取决于当前用户，并且挂载的目录是不能卸载的。deamin始终都是在根目录，只有当系统重启或关闭的时候才有机会卸载。总结下来就是nohup会占用目录导致不能卸载。</p>
+<h4>使用Screen命令</h4>
+<p>Screen命令可以在终端退出的时候进程不退出，同时可以实时显示执行结果。</p>
+<pre><code class="language-shell"># screen   // 进入终端执行以下命令
+// ctrl + a  然后按 d  退出 
+# screen  -ls // 查看有哪些screen会话
+# screen -r sessionid 恢复会话
+</code></pre>
+<h4>系统日志</h4>
+<p>/var/log/messages     常规日志</p>
+<p>/var/log/dmesg    内核相关信息</p>
+<p>/var/log/secure    安全相关</p>
+<p>/var/log/cron    计划任务相关</p>
+<h2 id="section-3">Service 服务管理</h2>
+<p>service服务里的1号进程是init</p>
+<p>/etc/init.d </p>
+<pre><code class="language-shell"># cd /etc/init.d
+# vi network 
+</code></pre>
+<p>上面的network是一个shell脚本，对于其它的服务的也是一样的，在init.d目录下都有一个对应的shell脚本 </p>
+<p>可以使用chkconfig --list 来查看启动级别，服务对应的级别的开启状态</p>
+<pre><code>注：该输出结果只显示 SysV 服务，并不包含
+原生 systemd 服务。SysV 配置数据
+可能被原生 systemd 配置覆盖。
+
+      要列出 systemd 服务，请执行 'systemctl list-unit-files'。
+      查看在具体 target 启用的服务请执行
+      'systemctl list-dependencies [target]'。
+
+netconsole      0:关 1:关 2:关 3:关 4:关 5:关 6:关
+network         0:关 1:关 2:开 3:开 4:开 5:开 6:关
+</code></pre>
+<h2 id="section-4">Systemctl管理服务</h2>
+<p>Systemctl里面的1号进程是systemd</p>
+<p>/usr/lib/systemd/system/</p>
+<pre><code class="language-shell"># cd /usr/lib/systemd/system
+# vi ssh.service
+</code></pre>
+<p>常用操作</p>
+<p>systemctl start|restart|reload|enable|disable|status</p>
+<pre><code class="language-shell"># systemctl start ssh.service
+# systemctl stop ssh.service
+# systemctl restart ssh.service
+# systemctl status ssh.service
+</code></pre>
+<p>查看服务级别</p>
+<pre><code class="language-shell"># ls *.target 
+</code></pre>
+<p>上面可以列出所有runlevel0.target的文件，再进一步</p>
+<pre><code class="language-shell"># ls -l runlevel*.target
+</code></pre>
+<p>结果如下：</p>
+<pre><code>lrwxrwxrwx. 1 root root 15 11月 25 00:01 runlevel0.target -&gt; poweroff.target
+lrwxrwxrwx. 1 root root 13 11月 25 00:01 runlevel1.target -&gt; rescue.target
+lrwxrwxrwx. 1 root root 17 11月 25 00:01 runlevel2.target -&gt; multi-user.target
+lrwxrwxrwx. 1 root root 17 11月 25 00:01 runlevel3.target -&gt; multi-user.target
+lrwxrwxrwx. 1 root root 17 11月 25 00:01 runlevel4.target -&gt; multi-user.target
+lrwxrwxrwx. 1 root root 16 11月 25 00:01 runlevel5.target -&gt; graphical.target
+lrwxrwxrwx. 1 root root 13 11月 25 00:01 runlevel6.target -&gt; reboot.target
+</code></pre>
+<p>对应来看</p>
+<p>runlevel0.target  -&gt;  poweroff.target       对应init里的0    关机</p>
+<p>runlevel1.target   -&gt;  rescue.target          对应init里的1 </p>
+<p>runlevel2.target   -&gt; multi-user.target      对应init里的2</p>
+<p>runlevel3.target   -&gt; multi-user.target      对应init里的3</p>
+<p>runlevel4.target   -&gt; multi-user.target     对应init里的4</p>
+<p>runlevel5.target   -&gt; graphical.target      对应init里的5    图形级别</p>
+<p>runlevel6.target   -&gt; reboot.target          对应init里的6     重启</p>
+<p>查看当前系统运行在哪个级别</p>
+<pre><code class="language-shell"># systemctl get-default
+</code></pre>
+<p>设置默认启动级别</p>
+<pre><code class="language-shell"># systemctl set-default  multi-user.target
+</code></pre>
+<p>解决服务启动的依赖顺序</p>
+<p>假如ssh.service启动依赖我们自己的一个服务a.service，我们可以进入到/usr/lib/systemd/system</p>
+<pre><code class="language-shell"># vi ssh.service  
+</code></pre>
+<p>然后在[util]一栏里的After增加a.service，增加一行Requires=a.service</p>
+        </div>
+        
+        <nav class="chapter-pager" aria-label="系列章节导航">
+    <a class="pager-card pager-card--prev" href="/posts/linux-kernel.html"><span class="pager-card__label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg> 上一章</span><strong>内核安装与升级</strong></a>
+    <a class="pager-card pager-card--next" href="/posts/linux-grub.html"><span class="pager-card__label">下一章 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span><strong>GRUB 配置</strong></a>
+  </nav>
+        <footer class="article-foot">
+          <div class="end-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="article-foot__row">
+            <div class="article-tags"><a class="tag tag--article" href="/tags/linux/">#Linux</a></div>
+            <a class="text-link article-return" href="/series/linux/">返回系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <p class="article-colophon">写于 2020.12.06。文中内容仅代表个人当时的理解。</p>
+        </footer>
+      </article>
+      <aside class="article-rail" aria-label="系列目录与本页目录">
+        <div class="rail-series">
+    <p class="rail-label">系列</p>
+    <h2 class="rail-series__title"><a href="/series/linux/">Linux</a></h2>
+    <div class="rail-series__progress">
+      <span>第 5 / 16 章</span>
+      <span>31%</span>
+    </div>
+    <div class="rail-bar" aria-hidden="true"><span style="width:31%"></span></div>
+    <ol class="rail-chapters">
+      <li class="rail-chapters__group"><span>基础</span></li><li class="">
+          <a href="/posts/linux-network.html">
+            <span class="rail-chapters__num">01</span>
+            <span class="rail-chapters__title">Linux 网络配置与查看</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-shell.html">
+            <span class="rail-chapters__num">02</span>
+            <span class="rail-chapters__title">Linux Shell 编程</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-packages.html">
+            <span class="rail-chapters__num">03</span>
+            <span class="rail-chapters__title">软件包管理</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-kernel.html">
+            <span class="rail-chapters__num">04</span>
+            <span class="rail-chapters__title">内核安装与升级</span>
+            
+          </a>
+        </li><li class="is-current">
+          <a href="/posts/linux-process.html" aria-current="page">
+            <span class="rail-chapters__num">05</span>
+            <span class="rail-chapters__title">进程管理</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-grub.html">
+            <span class="rail-chapters__num">06</span>
+            <span class="rail-chapters__title">GRUB 配置</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-disk.html">
+            <span class="rail-chapters__num">07</span>
+            <span class="rail-chapters__title">文件系统与磁盘管理</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-monitor.html">
+            <span class="rail-chapters__num">08</span>
+            <span class="rail-chapters__title">系统综合状态观测</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-selinux.html">
+            <span class="rail-chapters__num">09</span>
+            <span class="rail-chapters__title">SELinux</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-firewall.html">
+            <span class="rail-chapters__num">10</span>
+            <span class="rail-chapters__title">Linux 防火墙</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-cmake.html">
+            <span class="rail-chapters__num">11</span>
+            <span class="rail-chapters__title">CMake 编译安装</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-awk.html">
+            <span class="rail-chapters__num">12</span>
+            <span class="rail-chapters__title">AWK 原理与使用</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-sed.html">
+            <span class="rail-chapters__num">13</span>
+            <span class="rail-chapters__title">sed 快速上手</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-grep-find.html">
+            <span class="rail-chapters__num">14</span>
+            <span class="rail-chapters__title">文本查找与匹配</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>性能优化</span></li><li class="">
+          <a href="/posts/linux-performance.html">
+            <span class="rail-chapters__num">15</span>
+            <span class="rail-chapters__title">Linux 性能优化</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/linux-cpu.html">
+            <span class="rail-chapters__num">16</span>
+            <span class="rail-chapters__title">CPU 性能优化</span>
+            
+          </a>
+        </li>
+    </ol>
+    
+    <nav class="toc toc--rail" aria-label="本文目录">
+  <p class="rail-label">本文目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>进程的控制</a></li><li class="toc__item toc__item--h2"><a href="#section-2" data-toc-link>守护进程</a></li><li class="toc__item toc__item--h2"><a href="#section-3" data-toc-link>Service 服务管理</a></li><li class="toc__item toc__item--h2"><a href="#section-4" data-toc-link>Systemctl管理服务</a></li>
+  </ol>
+</nav>
+  </div>
+      </aside>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

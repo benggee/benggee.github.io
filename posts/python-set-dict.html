@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>Python set 与 dict · 程序员班吉</title>
+  <meta name="description" content="Python set 与 dict 的底层实现、源码与常见用法。" />
+  <link rel="canonical" href="https://benggee.github.io/posts/python-set-dict.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="Python set 与 dict" />
+  <meta property="og:description" content="Python set 与 dict 的底层实现、源码与常见用法。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/posts/python-set-dict.html" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  <meta property="article:published_time" content="2021-01-03" />
+    <meta property="article:modified_time" content="2021-01-03" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Python set 与 dict" />
+  <meta name="twitter:description" content="Python set 与 dict 的底层实现、源码与常见用法。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Python set 与 dict","description":"Python set 与 dict 的底层实现、源码与常见用法。","datePublished":"2021-01-03","dateModified":"2021-01-03","author":{"@type":"Person","name":"班吉"},"publisher":{"@type":"Organization","name":"程序员班吉"},"inLanguage":"zh-CN","articleSection":["编程语言","Python"],"mainEntityOfPage":"https://benggee.github.io/posts/python-set-dict.html"}</script>
+</head>
+<body class="page-post page-chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/" class="is-active" aria-current="page">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+    <details class="mobile-toc">
+    <summary>
+      <span>系列目录 · 第 5 / 14 章</span>
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="mobile-toc__body">
+      <div class="mobile-series">
+        <a class="mobile-series__title" href="/series/programming/">编程语言</a>
+        <ol class="rail-chapters">
+          <li class="rail-chapters__group"><span>Golang</span></li><li class=""><a href="/posts/golang.html"><span class="rail-chapters__num">01</span><span class="rail-chapters__title">Golang</span></a></li><li class=""><a href="/posts/golang-effective.html"><span class="rail-chapters__num">02</span><span class="rail-chapters__title">Effective Go 笔记</span></a></li><li class="rail-chapters__group"><span>Python</span></li><li class=""><a href="/posts/python.html"><span class="rail-chapters__num">03</span><span class="rail-chapters__title">Python</span></a></li><li class=""><a href="/posts/python-object.html"><span class="rail-chapters__num">04</span><span class="rail-chapters__title">Python 对象、引用与垃圾回收</span></a></li><li class="is-current"><a href="/posts/python-set-dict.html" aria-current="page"><span class="rail-chapters__num">05</span><span class="rail-chapters__title">Python set 与 dict</span></a></li><li class=""><a href="/posts/python-class.html"><span class="rail-chapters__num">06</span><span class="rail-chapters__title">Python 类与对象</span></a></li><li class=""><a href="/posts/python-metaclass.html"><span class="rail-chapters__num">07</span><span class="rail-chapters__title">Python 元类与属性</span></a></li><li class=""><a href="/posts/python-sequence.html"><span class="rail-chapters__num">08</span><span class="rail-chapters__title">Python 自定义序列类</span></a></li><li class=""><a href="/posts/python-iterator.html"><span class="rail-chapters__num">09</span><span class="rail-chapters__title">Python 迭代器与生成器</span></a></li><li class=""><a href="/posts/python-module.html"><span class="rail-chapters__num">10</span><span class="rail-chapters__title">创建 Python 模块</span></a></li><li class="rail-chapters__group"><span>C/C++</span></li><li class=""><a href="/posts/cpp.html"><span class="rail-chapters__num">11</span><span class="rail-chapters__title">C/C++ 编程语言</span></a></li><li class="rail-chapters__group"><span>Rust</span></li><li class=""><a href="/posts/rust.html"><span class="rail-chapters__num">12</span><span class="rail-chapters__title">Rust 编程语言</span></a></li><li class="rail-chapters__group"><span>Java</span></li><li class=""><a href="/posts/java.html"><span class="rail-chapters__num">13</span><span class="rail-chapters__title">Java</span></a></li><li class=""><a href="/posts/java-bean.html"><span class="rail-chapters__num">14</span><span class="rail-chapters__title">Spring Bean 的使用</span></a></li>
+        </ol>
+        
+      </div>
+      <nav class="toc toc--mobile" aria-label="本页目录">
+  <p class="rail-label">本页目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>1. collections中的abc</a></li><li class="toc__item toc__item--h3"><a href="#section-2" data-toc-link>1.1. Mapping 类</a></li><li class="toc__item toc__item--h2"><a href="#section-3" data-toc-link>2. dict的常见用法</a></li><li class="toc__item toc__item--h3"><a href="#section-4" data-toc-link>1.1. 拷贝的问题</a></li><li class="toc__item toc__item--h3"><a href="#section-5" data-toc-link>1.2. fromkeys</a></li><li class="toc__item toc__item--h3"><a href="#section-6" data-toc-link>1.3. update</a></li><li class="toc__item toc__item--h3"><a href="#section-7" data-toc-link>1.4. __missing__方法</a></li><li class="toc__item toc__item--h3"><a href="#section-8" data-toc-link>1.5. dict的更多操作方法详见：</a></li><li class="toc__item toc__item--h2"><a href="#section-9" data-toc-link>3. dict的子类</a></li><li class="toc__item toc__item--h2"><a href="#section-10" data-toc-link>4. set和frozenset</a></li><li class="toc__item toc__item--h2"><a href="#section-11" data-toc-link>5. set和dict实现原理</a></li>
+  </ol>
+</nav>
+    </div>
+  </details>
+    <div class="article-layout has-rail">
+      <article class="article">
+        <header class="article-head">
+          <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/series/programming/">编程语言</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Python set 与 dict</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span>第 5 章 · 编程语言</p>
+          <h1>Python set 与 dict</h1>
+          <p class="article-summary">Python set 与 dict 的底层实现、源码与常见用法。</p>
+          <div class="article-meta">
+            <span class="meta-item"><time datetime="2021-01-03">2021 年 1 月 3 日</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><span>12 分钟阅读</span></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><a href="/series/programming/">编程语言 · 第 5 章</a></span>
+          </div>
+        </header>
+        <div class="prose">
+          <h2 id="section-1">1. collections中的abc</h2>
+<p>先看一段代码：</p>
+<pre><code class="language-python">from collections.abc import Mapping, MutableMapping
+a = {}
+print(isinstance(a, MutableMapping))   # True
+</code></pre>
+<p>可以看到dict和set是一个MutableMapping类型</p>
+<p>MutableMapping继承Mapping类，下面我们从Mapping类的源码开始。</p>
+<h3 id="section-2">1.1. Mapping 类</h3>
+<p>Lib/collections/abc.py</p>
+<pre><code class="language-python">from _collections_abc import *
+from _collections_abc import __all__
+</code></pre>
+<p>接下来看__all__ </p>
+<p>Lib/_collections_abc.py</p>
+<pre><code class="language-python">__all__ = [&quot;Awaitable&quot;, &quot;Coroutine&quot;,
+           &quot;AsyncIterable&quot;, &quot;AsyncIterator&quot;, &quot;AsyncGenerator&quot;,
+           &quot;Hashable&quot;, &quot;Iterable&quot;, &quot;Iterator&quot;, &quot;Generator&quot;, &quot;Reversible&quot;,
+           &quot;Sized&quot;, &quot;Container&quot;, &quot;Callable&quot;, &quot;Collection&quot;,
+           &quot;Set&quot;, &quot;MutableSet&quot;,
+           &quot;Mapping&quot;, &quot;MutableMapping&quot;,
+           &quot;MappingView&quot;, &quot;KeysView&quot;, &quot;ItemsView&quot;, &quot;ValuesView&quot;,
+           &quot;Sequence&quot;, &quot;MutableSequence&quot;,
+           &quot;ByteString&quot;,
+           ]
+</code></pre>
+<p>我们可以看到其中有Mapping和MutableMapping </p>
+<p>和list不同，这次我们重点看一下MutableMapping类</p>
+<p>Lib/_collections_abc.py</p>
+<pre><code class="language-python">class MutableMapping(Mapping):
+
+    __slots__ = ()
+
+    &quot;&quot;&quot;A MutableMapping is a generic container for associating
+    key/value pairs.
+
+    This class provides concrete generic implementations of all
+    methods except for __getitem__, __setitem__, __delitem__,
+    __iter__, and __len__.
+
+    &quot;&quot;&quot;
+
+    @abstractmethod
+    def __setitem__(self, key, value):
+        raise KeyError
+
+    @abstractmethod
+    def __delitem__(self, key):
+        raise KeyError
+
+    __marker = object()
+
+    def pop(self, key, default=__marker):
+        '''D.pop(k[,d]) -&gt; v, remove specified key and return the corresponding value.
+          If key is not found, d is returned if given, otherwise KeyError is raised.
+        '''
+        try:
+            value = self[key]
+        except KeyError:
+            if default is self.__marker:
+                raise
+            return default
+        else:
+            del self[key]
+            return value
+
+    def popitem(self):
+        '''D.popitem() -&gt; (k, v), remove and return some (key, value) pair
+           as a 2-tuple; but raise KeyError if D is empty.
+        '''
+        try:
+            key = next(iter(self))
+        except StopIteration:
+            raise KeyError from None
+        value = self[key]
+        del self[key]
+        return key, value
+
+    def clear(self):
+        'D.clear() -&gt; None.  Remove all items from D.'
+        try:
+            while True:
+                self.popitem()
+        except KeyError:
+            pass
+
+    def update(*args, **kwds):
+        ''' D.update([E, ]**F) -&gt; None.  Update D from mapping/iterable E and F.
+            If E present and has a .keys() method, does:     for k in E: D[k] = E[k]
+            If E present and lacks .keys() method, does:     for (k, v) in E: D[k] = v
+            In either case, this is followed by: for k, v in F.items(): D[k] = v
+        '''
+        if not args:
+            raise TypeError(&quot;descriptor 'update' of 'MutableMapping' object &quot;
+                            &quot;needs an argument&quot;)
+        self, *args = args
+        if len(args) &gt; 1:
+            raise TypeError('update expected at most 1 arguments, got %d' %
+                            len(args))
+        if args:
+            other = args[0]
+            if isinstance(other, Mapping):
+                for key in other:
+                    self[key] = other[key]
+            elif hasattr(other, &quot;keys&quot;):
+                for key in other.keys():
+                    self[key] = other[key]
+            else:
+                for key, value in other:
+                    self[key] = value
+        for key, value in kwds.items():
+            self[key] = value
+
+    def setdefault(self, key, default=None):
+        'D.setdefault(k[,d]) -&gt; D.get(k,d), also set D[k]=d if k not in D'
+        try:
+            return self[key]
+        except KeyError:
+            self[key] = default
+        return default
+
+MutableMapping.register(dict)
+</code></pre>
+<p>在MutableMapping类里有两个抽象方法，<strong>setitem__和__getitem</strong></p>
+<p>接下来我们看MutableMapping继承的Mapping类</p>
+<p>Lib/_collections_abc.py</p>
+<pre><code class="language-python">class Mapping(Collection):
+
+    __slots__ = ()
+
+    &quot;&quot;&quot;A Mapping is a generic container for associating key/value
+    pairs.
+
+    This class provides concrete generic implementations of all
+    methods except for __getitem__, __iter__, and __len__.
+
+    &quot;&quot;&quot;
+
+    @abstractmethod
+    def __getitem__(self, key):
+        raise KeyError
+
+    def get(self, key, default=None):
+        'D.get(k[,d]) -&gt; D[k] if k in D, else d.  d defaults to None.'
+        try:
+            return self[key]
+        except KeyError:
+            return default
+
+    def __contains__(self, key):
+        try:
+            self[key]
+        except KeyError:
+            return False
+        else:
+            return True
+
+    def keys(self):
+        &quot;D.keys() -&gt; a set-like object providing a view on D's keys&quot;
+        return KeysView(self)
+
+    def items(self):
+        &quot;D.items() -&gt; a set-like object providing a view on D's items&quot;
+        return ItemsView(self)
+
+    def values(self):
+        &quot;D.values() -&gt; an object providing a view on D's values&quot;
+        return ValuesView(self)
+
+    def __eq__(self, other):
+        if not isinstance(other, Mapping):
+            return NotImplemented
+        return dict(self.items()) == dict(other.items())
+
+    __reversed__ = None
+
+Mapping.register(mappingproxy)
+</code></pre>
+<p>Mapping类继承了Collection</p>
+<p>Lib/_collections_abc.py</p>
+<pre><code class="language-python">class Collection(Sized, Iterable, Container):
+
+    __slots__ = ()
+
+    @classmethod
+    def __subclasshook__(cls, C):
+        if cls is Collection:
+            return _check_methods(C,  &quot;__len__&quot;, &quot;__iter__&quot;, &quot;__contains__&quot;)
+        return NotImplemented
+</code></pre>
+<p>可以看到，Collection继承了Sized、Iterable、Container这个和自定义序列类里面是一样的，这里就不重复了。</p>
+<h2 id="section-3">2. dict的常见用法</h2>
+<h3 id="section-4">1.1. 拷贝的问题</h3>
+<p>浅拷贝：</p>
+<pre><code class="language-python">a = {&quot;bobby1&quot;:{&quot;company&quot;:&quot;heads&quot;},
+     &quot;bobby2&quot;:{&quot;company&quot;:&quot;heads2&quot;}}
+# 浅拷贝
+new_dict = a.copy()
+new_dict[&quot;bobby1&quot;][&quot;company&quot;] = &quot;heads3&quot;
+print(a)   #  结果{'bobby1': {'company': 'heads3'}, 'bobby2': {'company': 'heads2'}}
+</code></pre>
+<p>可以看到，通过copy()拷贝的dict实际是是一个引用，对新的dict进行修改</p>
+<p>深拷贝：</p>
+<p>如果要对dict和set进行深拷贝，可以使用deepcopy</p>
+<pre><code class="language-python">from copy import deepcopy
+
+a = {&quot;bobby1&quot;:{&quot;company&quot;:&quot;heads&quot;},
+     &quot;bobby2&quot;:{&quot;company&quot;:&quot;heads2&quot;}}
+dict2 = deepcopy(a)
+dict2[&quot;bobby1&quot;][&quot;company&quot;] = &quot;heads5&quot;
+print(a)
+</code></pre>
+<p>deepcopy会完全拷贝一份副本</p>
+<h3 id="section-5">1.2. fromkeys</h3>
+<pre><code class="language-python">new_list = [&quot;bobby1&quot;, &quot;bobby2&quot;]
+new_dict = dict.fromkeys(new_list, {&quot;company&quot;:&quot;heads&quot;})
+print(new_dict)
+# 结果
+{'bobby1': {'company': 'heads'}, 'bobby2': {'company': 'heads'}}
+</code></pre>
+<h3 id="section-6">1.3. update</h3>
+<p>dict可以使用list，tugle来更新，如下：</p>
+<pre><code class="language-python">new_dict.update((&quot;bobby&quot;,&quot;heads&quot;))
+new_dict.update(((&quot;bobby&quot;,&quot;heads&quot;),(&quot;bobby2&quot;,&quot;heads2&quot;)))
+new_dict.update([&quot;abc&quot;, &quot;cdd&quot;])
+new_dict.update([[&quot;aa&quot;,&quot;bb&quot;], [&quot;acd&quot;, &quot;def&quot;]])
+</code></pre>
+<p>由此我们得到一个规律，任何可迭代的类型都可以用来更新dict</p>
+<h3 id="section-7">1.4. __missing__方法</h3>
+<p>使用一个不存在的dict的时候，就会触发这个方法</p>
+<h3 id="section-8">1.5. dict的更多操作方法详见：</h3>
+<p>C:\Users\XXXX.PyCharm2018.3\system\python_stubs-916386140\builtins.py</p>
+<p>这是我的系统目录，可以使用PyCharm通过dict关键字追踪到</p>
+<pre><code class="language-python">class dict(object):
+    &quot;&quot;&quot;
+    dict() -&gt; new empty dictionary
+    dict(mapping) -&gt; new dictionary initialized from a mapping object's
+        (key, value) pairs
+    dict(iterable) -&gt; new dictionary initialized as if via:
+        d = {}
+        for k, v in iterable:
+            d[k] = v
+    dict(**kwargs) -&gt; new dictionary initialized with the name=value pairs
+        in the keyword argument list.  For example:  dict(one=1, two=2)
+    &quot;&quot;
+    def clear(self): # real signature unknown; restored from __doc__
+        &quot;&quot;&quot; D.clear() -&gt; None.  Remove all items from D. &quot;&quot;&quot;
+        pass
+    def copy(self): # real signature unknown; restored from __doc__
+        &quot;&quot;&quot; D.copy() -&gt; a shallow copy of D &quot;&quot;&quot;
+        pass
+    @staticmethod # known case
+    def fromkeys(*args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Create a new dictionary with keys from iterable and values set to value. &quot;&quot;&quot;
+        pass
+    def get(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Return the value for key if key is in the dictionary, else default. &quot;&quot;&quot;
+        pass
+    def items(self): # real signature unknown; restored from __doc__
+        &quot;&quot;&quot; D.items() -&gt; a set-like object providing a view on D's items &quot;&quot;&quot;
+        pass
+    def keys(self): # real signature unknown; restored from __doc__
+        &quot;&quot;&quot; D.keys() -&gt; a set-like object providing a view on D's keys &quot;&quot;&quot;
+        pass
+    def pop(self, k, d=None): # real signature unknown; restored from __doc__
+        &quot;&quot;&quot;
+        D.pop(k[,d]) -&gt; v, remove specified key and return the corresponding value.
+        If key is not found, d is returned if given, otherwise KeyError is raised
+        &quot;&quot;&quot;
+        pass
+    def popitem(self): # real signature unknown; restored from __doc__
+        &quot;&quot;&quot;
+        D.popitem() -&gt; (k, v), remove and return some (key, value) pair as a
+        2-tuple; but raise KeyError if D is empty.
+        &quot;&quot;&quot;
+        pass
+    def setdefault(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot;
+        Insert key with a value of default if key is not in the dictionary.
+        Return the value for key if key is in the dictionary, else default.
+        &quot;&quot;&quot;
+        pass
+    def update(self, E=None, **F): # known special case of dict.update
+        &quot;&quot;&quot;
+        D.update([E, ]**F) -&gt; None.  Update D from dict/iterable E and F.
+        If E is present and has a .keys() method, then does:  for k in E: D[k] = E[k]
+        If E is present and lacks a .keys() method, then does:  for k, v in E: D[k] = v
+        In either case, this is followed by: for k in F:  D[k] = F[k]
+        &quot;&quot;&quot;
+        pass
+    def values(self): # real signature unknown; restored from __doc__
+        &quot;&quot;&quot; D.values() -&gt; an object providing a view on D's values &quot;&quot;&quot;
+        pass
+    def __contains__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; True if the dictionary has the specified key, else False. &quot;&quot;&quot;
+        pass
+    def __delitem__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Delete self[key]. &quot;&quot;&quot;
+        pass
+    def __eq__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Return self==value. &quot;&quot;&quot;
+        pass
+    def __getattribute__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Return getattr(self, name). &quot;&quot;&quot;
+        pass
+    def __getitem__(self, y): # real signature unknown; restored from __doc__
+        &quot;&quot;&quot; x.__getitem__(y) &lt;==&gt; x[y] &quot;&quot;&quot;
+        pass
+    def __ge__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Return self&gt;=value. &quot;&quot;&quot;
+        pass
+    def __gt__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Return self&gt;value. &quot;&quot;&quot;
+        pass
+    def __init__(self, seq=None, **kwargs): # known special case of dict.__init__
+        &quot;&quot;&quot;
+        dict() -&gt; new empty dictionary
+        dict(mapping) -&gt; new dictionary initialized from a mapping object's
+            (key, value) pairs
+        dict(iterable) -&gt; new dictionary initialized as if via:
+            d = {}
+            for k, v in iterable:
+                d[k] = v
+        dict(**kwargs) -&gt; new dictionary initialized with the name=value pairs
+            in the keyword argument list.  For example:  dict(one=1, two=2)
+        # (copied from class doc)
+        &quot;&quot;&quot;
+        pass
+    def __iter__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Implement iter(self). &quot;&quot;&quot;
+        pass
+    def __len__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Return len(self). &quot;&quot;&quot;
+        pass
+    def __le__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Return self&lt;=value. &quot;&quot;&quot;
+        pass
+    def __lt__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Return self&lt;value. &quot;&quot;&quot;
+        pass
+    @staticmethod # known case of __new__
+    def __new__(*args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Create and return a new object.  See help(type) for accurate signature. &quot;&quot;&quot;
+        pass
+    def __ne__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Return self!=value. &quot;&quot;&quot;
+        pass
+    def __repr__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Return repr(self). &quot;&quot;&quot;
+        pass
+    def __setitem__(self, *args, **kwargs): # real signature unknown
+        &quot;&quot;&quot; Set self[key] to value. &quot;&quot;&quot;
+        pass
+    def __sizeof__(self): # real signature unknown; restored from __doc__
+        &quot;&quot;&quot; D.__sizeof__() -&gt; size of D in memory, in bytes &quot;&quot;&quot;
+        pass
+    __hash__ = None
+</code></pre>
+<h2 id="section-9">3. dict的子类</h2>
+<p>一般是不建议继承dict类的</p>
+<p>我们可以看以下代码：</p>
+<pre><code class="language-python">class MyDict(dict):
+    def __setitem__(self,key,value):
+        super().__setitem__(key,value*2)
+my_dict = MyDict(one=1)
+print(my_dict)   # {'one':1}
+my_dict[&quot;one&quot;] = 1
+print(my_dict)   # {'one':2}
+</code></pre>
+<p>可以看到，在实例化对象的时候__setitem__并没有执行。那么，如果我们一定要继承dict对象怎么办呢？</p>
+<pre><code class="language-python">from collections import UserDict
+
+class Mydict(UserDict):
+    def __setitem__(self, key, value):
+        super().__setitem__(key,value)
+my_dict = Mydict(one=1)
+print(my_dict)   # {'one':1}
+</code></pre>
+<p>UserDict实际上是对Dict做了一层封装，如下：</p>
+<pre><code class="language-python">class UserDict(MutableMapping[_KT, _VT]):
+    data: Dict[_KT, _VT]
+    def __init__(self, dict: Optional[Mapping[_KT, _VT]] = ..., **kwargs: _VT) -&gt; None: ...
+    def __len__(self) -&gt; int: ...
+    def __getitem__(self, key: _KT) -&gt; _VT: ...
+    def __setitem__(self, key: _KT, item: _VT) -&gt; None: ...
+    def __delitem__(self, key: _KT) -&gt; None: ...
+    def __iter__(self) -&gt; Iterator[_KT]: ...
+    def __contains__(self, key: object) -&gt; bool: ...
+    def copy(self: _UserDictT) -&gt; _UserDictT: ...
+    @classmethod
+    def fromkeys(cls: Type[_UserDictT], iterable: Iterable[_KT], value: Optional[_VT] = ...) -&gt; _UserDictT: ...
+_UserListT = TypeVar('_UserListT', bound=UserList)
+</code></pre>
+<h2 id="section-10">4. set和frozenset</h2>
+<p>set是一个可变集合，frozenset是不可变的集合。set、frozenset是一个无序的不重复的集合。首先来看set</p>
+<pre><code class="language-python"># set可以是一个字符串
+s = set('abcdefg')    # {'d', 'b', 'f', 'a', 'g', 'e', 'c'}
+# set也可以是一个列表
+s = set(['a','b','c'])  # {'c', 'b', 'a'}
+# set的运算
+another_set = set('cef')
+re_set = s.difference(another_set)  # 差集
+re_set = s - another_set   # 差集
+re_set = s &amp; another_set   # 并集
+re_set = s | another_set   # 交集
+</code></pre>
+<h2 id="section-11">5. set和dict实现原理</h2>
+<p>dict的key或者set的值都必须是可以hash的</p>
+<p>dict的内存花销大，但是查询速度快，自定义对象或者python内部的对象都是用dicti包装的</p>
+<p>dict的存储顺序和元素添加顺序有关</p>
+<p>添加数据有可能改变已有数据的顺序</p>
+<p>hash表的存储原理</p>
+<p>首先会算出dict的key或者set的值的hash，然后找到对应的内存。但是，有可能算出的hash值有重复，这时候就需要解决冲突，直到算出唯一的hash值。由于hash值是算出来不一定是连续的，所以内存会存在空隙，一般情况下，在声明一个很大的集合的时候，当内存少于1/3的时候就会申请一块更大的内存。</p>
+<p>下面我们来看一下如想查找hash值：</p>
+<p><img alt="img" src="/files/python-set-dict/inline-1.jpg" / loading="lazy" decoding="async"></p>
+<p>下面我们使用一段代码来测试比较一下集合和list的效率：</p>
+<pre><code class="language-python">from random import randint
+def load_list_data(total_nums, target_nums):
+    &quot;&quot;&quot;
+    从文件中读取数据，以list的方式返回
+    :param total_nums: 读取的数量
+    :param target_nums: 需要查询的数据的数量
+    &quot;&quot;&quot;
+    all_data = []
+    target_data = []
+    file_name = &quot;D:/xxxx/AdvancePython/fbobject_idnew.txt&quot;
+    with open(file_name, encoding=&quot;utf8&quot;, mode=&quot;r&quot;) as f_open:
+        for count, line in enumerate(f_open):
+            if count &lt; total_nums:
+                all_data.append(line)
+            else:
+                break
+    for x in range(target_nums):
+        random_index = randint(0, total_nums)
+        if all_data[random_index] not in target_data:
+            target_data.append(all_data[random_index])
+            if len(target_data) == target_nums:
+                break
+    return all_data, target_data
+def load_dict_data(total_nums, target_nums):
+    &quot;&quot;&quot;
+    从文件中读取数据，以dict的方式返回
+    :param total_nums: 读取的数量
+    :param target_nums: 需要查询的数据的数量
+    &quot;&quot;&quot;
+    all_data = {}
+    target_data = []
+    file_name = &quot;G:/慕课网课程/AdvancePython/fbobject_idnew.txt&quot;
+    with open(file_name, encoding=&quot;utf8&quot;, mode=&quot;r&quot;) as f_open:
+        for count, line in enumerate(f_open):
+            if count &lt; total_nums:
+                all_data[line] = 0
+            else:
+                break
+    all_data_list = list(all_data)
+    for x in range(target_nums):
+        random_index = randint(0, total_nums-1)
+        if all_data_list[random_index] not in target_data:
+            target_data.append(all_data_list[random_index])
+            if len(target_data) == target_nums:
+                break
+    return all_data, target_data
+def find_test(all_data, target_data):
+    #测试运行时间
+    test_times = 100
+    total_times = 0
+    import time
+    for i in range(test_times):
+        find = 0
+        start_time = time.time()
+        for data in target_data:
+            if data in all_data:
+                find += 1
+        last_time = time.time() - start_time
+        total_times += last_time
+    return total_times/test_times
+if __name__ == &quot;__main__&quot;:
+    # all_data, target_data = load_list_data(10000, 1000)
+    # all_data, target_data = load_list_data(100000, 1000)
+    # all_data, target_data = load_list_data(1000000, 1000)
+    # all_data, target_data = load_dict_data(10000, 1000)
+    # all_data, target_data = load_dict_data(100000, 1000)
+    # all_data, target_data = load_dict_data(1000000, 1000)
+    all_data, target_data = load_dict_data(2000000, 1000)
+    last_time = find_test(all_data, target_data)
+    #dict查找的性能远远大于list
+    #在list中随着list数据的增大 查找时间会增大
+    #在dict中查找元素不会随着dict的增大而增大
+    print(last_time)
+</code></pre>
+        </div>
+        
+        <nav class="chapter-pager" aria-label="系列章节导航">
+    <a class="pager-card pager-card--prev" href="/posts/python-object.html"><span class="pager-card__label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg> 上一章</span><strong>Python 对象、引用与垃圾回收</strong></a>
+    <a class="pager-card pager-card--next" href="/posts/python-class.html"><span class="pager-card__label">下一章 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span><strong>Python 类与对象</strong></a>
+  </nav>
+        <footer class="article-foot">
+          <div class="end-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="article-foot__row">
+            <div class="article-tags"><a class="tag tag--article" href="/tags/programming/">#编程语言</a><a class="tag tag--article" href="/tags/python/">#Python</a></div>
+            <a class="text-link article-return" href="/series/programming/">返回系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <p class="article-colophon">写于 2021.01.03。文中内容仅代表个人当时的理解。</p>
+        </footer>
+      </article>
+      <aside class="article-rail" aria-label="系列目录与本页目录">
+        <div class="rail-series">
+    <p class="rail-label">系列</p>
+    <h2 class="rail-series__title"><a href="/series/programming/">编程语言</a></h2>
+    <div class="rail-series__progress">
+      <span>第 5 / 14 章</span>
+      <span>36%</span>
+    </div>
+    <div class="rail-bar" aria-hidden="true"><span style="width:36%"></span></div>
+    <ol class="rail-chapters">
+      <li class="rail-chapters__group"><span>Golang</span></li><li class="">
+          <a href="/posts/golang.html">
+            <span class="rail-chapters__num">01</span>
+            <span class="rail-chapters__title">Golang</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/golang-effective.html">
+            <span class="rail-chapters__num">02</span>
+            <span class="rail-chapters__title">Effective Go 笔记</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Python</span></li><li class="">
+          <a href="/posts/python.html">
+            <span class="rail-chapters__num">03</span>
+            <span class="rail-chapters__title">Python</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-object.html">
+            <span class="rail-chapters__num">04</span>
+            <span class="rail-chapters__title">Python 对象、引用与垃圾回收</span>
+            
+          </a>
+        </li><li class="is-current">
+          <a href="/posts/python-set-dict.html" aria-current="page">
+            <span class="rail-chapters__num">05</span>
+            <span class="rail-chapters__title">Python set 与 dict</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-class.html">
+            <span class="rail-chapters__num">06</span>
+            <span class="rail-chapters__title">Python 类与对象</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-metaclass.html">
+            <span class="rail-chapters__num">07</span>
+            <span class="rail-chapters__title">Python 元类与属性</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-sequence.html">
+            <span class="rail-chapters__num">08</span>
+            <span class="rail-chapters__title">Python 自定义序列类</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-iterator.html">
+            <span class="rail-chapters__num">09</span>
+            <span class="rail-chapters__title">Python 迭代器与生成器</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-module.html">
+            <span class="rail-chapters__num">10</span>
+            <span class="rail-chapters__title">创建 Python 模块</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>C/C++</span></li><li class="">
+          <a href="/posts/cpp.html">
+            <span class="rail-chapters__num">11</span>
+            <span class="rail-chapters__title">C/C++ 编程语言</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Rust</span></li><li class="">
+          <a href="/posts/rust.html">
+            <span class="rail-chapters__num">12</span>
+            <span class="rail-chapters__title">Rust 编程语言</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Java</span></li><li class="">
+          <a href="/posts/java.html">
+            <span class="rail-chapters__num">13</span>
+            <span class="rail-chapters__title">Java</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/java-bean.html">
+            <span class="rail-chapters__num">14</span>
+            <span class="rail-chapters__title">Spring Bean 的使用</span>
+            
+          </a>
+        </li>
+    </ol>
+    
+    <nav class="toc toc--rail" aria-label="本文目录">
+  <p class="rail-label">本文目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>1. collections中的abc</a></li><li class="toc__item toc__item--h3"><a href="#section-2" data-toc-link>1.1. Mapping 类</a></li><li class="toc__item toc__item--h2"><a href="#section-3" data-toc-link>2. dict的常见用法</a></li><li class="toc__item toc__item--h3"><a href="#section-4" data-toc-link>1.1. 拷贝的问题</a></li><li class="toc__item toc__item--h3"><a href="#section-5" data-toc-link>1.2. fromkeys</a></li><li class="toc__item toc__item--h3"><a href="#section-6" data-toc-link>1.3. update</a></li><li class="toc__item toc__item--h3"><a href="#section-7" data-toc-link>1.4. __missing__方法</a></li><li class="toc__item toc__item--h3"><a href="#section-8" data-toc-link>1.5. dict的更多操作方法详见：</a></li><li class="toc__item toc__item--h2"><a href="#section-9" data-toc-link>3. dict的子类</a></li><li class="toc__item toc__item--h2"><a href="#section-10" data-toc-link>4. set和frozenset</a></li><li class="toc__item toc__item--h2"><a href="#section-11" data-toc-link>5. set和dict实现原理</a></li>
+  </ol>
+</nav>
+  </div>
+      </aside>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "slug": "linux",
+  "title": "Linux",
+  "description": "系统管理、Shell 编程、性能优化与日常排障的长期笔记。",
+  "visibility": "public",
+  "status": "complete",
+  "startDate": "2020-12-05",
+  "tags": [
+    "Linux",
+    "Shell",
+    "性能优化"
+  ],
+  "order": 3
+}

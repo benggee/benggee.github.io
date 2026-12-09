@@ -1,0 +1,32 @@
+---
+{
+  "title": "SELinux",
+  "slug": "linux-selinux",
+  "type": "series",
+  "date": "2020-12-06",
+  "summary": "SELinux 的原理、状态查看与关闭方法。",
+  "tags": [
+    "Linux"
+  ],
+  "series": "linux",
+  "chapter": 9,
+  "section": "基础",
+  "visibility": "public",
+  "listed": true
+}
+---
+<p>SELinux的原理是比对各个服务、用户、文件的target，如果对得上说明是安全的</p>
+<h3>查看SELinux</h3>
+<pre><code class="language-shell"># getenforce
+# /usr/sbin/sestatus
+// 下面是查看target方式
+# ps -Z 
+# ls -Z 
+# id -Z
+</code></pre>
+<h3>关闭SELinux</h3>
+<p>临时关闭</p>
+<pre><code class="language-shell"># setenforce 0
+</code></pre>
+<p>永久关闭</p>
+<p>/etc/selinux/sysconfig</p>

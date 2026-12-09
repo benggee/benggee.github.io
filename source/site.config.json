@@ -1,0 +1,38 @@
+{
+  "title": "程序员班吉",
+  "titleEn": "BENGGEE",
+  "tagline": "我懂你的温柔，你不懂我的二进制。",
+  "description": "程序员班吉的个人知识库：数据结构、网络、Linux、编程语言、中间件与云原生，以及日常开发工具。",
+  "author": "班吉",
+  "email": "",
+  "url": "https://benggee.github.io",
+  "basePath": "/",
+  "lang": "zh-CN",
+  "timezone": "Asia/Shanghai",
+  "startYear": 2020,
+  "github": "https://github.com/benggee",
+  "home": {
+    "eyebrow": "Knowledge Base · Since 2020",
+    "headline": [
+      "把零散的知识，",
+      "整理成一张网。"
+    ],
+    "intro": "这是程序员班吉的个人知识库。整理数据结构、网络、Linux、编程语言、中间件与云原生，也记录日常开发中用得上的工具和经验。没有信息流，只有可以慢慢查、慢慢读的页面。",
+    "latestCount": 5,
+    "aboutTitle": "班吉，写代码，也整理知识。",
+    "about": "程序员班吉。写代码，也整理知识。相信把复杂的东西讲清楚，是一种长期的手艺。"
+  },
+  "notes": {
+    "intro": "独立成篇的专题与索引：数据结构、设计模式、编译原理、嵌入式，以及一些书单。它们不属于系列，但值得单独留下。"
+  },
+  "series": {
+    "intro": "成组整理的主题：网络、Linux、编程语言、中间件、云原生与开发工具。按章节阅读，或从任意一章开始。"
+  },
+  "archive": {
+    "intro": "所有文字按年份放在一起。笔记是独立专题，系列章节按顺序排列。"
+  },
+  "tags": {
+    "intro": "一些反复出现的技术词。它们不是分类，只是阅读时可以抓住的线头。"
+  },
+  "footerNote": "我懂你的温柔，你不懂我的二进制。"
+}

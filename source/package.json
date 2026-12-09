@@ -1,0 +1,20 @@
+{
+  "name": "benggee-static-blog",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "程序员班吉 · 一个零依赖、可权限控制的静态知识库",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs --target server",
+    "build:github": "node scripts/build.mjs --target github",
+    "dev": "node scripts/dev.mjs",
+    "preview": "node scripts/build.mjs --target server && node scripts/serve.mjs --no-auth",
+    "new": "node scripts/new-post.mjs",
+    "passwd": "node scripts/passwd.mjs",
+    "check": "node scripts/build.mjs --target server --check-links",
+    "test": "node scripts/test.mjs"
+  }
+}

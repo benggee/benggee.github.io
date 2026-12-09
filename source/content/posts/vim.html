@@ -1,0 +1,452 @@
+---
+{
+  "title": "Vim 完全指南",
+  "slug": "vim",
+  "type": "series",
+  "date": "2022-10-07",
+  "summary": "Vim 模式、移动、编辑、选择与搜索的完整速查。",
+  "tags": [
+    "工具",
+    "Vim"
+  ],
+  "series": "workbench",
+  "chapter": 1,
+  "section": "Vim",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h2>各个系统的快捷键配置</h2>
+<p><strong>将将CapsLock配置成Esc键</strong></p>
+<p>Mac下 </p>
+<pre><code>系统偏好 &gt; 键盘 &gt; 修饰键 &gt; Capslock或者中/英文：Escape/Control
+</code></pre>
+<p>Windows下</p>
+<p>将下面代码保存为 capslock2esc.reg：</p>
+<pre><code>Windows Registry Editor Version 5.00
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layout]
+&quot;Scancode Map&quot;=hex:00,00,00,00,00,00,00,00,02,00,00,00,01,00,3a,00,00,00,00,00
+</code></pre>
+<p>注：上面不是互换，如果要互换，则用下面代码：</p>
+<pre><code>Windows Registry Editor Version 5.00
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layout]
+&quot;Scancode Map&quot;=hex:00,00,00,00,00,00,00,00,03,00,00,00,3a,00,01,00,01,00,3a,00,00,00,00,00
+</code></pre>
+<p>还原按键时，只需要在注册表的路径([HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layout])下，删除Scancode Map键即可。</p>
+<h2>1. vim模式</h2>
+<p><img alt="image.gif" src="files/vim/vim-master.gif" /></p>
+<p><img alt="image.gif" src="files/vim/vim-edit.gif" /></p>
+<p><img alt="image.gif" src="files/vim/vim-operator.gif" /></p>
+<p><img alt="image.gif" src="files/vim/vim-yank.gif" /></p>
+<p><img alt="image.gif" src="files/vim/vim-searching.gif" /></p>
+<p><img alt="image.gif" src="files/vim/vim-marks.gif" /></p>
+<p><img alt="image.gif" src="files/vim/vim-various-motions.gif" /></p>
+<p><img alt="image.gif" src="files/vim/vim-various-commands.gif" /></p>
+<h2>2. 移动</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>h / j / k /</td>
+<td>左 / 下 / 上 / 右</td>
+</tr>
+<tr>
+<td>Shift+$</td>
+<td>行尾</td>
+</tr>
+<tr>
+<td>Shift+0  / Shift+^</td>
+<td>行首，^移动到行首第一个非空字符</td>
+</tr>
+<tr>
+<td>b / w  、 B / W</td>
+<td>向后 / 向前移动一个单词，小写认为单词由数字、字母、下划线组成，大写认为空格相格的都是单词</td>
+</tr>
+<tr>
+<td>f / t  、 F / T</td>
+<td>找到命令下一个输入字符，f包含这个字符，t不包含。大写是反向查找</td>
+</tr>
+<tr>
+<td>( / )</td>
+<td>上一句 / 下一句</td>
+</tr>
+<tr>
+<td>{ / }</td>
+<td>上一段  /  下一段</td>
+</tr>
+<tr>
+<td>gg  /  G</td>
+<td>行首 /  最后一行</td>
+</tr>
+</tbody>
+</table>
+<h2>3.  修改</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dd</td>
+<td>删除一行，光标跳到下一行开头</td>
+</tr>
+<tr>
+<td>D</td>
+<td>删除一行，光标位置不变</td>
+</tr>
+<tr>
+<td>cc / C</td>
+<td>删除一行，进入插入模式，cc删除光标所在行，C删除光标所在行光标以后的所有内容</td>
+</tr>
+<tr>
+<td>s</td>
+<td>替换一个字符，删除光标后一个字符，进入插入模式</td>
+</tr>
+<tr>
+<td>S</td>
+<td>替换一整行，相当于cc</td>
+</tr>
+<tr>
+<td>i</td>
+<td>在当前字符前进入插入模式</td>
+</tr>
+<tr>
+<td>I</td>
+<td>大写i，光标移动到第一个非空字符前，进入插入模式</td>
+</tr>
+<tr>
+<td>a</td>
+<td>在当前字符后进入插入模式</td>
+</tr>
+<tr>
+<td>A</td>
+<td>移动到行尾进入插入模式</td>
+</tr>
+<tr>
+<td>o</td>
+<td>在当前行下插入新行</td>
+</tr>
+<tr>
+<td>O</td>
+<td>在当前行上插入新行</td>
+</tr>
+<tr>
+<td>r</td>
+<td>替换光标下的字符</td>
+</tr>
+<tr>
+<td>R</td>
+<td>进入替换模式，每按一下字符替换一个</td>
+</tr>
+<tr>
+<td>u</td>
+<td>撤销最近一次修改</td>
+</tr>
+<tr>
+<td>U</td>
+<td>撤销当前行上的所有修改</td>
+</tr>
+</tbody>
+</table>
+<h2>4. 选择/删除</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dw</td>
+<td>删除一个词，从当前位置往后</td>
+</tr>
+<tr>
+<td>diw</td>
+<td>删除光标所在词</td>
+</tr>
+<tr>
+<td>daw</td>
+<td>删除光标所在词和后面的空格</td>
+</tr>
+<tr>
+<td>diW</td>
+<td>删除光标所在词，及相邻符号</td>
+</tr>
+<tr>
+<td>daW</td>
+<td>删除光标所在词， 及相邻符号和后面的空格</td>
+</tr>
+<tr>
+<td>di"</td>
+<td>删除" "内的所有内容，还可以搭配 '' / () / {} / [] / &lt;&gt; / `` / t (xml/html标签) / s（句子） / p（段落）</td>
+</tr>
+<tr>
+<td>da"</td>
+<td>删除" "内的所有内容及双引号，还可以搭配 '' / () / {} / [] / &lt;&gt; / `` / t (xml/html标签) / s（句子） / p（段落）</td>
+</tr>
+<tr>
+<td>数字+G</td>
+<td>跳转到对应行</td>
+</tr>
+<tr>
+<td>yy</td>
+<td>复制一行</td>
+</tr>
+<tr>
+<td>4yy</td>
+<td>复制4行</td>
+</tr>
+<tr>
+<td>p</td>
+<td>粘贴复制</td>
+</tr>
+<tr>
+<td>yw</td>
+<td>复制一个单词(包括后面的空白字符)</td>
+</tr>
+<tr>
+<td>ye</td>
+<td>复制一个单词(不包括单词后面的空白字符)</td>
+</tr>
+<tr>
+<td>yl</td>
+<td>复制当前光标下的字符</td>
+</tr>
+<tr>
+<td>yh</td>
+<td>复制光标前面的一个字符</td>
+</tr>
+<tr>
+<td>4yl</td>
+<td>复制当前光标下的字符、以及后面三个字符</td>
+</tr>
+<tr>
+<td>4yh</td>
+<td>复制当前光标前的四个字符(不包含当前光标所在字符)</td>
+</tr>
+</tbody>
+</table>
+<h2>5. 屏幕移动</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H</td>
+<td>移动到屏幕顶部</td>
+</tr>
+<tr>
+<td>M</td>
+<td>移动到屏幕中部</td>
+</tr>
+<tr>
+<td>L</td>
+<td>移动到屏幕底部</td>
+</tr>
+<tr>
+<td>zt / zz / zb</td>
+<td>将当前行移动到屏幕顶部 / 中部 / 底部</td>
+</tr>
+</tbody>
+</table>
+<h2>6. 重复操作</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>;</td>
+<td>重复最近的字符查找</td>
+</tr>
+<tr>
+<td>,</td>
+<td>重复最近的字符查找，反向</td>
+</tr>
+<tr>
+<td>n</td>
+<td>重复最近的字符查找( / 和 ?)</td>
+</tr>
+<tr>
+<td>N</td>
+<td>重复最近的字符查找(/ 和 ?) , 反向</td>
+</tr>
+<tr>
+<td>.</td>
+<td>重复最近的修改操作</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 块操作</h2>
+<p><strong>块选择</strong></p>
+<ol>
+<li>按v键</li>
+<li>使用y键复制、x剪切、d删除</li>
+</ol>
+<p><strong>纵向选择</strong></p>
+<ol>
+<li>Ctrl + v</li>
+<li>h / j / k / l  选择</li>
+<li>Shift + i 插入 或者del删除</li>
+<li>Esc </li>
+<li>:w    </li>
+</ol>
+<h2>8. 多文件</h2>
+<h2>9. 调试/跳转</h2>
+<h2>10. 编程语言支持</h2>
+<h2>11. 命令行快捷操作</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl + l</td>
+<td>清屏</td>
+</tr>
+<tr>
+<td>Ctrl + a</td>
+<td>移动光标到行首</td>
+</tr>
+<tr>
+<td>Ctrl + e</td>
+<td>移动光标到行尾</td>
+</tr>
+<tr>
+<td>Ctrl + h</td>
+<td>往后删一个字符</td>
+</tr>
+<tr>
+<td>Ctrl + d</td>
+<td>往前删除一个字符</td>
+</tr>
+<tr>
+<td>Ctrl + b</td>
+<td>往后移动一个字符</td>
+</tr>
+<tr>
+<td>Ctrl + f</td>
+<td>往前移动一个字符</td>
+</tr>
+<tr>
+<td>Ctrl + w</td>
+<td>剪切前一个单词（空格间隔）</td>
+</tr>
+<tr>
+<td>Ctrl + u</td>
+<td>剪切到行首</td>
+</tr>
+<tr>
+<td>Ctrl + k</td>
+<td>剪切到行尾</td>
+</tr>
+<tr>
+<td>Ctrl + y</td>
+<td>粘贴剪切</td>
+</tr>
+<tr>
+<td>Ctrl + r</td>
+<td>查找历史执行命令</td>
+</tr>
+<tr>
+<td>Ctrl + p</td>
+<td>前一条指令</td>
+</tr>
+<tr>
+<td>Ctrl + n</td>
+<td>后一条指令</td>
+</tr>
+</tbody>
+</table>
+<h2>12. 配置</h2>
+<pre><code class="language-shell">set nocompatible
+set backspace=2
+syntax on
+set tabstop=4
+set autoindent
+set nu!
+set nobackup
+set scrolloff=1
+set undodir=~/.vim/undodir
+
+if !isdirectory(&amp;undodir)
+    call mkdir(&amp;undodir, 'p', 0700)
+endif
+
+
+let g:go_version_warning=0
+
+if has('mouse')
+    if has('gui_running') || (&amp;term =~ 'xterm' &amp;&amp; !has('mac'))
+        set mouse=a
+    else
+        set mouse=nvi
+    endif
+endif
+
+if exists('g:loaded_minpac')
+  &quot; Minpac is loaded.
+    call minpac#init()
+    call minpac#add('k-takata/minpac', {'type': 'opt'})
+
+    &quot; Other plugins
+    call minpac#add('tpope/vim-eunuch')
+    call minpac#add('yegappan/mru')
+    call minpac#add('preservim/nerdtree')
+endif
+
+if has('eval')
+    &quot; Minpac commands
+    command! PackUpdate packadd minpac | source $MYVIMRC | call minpac#update()
+    command! PackClean  packadd minpac | source $MYVIMRC | call minpac#clean()
+    command! PackStatus packadd minpac | source $MYVIMRC | call minpac#status()
+endif
+
+
+if !has('gui_running')
+  &quot; 设置文本菜单
+    if has('wildmenu')
+        set wildmenu
+        set cpoptions-=&lt;
+        set wildcharm=&lt;C-Z&gt;
+        nnoremap &lt;F10&gt;      :emenu &lt;C-Z&gt;
+        inoremap &lt;F10&gt; &lt;C-O&gt;:emenu &lt;C-Z&gt;
+    endif
+endif
+
+if !has('patch-8.0.210')
+    &quot; 进入插入模式时启用括号粘贴模式
+    let &amp;t_SI .= &quot;\&lt;Esc&gt;[?2004h&quot;
+    &quot; 退出插入模式时停用括号粘贴模式
+    let &amp;t_EI .= &quot;\&lt;Esc&gt;[?2004l&quot;
+    &quot; 见到&lt;Esc&gt;[200~就调用XTermPasteBegin
+    inoremap &lt;special&gt; &lt;expr&gt; &lt;Esc&gt;[200~ XTermPasteBegin()
+
+    function! XTermPasteBegin()
+        &quot; 设置使用&lt;Esc&gt;[201~ 关闭粘贴模式
+        set pastetoggle=&lt;Esc&gt;[201~
+        &quot; 开启粘贴模式
+        set paste
+        return &quot;&quot;
+    endfunction
+endif
+</code></pre>

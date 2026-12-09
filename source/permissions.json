@@ -1,0 +1,10 @@
+{
+  "realms": {
+    "members": {
+      "label": "会员",
+      "realm": "程序员班吉 · 会员阅读",
+      "htpasswd": "/etc/nginx/blog/members.htpasswd"
+    }
+  },
+  "extraRules": []
+}

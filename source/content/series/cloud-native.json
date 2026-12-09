@@ -1,0 +1,15 @@
+{
+  "slug": "cloud-native",
+  "title": "云原生",
+  "description": "Kubernetes、Docker、gRPC、配置管理与 go-zero 的实践记录。",
+  "visibility": "public",
+  "status": "complete",
+  "startDate": "2022-08-13",
+  "tags": [
+    "云原生",
+    "Kubernetes",
+    "Docker",
+    "gRPC"
+  ],
+  "order": 8
+}

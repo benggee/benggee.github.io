@@ -1,0 +1,54 @@
+---
+{
+  "title": "Docker 安装（CentOS 7）",
+  "slug": "docker-install",
+  "type": "series",
+  "date": "2022-08-13",
+  "summary": "在 CentOS 7 上安装 Docker 的步骤。",
+  "tags": [
+    "云原生",
+    "Docker"
+  ],
+  "series": "cloud-native",
+  "chapter": 5,
+  "section": "Docker",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h3>CentOS7及以上版本的安装</h3>
+<h4>Dcoker安装</h4>
+<p>安装依赖   </p>
+<pre><code class="language-shell">[root@docker ~]# yum install vim bash-completion net-tools gcc -y
+[root@docker ~]# yum install -y yum-utils device-mapper-persistent-data lvm2
+</code></pre>
+<p>添加阿里云的源   </p>
+<pre><code class="language-shell">[root@docker ~]# yum-config-manager --add-repo https://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo
+</code></pre>
+<p>安装docker    </p>
+<pre><code class="language-shell">[root@docker ~]# yum -y install docker-ce
+</code></pre>
+<p>如果出现错误    </p>
+<pre><code class="language-shell">[root@docker ~]# Error:
+                   Problem: package docker-ce-3:19.03.8-3.el7.x86_64 requires containerd.io &gt;= 1.2.2-3, but none of the providers can be installed
+</code></pre>
+<p>解决方法    </p>
+<pre><code class="language-shell">[root@docker ~]# wget https://download.docker.com/linux/centos/7/x86_64/edge/Packages/containerd.io-1.2.6-3.3.el7.x86_64.rpm
+[root@docker ~]# yum install containerd.io-1.2.6-3.3.el7.x86_64.rpm
+</code></pre>
+<p>然后再运行yum -y install docker-ce就可以了</p>
+<p>配置阿里云加速器    </p>
+<pre><code class="language-shell">[root@docker ~]# mkdir -p /etc/docker
+
+[root@docker ~]# tee /etc/docker/daemon.json &lt;&lt;-'EOF'
+                  {
+                    &quot;registry-mirrors&quot;: [&quot;https://fl791z1h.mirror.aliyuncs.com&quot;]
+                  }
+                  EOF      
+[root@docker ~]# systemctl daemon-reload
+[root@docker ~]# systemctl restart docker
+</code></pre>
+<h4>Docker-compose安装</h4>
+<pre><code class="language-shell">[root@docker ~]# sudo curl -L &quot;https://github.com/docker/compose/releases/download/1.26.2/docker-compose-$(uname -s)-$(uname -m)&quot; -o /usr/local/bin/docker-compose
+[root@docker ~]# sudo chmod +x /usr/local/bin/docker-compose
+</code></pre>

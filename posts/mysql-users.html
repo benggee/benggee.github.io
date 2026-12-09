@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>MySQL 用户与权限管理 · 程序员班吉</title>
+  <meta name="description" content="MySQL 用户、权限、host 与密码管理。" />
+  <link rel="canonical" href="https://benggee.github.io/posts/mysql-users.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="MySQL 用户与权限管理" />
+  <meta property="og:description" content="MySQL 用户、权限、host 与密码管理。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/posts/mysql-users.html" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  <meta property="article:published_time" content="2022-08-13" />
+    <meta property="article:modified_time" content="2022-08-13" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="MySQL 用户与权限管理" />
+  <meta name="twitter:description" content="MySQL 用户、权限、host 与密码管理。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MySQL 用户与权限管理","description":"MySQL 用户、权限、host 与密码管理。","datePublished":"2022-08-13","dateModified":"2022-08-13","author":{"@type":"Person","name":"班吉"},"publisher":{"@type":"Organization","name":"程序员班吉"},"inLanguage":"zh-CN","articleSection":["中间件","MySQL"],"mainEntityOfPage":"https://benggee.github.io/posts/mysql-users.html"}</script>
+</head>
+<body class="page-post page-chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/" class="is-active" aria-current="page">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+    <details class="mobile-toc">
+    <summary>
+      <span>系列目录 · 第 3 / 7 章</span>
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="mobile-toc__body">
+      <div class="mobile-series">
+        <a class="mobile-series__title" href="/series/middleware/">中间件</a>
+        <ol class="rail-chapters">
+          <li class="rail-chapters__group"><span>MySQL</span></li><li class=""><a href="/posts/mysql.html"><span class="rail-chapters__num">01</span><span class="rail-chapters__title">MySQL 命令行指南</span></a></li><li class=""><a href="/posts/mysql-install.html"><span class="rail-chapters__num">02</span><span class="rail-chapters__title">MySQL 双主部署</span></a></li><li class="is-current"><a href="/posts/mysql-users.html" aria-current="page"><span class="rail-chapters__num">03</span><span class="rail-chapters__title">MySQL 用户与权限管理</span></a></li><li class=""><a href="/posts/mysql-deadlock.html"><span class="rail-chapters__num">04</span><span class="rail-chapters__title">MySQL 死锁排查</span></a></li><li class="rail-chapters__group"><span>Redis</span></li><li class=""><a href="/posts/redis.html"><span class="rail-chapters__num">05</span><span class="rail-chapters__title">Redis</span></a></li><li class=""><a href="/posts/redis-install.html"><span class="rail-chapters__num">06</span><span class="rail-chapters__title">Redis 集群部署</span></a></li><li class="rail-chapters__group"><span>Etcd</span></li><li class=""><a href="/posts/etcdctl.html"><span class="rail-chapters__num">07</span><span class="rail-chapters__title">etcdctl 常用命令</span></a></li>
+        </ol>
+        
+      </div>
+      <nav class="toc toc--mobile" aria-label="本页目录">
+  <p class="rail-label">本页目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>用户创建</a></li><li class="toc__item toc__item--h3"><a href="#section-2" data-toc-link>host说明</a></li><li class="toc__item toc__item--h3"><a href="#section-3" data-toc-link>查找用户</a></li><li class="toc__item toc__item--h2"><a href="#section-4" data-toc-link>修改用户密码</a></li><li class="toc__item toc__item--h2"><a href="#section-5" data-toc-link>修改用户名</a></li><li class="toc__item toc__item--h3"><a href="#section-6" data-toc-link>删除用户</a></li><li class="toc__item toc__item--h2"><a href="#section-7" data-toc-link>权限</a></li><li class="toc__item toc__item--h3"><a href="#section-8" data-toc-link>权限相关表</a></li><li class="toc__item toc__item--h3"><a href="#section-9" data-toc-link>权限回收</a></li><li class="toc__item toc__item--h3"><a href="#section-10" data-toc-link>忘记root密码</a></li>
+  </ol>
+</nav>
+    </div>
+  </details>
+    <div class="article-layout has-rail">
+      <article class="article">
+        <header class="article-head">
+          <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/series/middleware/">中间件</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">MySQL 用户与权限管理</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span>第 3 章 · 中间件</p>
+          <h1>MySQL 用户与权限管理</h1>
+          <p class="article-summary">MySQL 用户、权限、host 与密码管理。</p>
+          <div class="article-meta">
+            <span class="meta-item"><time datetime="2022-08-13">2022 年 8 月 13 日</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><span>2 分钟阅读</span></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><a href="/series/middleware/">中间件 · 第 3 章</a></span>
+          </div>
+        </header>
+        <div class="prose">
+          <h2 id="section-1">用户创建</h2>
+<pre><code class="language-mysql">create user username@'host' # mysql5.7版本不支持
+create user username@'host' identified by 'passwd'
+grant all on *.* to username@'host' identified by 'passwd'
+</code></pre>
+<h3 id="section-2">host说明</h3>
+<pre><code>root@'localhost'
+
+root@'%'   
+
+root@'10.0.0.%'
+
+root@'10.0.%.%'
+
+root@'10.%.%.%'
+
+root@'10.0.0.5%'    范围：50-59  
+
+root@'10.0.0.0/255.255.255.0'
+</code></pre>
+<h3 id="section-3">查找用户</h3>
+<pre><code class="language-mysql">select * from mysql.user;
+</code></pre>
+<h2 id="section-4">修改用户密码</h2>
+<pre><code class="language-mysql">@ grant 
+grant all on *.* to username@'host' identified by 'passwd'
+
+@ mysqladmin
+mysqladmin -uusername -ppasswd password 'new passwd'
+
+@ update
+update mysql.user set password=PASSWORD('new passwod') where user='username' and host ='host'
+# 5.7版本以后使用此方法
+update mysql.user set authentication_string=PASSWORD('new password') where user='username' and host='host' 
+# 刷新权限 
+flush privileges
+
+@ set 修改当前用户密码
+set password=PASSWORD('new passwd')
+
+@ alter 从5.7.6开始建议使用此方法
+ALTER USER 'username'@'host' IDENTIFIED BY 'new passwd'
+# 如果当前用户是匿名用户
+ALTER USER USER() IDENTIFIED BY 'new passwd';
+
+</code></pre>
+<h2 id="section-5">修改用户名</h2>
+<pre><code class="language-mysql">@ update
+update mysql.user set user='username1' where user='username'
+# 修改完记得grant 
+alter user 'username1'@'host' indentified by 'passwd' 
+
+@ rename 
+rename user username@'host' to username1@'host'
+</code></pre>
+<h3 id="section-6">删除用户</h3>
+<pre><code class="language-mysql">drop user username@'::1'
+delete from mysql.user where user='username' and host='::1'
+flush privileges
+</code></pre>
+<h2 id="section-7">权限</h2>
+<pre><code class="language-mysql">show grants # 查看权限 
+grant select on testdb.* to 'username'@'host'
+flush privileges 
+
+grant update(name,math) on dbtest.tabletest to 'username'@'host' 
+flush privileges 
+
+grant all on *.* to 'username'@'host' identified by 'passwd' 
+flush privileges 
+</code></pre>
+<h3 id="section-8">权限相关表</h3>
+<p>mysql.user   mysql.db   mysql.table_priv   mysql.columns_priv  mysql.procs_priv </p>
+<h3 id="section-9">权限回收</h3>
+<pre><code class="language-mysql">revoke select on mysql.user from username@host;  
+revoke all privileges,grant option from username@'host';
+</code></pre>
+<h3 id="section-10">忘记root密码</h3>
+<pre><code class="language-mysql">systemctl stop mysqld 
+mysql_safe --skip-grant-tables --skip-networking &amp; 
+update mysql.user set password=PASSWORD('new passwd') where user='root' and host='host';
+flush privileges 
+</code></pre>
+        </div>
+        
+        <nav class="chapter-pager" aria-label="系列章节导航">
+    <a class="pager-card pager-card--prev" href="/posts/mysql-install.html"><span class="pager-card__label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg> 上一章</span><strong>MySQL 双主部署</strong></a>
+    <a class="pager-card pager-card--next" href="/posts/mysql-deadlock.html"><span class="pager-card__label">下一章 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span><strong>MySQL 死锁排查</strong></a>
+  </nav>
+        <footer class="article-foot">
+          <div class="end-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="article-foot__row">
+            <div class="article-tags"><a class="tag tag--article" href="/tags/middleware/">#中间件</a><a class="tag tag--article" href="/tags/mysql/">#MySQL</a></div>
+            <a class="text-link article-return" href="/series/middleware/">返回系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <p class="article-colophon">写于 2022.08.13。文中内容仅代表个人当时的理解。</p>
+        </footer>
+      </article>
+      <aside class="article-rail" aria-label="系列目录与本页目录">
+        <div class="rail-series">
+    <p class="rail-label">系列</p>
+    <h2 class="rail-series__title"><a href="/series/middleware/">中间件</a></h2>
+    <div class="rail-series__progress">
+      <span>第 3 / 7 章</span>
+      <span>43%</span>
+    </div>
+    <div class="rail-bar" aria-hidden="true"><span style="width:43%"></span></div>
+    <ol class="rail-chapters">
+      <li class="rail-chapters__group"><span>MySQL</span></li><li class="">
+          <a href="/posts/mysql.html">
+            <span class="rail-chapters__num">01</span>
+            <span class="rail-chapters__title">MySQL 命令行指南</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/mysql-install.html">
+            <span class="rail-chapters__num">02</span>
+            <span class="rail-chapters__title">MySQL 双主部署</span>
+            
+          </a>
+        </li><li class="is-current">
+          <a href="/posts/mysql-users.html" aria-current="page">
+            <span class="rail-chapters__num">03</span>
+            <span class="rail-chapters__title">MySQL 用户与权限管理</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/mysql-deadlock.html">
+            <span class="rail-chapters__num">04</span>
+            <span class="rail-chapters__title">MySQL 死锁排查</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Redis</span></li><li class="">
+          <a href="/posts/redis.html">
+            <span class="rail-chapters__num">05</span>
+            <span class="rail-chapters__title">Redis</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/redis-install.html">
+            <span class="rail-chapters__num">06</span>
+            <span class="rail-chapters__title">Redis 集群部署</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Etcd</span></li><li class="">
+          <a href="/posts/etcdctl.html">
+            <span class="rail-chapters__num">07</span>
+            <span class="rail-chapters__title">etcdctl 常用命令</span>
+            
+          </a>
+        </li>
+    </ol>
+    
+    <nav class="toc toc--rail" aria-label="本文目录">
+  <p class="rail-label">本文目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>用户创建</a></li><li class="toc__item toc__item--h3"><a href="#section-2" data-toc-link>host说明</a></li><li class="toc__item toc__item--h3"><a href="#section-3" data-toc-link>查找用户</a></li><li class="toc__item toc__item--h2"><a href="#section-4" data-toc-link>修改用户密码</a></li><li class="toc__item toc__item--h2"><a href="#section-5" data-toc-link>修改用户名</a></li><li class="toc__item toc__item--h3"><a href="#section-6" data-toc-link>删除用户</a></li><li class="toc__item toc__item--h2"><a href="#section-7" data-toc-link>权限</a></li><li class="toc__item toc__item--h3"><a href="#section-8" data-toc-link>权限相关表</a></li><li class="toc__item toc__item--h3"><a href="#section-9" data-toc-link>权限回收</a></li><li class="toc__item toc__item--h3"><a href="#section-10" data-toc-link>忘记root密码</a></li>
+  </ol>
+</nav>
+  </div>
+      </aside>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

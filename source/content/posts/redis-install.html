@@ -1,0 +1,138 @@
+---
+{
+  "title": "Redis 集群部署",
+  "slug": "redis-install",
+  "type": "series",
+  "date": "2022-08-13",
+  "summary": "Redis Cluster 的安装、配置与节点加入。",
+  "tags": [
+    "中间件",
+    "Redis"
+  ],
+  "series": "middleware",
+  "chapter": 6,
+  "section": "Redis",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h2>机器准备</h2>
+<p>操作系统：CentOS 7.8  amd64 </p>
+<p>内存：2G </p>
+<p>CPU：2core</p>
+<table>
+<thead>
+<tr>
+<th>HOST</th>
+<th>IP</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>node1</td>
+<td>192.168.1.221</td>
+<td>节点1</td>
+</tr>
+<tr>
+<td>node2</td>
+<td>192.168.1.222</td>
+<td>节点2</td>
+</tr>
+<tr>
+<td>node3</td>
+<td>192.168.1.223</td>
+<td>节点3</td>
+</tr>
+</tbody>
+</table>
+<h3>环境初始化</h3>
+<pre><code class="language-bash">[root@master ~]# yum install -y gcc g++ tcl jemalloc 
+</code></pre>
+<h3>下载redis源码并安装</h3>
+<pre><code class="language-bash">[root@master ~]# wget https://download.redis.io/releases/redis-6.2.2.tar.gz
+[root@master ~]# tar -zxvf redis-6.2.2.tar.gz
+[root@master ~]# cd redis-6.2.2 
+[root@master redis-6.2.2]# make MALLOC=libc
+[root@master redis-6.2.2]# make test
+[root@master redis-6.2.2]# make install
+</code></pre>
+<h3>构建redis的base目录</h3>
+<pre><code class="language-bash">[root@master ~]# mkdir -p /usr/local/redis-6.2/bin
+[root@master ~]# cp redis-6.2.2/src/redis-server /usr/local/redis-6.2/bin
+[root@master ~]# cp redis-6.2.2/src/redis-cli /usr/local/redis-6.2/bin
+[root@master ~]# cp redis-6.2.2/src/redis-benchmark /usr/local/redis-6.2/bin
+</code></pre>
+<h3>加入到环境变量</h3>
+<pre><code class="language-bash">[root@master ~]# vi /etc/profile.d/path.sh
+export PATH=/usr/local/redis-6.2/bin:$PATH
+[root@master ~]# source /etc/profile
+</code></pre>
+<h2>Cluster部署</h2>
+<p>我们在每台机器上模拟出两个实例（通过不同的端口号），但生产环境为了容灾和可用性，应该使用物理机</p>
+<p>下面在每台机器上分别进行下面的操作：</p>
+<pre><code class="language-bash">[root@master ~]# cd /usr/local/redis-6.2/
+[root@master redis-6.2]# mkdir cluster/6379  cluster/7000
+</code></pre>
+<p>然后在6379和7000文件夹下创建配置文件redis.conf，内容如下：</p>
+<pre><code>port 6379
+cluster-enabled yes
+cluster-config-file nodes.conf
+cluster-node-timeout 5000
+appendonly yes
+</code></pre>
+<p>注意，port要改为文件夹对应的端口号</p>
+<p>然后分别进入6379和7000文件夹，进行如下操作：</p>
+<pre><code class="language-bash">[root@master 6379]# redis-server ./redis.conf &amp;
+</code></pre>
+<p>最后，我们配置cluster，如下：</p>
+<pre><code class="language-bash">[root@master ~]# redis-cli --cluster create 192.168.1.221:6379 192.168.1.221:7000 \
+ 192.168.1.222:6379 192.168.1.222:7000 192.168.1.223:6379 192.168.1.223:7000 \
+ --cluster-replicas 1
+
+&gt;&gt;&gt; Performing hash slots allocation on 6 nodes...
+Master[0] -&gt; Slots 0 - 5460
+Master[1] -&gt; Slots 5461 - 10922
+Master[2] -&gt; Slots 10923 - 16383
+Adding replica 192.168.1.221:6379 to 192.168.1.221:7000
+Adding replica 192.168.1.222:6379 to 192.168.1.222:7000
+Adding replica 192.168.1.223:6379 to 192.168.1.223:7000
+...
+Can I set the above configuration? (type 'yes' to accept): yes
+...
+[OK] All nodes agree about slots configuration.
+&gt;&gt;&gt; Check for open slots...
+&gt;&gt;&gt; Check slots coverage...
+[OK] All 16384 slots covered.
+[root@iZbp1ei15txqpd9cc8ri50Z 7001]# 24515:S 30 Apr 2021 15:52:06.306 * AOF rewrite child asks to stop sending diffs.
+24529:C 30 Apr 2021 15:52:06.306 * Parent agreed to stop sending diffs. Finalizing AOF...
+24529:C 30 Apr 2021 15:52:06.306 * Concatenating 0.00 MB of AOF diff received from parent.
+24529:C 30 Apr 2021 15:52:06.306 * SYNC append only file rewrite performed
+24529:C 30 Apr 2021 15:52:06.307 * AOF rewrite: 0 MB of memory used by copy-on-write
+24507:M 30 Apr 2021 15:52:06.315 * Background saving terminated with success
+24507:M 30 Apr 2021 15:52:06.315 * Synchronization with replica 121.43.234.180:7001 succeeded
+24515:S 30 Apr 2021 15:52:06.385 * Background AOF rewrite terminated with success
+24515:S 30 Apr 2021 15:52:06.385 * Residual parent diff successfully flushed to the rewritten AOF (0.00 MB)
+24515:S 30 Apr 2021 15:52:06.385 * Background AOF rewrite finished successfully
+24507:M 30 Apr 2021 15:52:10.050 # Cluster state changed: ok
+</code></pre>
+<p>注意，中间有一步是确认配置信息，要输入yes确认</p>
+<p>到这里，cluster就部署完成了，下面我们来验证一下：</p>
+<p>在任意node上</p>
+<pre><code class="language-bash">[root@master ~]# redis-cli -p 6379 -c 
+[root@master ~]# set foo bar
+</code></pre>
+<p>然后我们在刚刚这个节点上连接上另一个实例</p>
+<pre><code class="language-bash">[root@master ~]# redis-cli -p 7000 -c 
+[root@master ~]# get foo
+-&gt; Redirected to slot [10439] located at 192.168.1.221:6379
+&quot;bar&quot;
+</code></pre>
+<p>设置密码</p>
+<p>登陆每个节点，执行以下操作：</p>
+<pre><code class="language-shell">./redis-cli -c -p 7000 
+config set masterauth passwd123 
+config set requirepass passwd123 
+config rewrite 
+</code></pre>
+<p>注意，-c表示的是cluster模式</p>

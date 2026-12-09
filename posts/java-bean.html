@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>Spring Bean 的使用 · 程序员班吉</title>
+  <meta name="description" content="在 Spring 中获取 Bean 的实践与常见坑。" />
+  <link rel="canonical" href="https://benggee.github.io/posts/java-bean.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="Spring Bean 的使用" />
+  <meta property="og:description" content="在 Spring 中获取 Bean 的实践与常见坑。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/posts/java-bean.html" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  <meta property="article:published_time" content="2022-08-13" />
+    <meta property="article:modified_time" content="2022-08-13" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Spring Bean 的使用" />
+  <meta name="twitter:description" content="在 Spring 中获取 Bean 的实践与常见坑。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Spring Bean 的使用","description":"在 Spring 中获取 Bean 的实践与常见坑。","datePublished":"2022-08-13","dateModified":"2022-08-13","author":{"@type":"Person","name":"班吉"},"publisher":{"@type":"Organization","name":"程序员班吉"},"inLanguage":"zh-CN","articleSection":["编程语言","Java"],"mainEntityOfPage":"https://benggee.github.io/posts/java-bean.html"}</script>
+</head>
+<body class="page-post page-chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/" class="is-active" aria-current="page">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+    <details class="mobile-toc">
+    <summary>
+      <span>系列目录 · 第 14 / 14 章</span>
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="mobile-toc__body">
+      <div class="mobile-series">
+        <a class="mobile-series__title" href="/series/programming/">编程语言</a>
+        <ol class="rail-chapters">
+          <li class="rail-chapters__group"><span>Golang</span></li><li class=""><a href="/posts/golang.html"><span class="rail-chapters__num">01</span><span class="rail-chapters__title">Golang</span></a></li><li class=""><a href="/posts/golang-effective.html"><span class="rail-chapters__num">02</span><span class="rail-chapters__title">Effective Go 笔记</span></a></li><li class="rail-chapters__group"><span>Python</span></li><li class=""><a href="/posts/python.html"><span class="rail-chapters__num">03</span><span class="rail-chapters__title">Python</span></a></li><li class=""><a href="/posts/python-object.html"><span class="rail-chapters__num">04</span><span class="rail-chapters__title">Python 对象、引用与垃圾回收</span></a></li><li class=""><a href="/posts/python-set-dict.html"><span class="rail-chapters__num">05</span><span class="rail-chapters__title">Python set 与 dict</span></a></li><li class=""><a href="/posts/python-class.html"><span class="rail-chapters__num">06</span><span class="rail-chapters__title">Python 类与对象</span></a></li><li class=""><a href="/posts/python-metaclass.html"><span class="rail-chapters__num">07</span><span class="rail-chapters__title">Python 元类与属性</span></a></li><li class=""><a href="/posts/python-sequence.html"><span class="rail-chapters__num">08</span><span class="rail-chapters__title">Python 自定义序列类</span></a></li><li class=""><a href="/posts/python-iterator.html"><span class="rail-chapters__num">09</span><span class="rail-chapters__title">Python 迭代器与生成器</span></a></li><li class=""><a href="/posts/python-module.html"><span class="rail-chapters__num">10</span><span class="rail-chapters__title">创建 Python 模块</span></a></li><li class="rail-chapters__group"><span>C/C++</span></li><li class=""><a href="/posts/cpp.html"><span class="rail-chapters__num">11</span><span class="rail-chapters__title">C/C++ 编程语言</span></a></li><li class="rail-chapters__group"><span>Rust</span></li><li class=""><a href="/posts/rust.html"><span class="rail-chapters__num">12</span><span class="rail-chapters__title">Rust 编程语言</span></a></li><li class="rail-chapters__group"><span>Java</span></li><li class=""><a href="/posts/java.html"><span class="rail-chapters__num">13</span><span class="rail-chapters__title">Java</span></a></li><li class="is-current"><a href="/posts/java-bean.html" aria-current="page"><span class="rail-chapters__num">14</span><span class="rail-chapters__title">Spring Bean 的使用</span></a></li>
+        </ol>
+        
+      </div>
+      
+    </div>
+  </details>
+    <div class="article-layout has-rail">
+      <article class="article">
+        <header class="article-head">
+          <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/series/programming/">编程语言</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Spring Bean 的使用</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span>第 14 章 · 编程语言</p>
+          <h1>Spring Bean 的使用</h1>
+          <p class="article-summary">在 Spring 中获取 Bean 的实践与常见坑。</p>
+          <div class="article-meta">
+            <span class="meta-item"><time datetime="2022-08-13">2022 年 8 月 13 日</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><span>1 分钟阅读</span></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><a href="/series/programming/">编程语言 · 第 14 章</a></span>
+          </div>
+        </header>
+        <div class="prose">
+          <p>最近在做一个项目的时候遇到一个问题，期望在main方法里面获取到Spring容器里的类，由于main函数是整个代码的入口。所以，直接获取是获取不到的，必须借助其它方法来实现。</p>
+<p>首先，创建一个BeanUtil类</p>
+<pre><code class="language-java">package com.tuya.demo.java.starter;
+
+import org.springframework.context.ConfigurableApplicationContext;
+
+public class BeanUtil {
+
+    public static ConfigurableApplicationContext applicationContext;
+
+    public static &lt;T&gt; T getBean(Class&lt;T&gt; c){
+        return applicationContext.getBean(c);
+    }
+}
+
+</code></pre>
+<p>然后我们在Starter里面把Spring上下文注入进去</p>
+<pre><code class="language-java">public class DemoJavaStarterApplication {
+    public static void main(String[] args) {
+        ConfigurableApplicationContext run = SpringApplication.run(DemoJavaStarterApplication.class, args);
+        BeanUtil.applicationContext = run;
+        GrpcConsumerService grpc = BeanUtil.getBean(GrpcConsumerService.class);
+        System.out.println(&quot;====================================&quot;);
+        System.out.println(grpc);
+        System.out.println(&quot;====================================&quot;);
+    }
+}
+</code></pre>
+        </div>
+        
+        <nav class="chapter-pager" aria-label="系列章节导航">
+    <a class="pager-card pager-card--prev" href="/posts/java.html"><span class="pager-card__label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg> 上一章</span><strong>Java</strong></a>
+    <a class="pager-card pager-card--next" href="/series/programming/"><span class="pager-card__label">回到系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span><strong>编程语言</strong></a>
+  </nav>
+        <footer class="article-foot">
+          <div class="end-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="article-foot__row">
+            <div class="article-tags"><a class="tag tag--article" href="/tags/programming/">#编程语言</a><a class="tag tag--article" href="/tags/java/">#Java</a></div>
+            <a class="text-link article-return" href="/series/programming/">返回系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <p class="article-colophon">写于 2022.08.13。文中内容仅代表个人当时的理解。</p>
+        </footer>
+      </article>
+      <aside class="article-rail" aria-label="系列目录与本页目录">
+        <div class="rail-series">
+    <p class="rail-label">系列</p>
+    <h2 class="rail-series__title"><a href="/series/programming/">编程语言</a></h2>
+    <div class="rail-series__progress">
+      <span>第 14 / 14 章</span>
+      <span>100%</span>
+    </div>
+    <div class="rail-bar" aria-hidden="true"><span style="width:100%"></span></div>
+    <ol class="rail-chapters">
+      <li class="rail-chapters__group"><span>Golang</span></li><li class="">
+          <a href="/posts/golang.html">
+            <span class="rail-chapters__num">01</span>
+            <span class="rail-chapters__title">Golang</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/golang-effective.html">
+            <span class="rail-chapters__num">02</span>
+            <span class="rail-chapters__title">Effective Go 笔记</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Python</span></li><li class="">
+          <a href="/posts/python.html">
+            <span class="rail-chapters__num">03</span>
+            <span class="rail-chapters__title">Python</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-object.html">
+            <span class="rail-chapters__num">04</span>
+            <span class="rail-chapters__title">Python 对象、引用与垃圾回收</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-set-dict.html">
+            <span class="rail-chapters__num">05</span>
+            <span class="rail-chapters__title">Python set 与 dict</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-class.html">
+            <span class="rail-chapters__num">06</span>
+            <span class="rail-chapters__title">Python 类与对象</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-metaclass.html">
+            <span class="rail-chapters__num">07</span>
+            <span class="rail-chapters__title">Python 元类与属性</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-sequence.html">
+            <span class="rail-chapters__num">08</span>
+            <span class="rail-chapters__title">Python 自定义序列类</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-iterator.html">
+            <span class="rail-chapters__num">09</span>
+            <span class="rail-chapters__title">Python 迭代器与生成器</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-module.html">
+            <span class="rail-chapters__num">10</span>
+            <span class="rail-chapters__title">创建 Python 模块</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>C/C++</span></li><li class="">
+          <a href="/posts/cpp.html">
+            <span class="rail-chapters__num">11</span>
+            <span class="rail-chapters__title">C/C++ 编程语言</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Rust</span></li><li class="">
+          <a href="/posts/rust.html">
+            <span class="rail-chapters__num">12</span>
+            <span class="rail-chapters__title">Rust 编程语言</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Java</span></li><li class="">
+          <a href="/posts/java.html">
+            <span class="rail-chapters__num">13</span>
+            <span class="rail-chapters__title">Java</span>
+            
+          </a>
+        </li><li class="is-current">
+          <a href="/posts/java-bean.html" aria-current="page">
+            <span class="rail-chapters__num">14</span>
+            <span class="rail-chapters__title">Spring Bean 的使用</span>
+            
+          </a>
+        </li>
+    </ol>
+    
+    
+  </div>
+      </aside>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

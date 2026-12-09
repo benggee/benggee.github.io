@@ -1,0 +1,95 @@
+# /etc/nginx/sites-available/blog.conf
+#
+# 将本文件复制到服务器后，替换：
+#   blog.example.com       你的域名
+#   /var/www/blog           dist/ 的部署目录
+#   /etc/letsencrypt/...   你的 TLS 证书路径
+#
+# 生成权限规则（每次改完文章可见性后重新运行）：
+#   npm run build -- --target server
+#   sudo cp deploy/nginx/access.conf /etc/nginx/snippets/blog-access.conf
+#   sudo nginx -t && sudo systemctl reload nginx
+#
+# 注意：本示例假设站点部署在域名根路径 /。如果部署在子路径，
+# root 与 location 需要一起调整，或直接给博客一个独立子域名。
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name blog.example.com;
+
+    return 301 https://$host$request_uri;
+}
+
+server {
+    # Nginx 1.25.1+ 可以改成：
+    #   listen 443 ssl;
+    #   http2 on;
+    # 这里保留兼容旧版本的写法。
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+
+    server_name blog.example.com;
+
+    root /var/www/blog;
+    index index.html;
+    charset utf-8;
+    autoindex off;
+    server_tokens off;
+
+    ssl_certificate     /etc/letsencrypt/live/blog.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/blog.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+    ssl_session_tickets off;
+
+    # 可选的安全响应头。受保护 location 里的 add_header 会让它们在该
+    # location 内失效，但页面本身仍有 CSP meta 与 noindex meta。
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    error_page 404 /404.html;
+    error_page 401 /401.html;
+
+    # 由 npm run build -- --target server 生成
+    include /etc/nginx/snippets/blog-access.conf;
+
+    location = /401.html {
+        internal;
+        add_header Cache-Control "no-store" always;
+    }
+
+    location = /404.html {
+        internal;
+    }
+
+    location = /search-index.json {
+        add_header Cache-Control "no-cache" always;
+        try_files $uri =404;
+    }
+
+    # 构建产物没有哈希文件名，资源缓存不要太长；重新部署后建议刷新一次。
+    location /assets/ {
+        expires 7d;
+        try_files $uri =404;
+    }
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types
+        text/plain
+        text/css
+        text/xml
+        application/javascript
+        application/json
+        application/xml
+        image/svg+xml;
+}

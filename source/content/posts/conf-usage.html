@@ -1,0 +1,60 @@
+---
+{
+  "title": "Apollo 配置中心使用",
+  "slug": "conf-usage",
+  "type": "series",
+  "date": "2022-08-13",
+  "summary": "Apollo 配置中心的部署、Meta Service 与 Golang 使用示例。",
+  "tags": [
+    "云原生",
+    "配置管理"
+  ],
+  "series": "cloud-native",
+  "chapter": 11,
+  "section": "配置管理",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h2>apollo使用逻辑</h2>
+<h3>安装部署：</h3>
+<p>https://ctripcorp.github.io/apollo/#/zh/deployment/distributed-deployment-guide</p>
+<h3>Meta Service信息：</h3>
+<p>管理工具&gt; 系统信息</p>
+<pre><code>环境: DEV
+Active: true
+Meta server地址: http://121.43.234.180:8080
+</code></pre>
+<h3>Web界面：</h3>
+<p>http://1.1.2.1:8070 </p>
+<p>端口可在startsh脚本里面查看</p>
+<h2>使用示例（Golang）</h2>
+<pre><code class="language-go">import (
+    &quot;fmt&quot;
+    &quot;github.com/philchia/agollo/v4&quot;
+)
+
+
+func main() {
+    apollo := agollo.NewClient(&amp;agollo.Conf{
+        AppID:          &quot;apollo-more-appid&quot;,
+        Cluster:        &quot;default&quot;,
+        NameSpaceNames: []string{&quot;application.properties&quot;},
+        MetaAddr:       &quot;http://1.1.2.1:8080&quot;,
+    })
+    apollo.Start()
+
+
+    allKyes := apollo.GetAllKeys()
+
+    fmt.Println(allKyes)
+
+
+    host := apollo.GetString(&quot;mysql.dns&quot;)
+    fmt.Println(host)
+    user := apollo.GetString(&quot;mysql.user&quot;)
+    fmt.Println(user)
+    passwd := apollo.GetString(&quot;mysql.passwd&quot;)
+    fmt.Println(passwd)
+}
+</code></pre>

@@ -1,0 +1,16 @@
+{
+  "slug": "workbench",
+  "title": "程序员工作台",
+  "description": "Vim、Git、Mac、GDB 与字符编码：每天都会用到的工具。",
+  "visibility": "public",
+  "status": "complete",
+  "startDate": "2022-08-13",
+  "tags": [
+    "工具",
+    "Vim",
+    "Git",
+    "Mac",
+    "GDB"
+  ],
+  "order": 10
+}

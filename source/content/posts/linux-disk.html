@@ -1,0 +1,211 @@
+---
+{
+  "title": "文件系统与磁盘管理",
+  "slug": "linux-disk",
+  "type": "series",
+  "date": "2020-12-06",
+  "summary": "内存、磁盘、Swap、RAID 与 LVM 的查看和管理。",
+  "tags": [
+    "Linux"
+  ],
+  "series": "linux",
+  "chapter": 7,
+  "section": "基础",
+  "visibility": "public",
+  "listed": true
+}
+---
+<pre><code class="language-shell"># free
+# free -m
+# free -h
+
+# top
+</code></pre>
+<h2>磁盘查看</h2>
+<pre><code class="language-shell"># fdisk
+# df -h
+# ls -lh  /xxx
+# du /xxx    //实际占用空间
+# dd if=/dev/zero  bs=4M count=10 of=afile   // 表示从dev/zero里面每次读4M一共读10次，写入afile
+# dd if=/dev/zero  bs=4M count=10 seek=20 of=afile  // seek=20表示跳过20个块之后再开始写入
+</code></pre>
+<h2>文件系统</h2>
+<p>ext4、xfs、NTFS</p>
+<p>ext4文件系统基本结构</p>
+<ul>
+<li>超级块</li>
+</ul>
+<p>​   记录了文件系统、分区中文件总数，在创建文件的时候计算的</p>
+<ul>
+<li>超级块副本</li>
+</ul>
+<p>​   超级块的副本</p>
+<ul>
+<li>i节点（inode）</li>
+</ul>
+<p>​   记录每个文件的信息，名称、大小、编号、权限，文件名记录在文件节点父节点的i节点</p>
+<pre><code class="language-shell"># ls -i  // 查看i节点信息
+</code></pre>
+<ul>
+<li>数据块（datablock）</li>
+</ul>
+<p>​   实际数据存放的位置，如果一个数据块装不下，会创建多个数据块挂在i节点</p>
+<p>在统计文件个数和大小的时候，ls查看的是i节点的信息，du统计的是数据块的实际信息，所以这两者有一定的差别</p>
+<h2>i节点和数据块操作</h2>
+<p>以一个文件afile为例</p>
+<pre><code class="language-shell"># touch afile
+# ls -li afile 
+</code></pre>
+<p>结果如下：</p>
+<p>12053 -rw-r--r--. 1 root root 0 12月  6 02:32 afile</p>
+<p>其中12053就是i结节编号</p>
+<p>文件创建默认是4K， 如何创建小文件？？</p>
+<h4>对于cp来讲</h4>
+<p>复制出来的文件的i节点和datablock都是新的</p>
+<h4>对于mv来讲</h4>
+<p>只会修改父目录里记录的文件名，但如果mv是将文件移动到其它分区，会重建i节点和datablock</p>
+<h4>对于vim来讲</h4>
+<p>修改文件会修改文件的i节点</p>
+<h4>对于rm来讲</h4>
+<p>将文件名和i节点断开</p>
+<h4>ln增加i节点链接</h4>
+<p><strong>硬链</strong></p>
+<p>硬链会将两个文件指向同一个i节点</p>
+<pre><code class="language-shell"># ln afile bfile  
+</code></pre>
+<p><strong>软链</strong></p>
+<p>软链两个文件的i节点是不一样的，会创建一个新的文件</p>
+<pre><code class="language-shell"># ln -s afile aafile
+</code></pre>
+<p>文件权限管理facl</p>
+<pre><code class="language-shell"># getfacl afile
+# setfacl -m u:user1:r afile  // -m表示赋予权限，-x表示收回权限   -u表示用户 -g表示组 
+</code></pre>
+<h2>分区和挂载</h2>
+<p>fdisk</p>
+<p>mkfs</p>
+<p>parted     大于2T的硬盘</p>
+<p>mount   </p>
+<p>配置文件  /etc/fstab</p>
+<pre><code class="language-shell"># fdisk -l  // 查看设备
+# fdisk /dev/sdc  // 对sdc分区
+  &gt; n  // 新建分区  
+  &gt; p  // 显示分区
+  &gt; w  // 保存
+
+# mkfs.ext4 /dev/sdc1   // 格式化
+# mkdir /mnt/sdc1
+# mount -t ext4  /dev/sdc1  /mnt/sdc1
+# mount -t auto  /dev/sdc1  /mnt/sdc1
+# mount /dev/sdc1 /mnt/sdc1
+# mount  // 查看挂载情况
+</code></pre>
+<p>修改/etc/fstab文件固化</p>
+<p>UUID=2df301b1-8c07-4d01-b861-b6f447368046  / ext4    defaults,noatime 0 0
+UUID=4BCA-2C96  /boot vfat    defaults,noatime 0 0
+UUID=58dfd3b7-8eb2-41d6-b98f-e01e03127478  swap swap    defaults,noatime 0 0</p>
+<p>增加如下配置</p>
+<p>/dev/sdc1   /mnt/sdc1   ext4  defaults  0 0</p>
+<h2>用户磁盘配额</h2>
+<p>这里以xfs文件系统为例</p>
+<pre><code class="language-shell"># mkfs.xfs  /dev/sdb1
+# mkdir /mnt/disk1
+# mount -o uquota,gquota  /dev/sb1  /mnt/disk1
+# chmod 1777  /mnt/disk1
+# xfs_quota -x -c 'report -ugibh' /mnt/disk1
+# xfs_quota -x -c 'limit -u isoft=5 ihard=10 user1' /mnt/disk1
+</code></pre>
+<h2>交换分区查看与创建</h2>
+<p>使用分区方式</p>
+<pre><code class="language-shell"># fdisk /dev/sdd  // 建立分区
+# mkswap /dev/sdd1 
+# swapon /dev/sdd1
+# free -m 
+# swapoff /dev/sdd1
+</code></pre>
+<p>使用文件方式</p>
+<p>需要准备一个对应大小的文件</p>
+<pre><code class="language-shell"># dd if=/dev/zero bs=4M count=1024 of=/swapfile
+# chmod 600 /swapfile
+# mkswap  /swapfile 
+# swapon /swapfile
+# free -m 
+</code></pre>
+<p>固化/etc/fstab</p>
+<p>/swapfile   swap   swap  defaults  0 0</p>
+<h2>软件RAID的使用</h2>
+<p>RAID常见级别</p>
+<p>RAID 0 striping 条带方式，提高单盘吞吐率</p>
+<p>RAID 1 mirroring  镜像方式，提高可靠性</p>
+<p>RAID 5 有奇偶校验</p>
+<p>RAID 10 是RAID 1与RAID 0的结合</p>
+<pre><code class="language-shell"># yum install mdadm
+...  创建三个大小一样的分区 sdb1  sda1  sdc1
+// -a 表示同意创建分区
+// -l 级别
+// -n 几块硬盘是活动的
+# mdadm -C /dev/md0 -a yes -l1 -n2 /dev/sd[a,b]1 
+# mdadm -D /dev/md0   // 查看信息
+// 增加配置项
+# echo DEVICE /dev/sd[a,b]1 
+# echo DEVICE /dev/sd[a,b]1  &gt;&gt; /etc/mdadm.conf
+# mdadm -Evs &gt;&gt; /etc/mdadm.conf
+// 格式化
+# mkfs.xfs  /dev/md0
+# mkdir /mnt/md0
+# mount /dev/md0 /mnt/md0
+# mdadm --stop /dev/md0
+# dd if=/dev/zero of=/dev/sdb1 bs=1M count=1  // 破坏分区
+</code></pre>
+<p>​   此时就可以往/mnt/md0写数据了</p>
+<h2>逻辑卷LVM的使用</h2>
+<ol>
+<li>添加硬盘</li>
+</ol>
+<p>这里假如我们有sda1、sdb1、sdc1</p>
+<ol start="2">
+<li>创建逻辑卷</li>
+</ol>
+<p><code>shell
+   # pvcreate /dev/sd[a,b,c]1
+   # vgcreate vg1 /dev/sdb1 /dev/sdc1   // 将sdb1和sdc1加入到逻辑卷组vg1
+   # pvs  // 查看卷组信息
+   # vgs  // 查看有哪些卷组
+   # lvcreate -L 100M -n lv1  vg1   // 创建逻辑卷 -n表示名字 vg1表示从vg1逻辑卷组创建
+   # mkdir /mnt/lv1
+   # mkfs.xfs /dev/vg1/lv1
+   # mount /dev/vg1/lv1 /mnt/lv1</code></p>
+<p>如果要固化，编辑/etc/fstab</p>
+<p>​       在上面其实还可以加一层RAID</p>
+<ol start="3">
+<li>扩充root目录LV</li>
+</ol>
+<p><code>shell
+   # mount | grep root
+   # lvs 
+   # vgextend centos  /dev/sdd1扩充LV</code></p>
+<ol start="4">
+<li>扩充LV</li>
+</ol>
+<p><code>shell
+   # lvextend -L +50G /dev/centos/root
+   # lvs</code></p>
+<ol start="5">
+<li>文件系统扩充</li>
+</ol>
+<p><code>shell
+   # df -h
+   # xfs_growfs /dev/centos/root
+   # df -h</code></p>
+<h2>实例1：解决树莓派空间缩水的问题</h2>
+<pre><code class="language-shell"># df -h 
+# cat /sys/block/mmcblk0/mmcblk0p2/start  // 查看第二分区的起始地址，后面分区的时候的起始位置 
+# fdisk /dev/mmcblk0
+    &gt; d 删除分区
+    &gt; n 创建分区
+    &gt; p 创建主分区
+    &gt; 输入第一次得到的起始扇区
+    &gt; w
+# reboot
+# resize2fs /dev/mmcblk0p2
+</code></pre>

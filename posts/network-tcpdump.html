@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>tcpdump 抓包 · 程序员班吉</title>
+  <meta name="description" content="tcpdump 的捕获参数、过滤表达式与协议过滤用法。" />
+  <link rel="canonical" href="https://benggee.github.io/posts/network-tcpdump.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="tcpdump 抓包" />
+  <meta property="og:description" content="tcpdump 的捕获参数、过滤表达式与协议过滤用法。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/posts/network-tcpdump.html" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  <meta property="article:published_time" content="2022-08-14" />
+    <meta property="article:modified_time" content="2022-08-14" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="tcpdump 抓包" />
+  <meta name="twitter:description" content="tcpdump 的捕获参数、过滤表达式与协议过滤用法。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"tcpdump 抓包","description":"tcpdump 的捕获参数、过滤表达式与协议过滤用法。","datePublished":"2022-08-14","dateModified":"2022-08-14","author":{"@type":"Person","name":"班吉"},"publisher":{"@type":"Organization","name":"程序员班吉"},"inLanguage":"zh-CN","articleSection":["网络","抓包"],"mainEntityOfPage":"https://benggee.github.io/posts/network-tcpdump.html"}</script>
+</head>
+<body class="page-post page-chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/" class="is-active" aria-current="page">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+    <details class="mobile-toc">
+    <summary>
+      <span>系列目录 · 第 2 / 3 章</span>
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="mobile-toc__body">
+      <div class="mobile-series">
+        <a class="mobile-series__title" href="/series/network/">网络与协议</a>
+        <ol class="rail-chapters">
+          <li class="rail-chapters__group"><span>导览</span></li><li class=""><a href="/posts/network.html"><span class="rail-chapters__num">01</span><span class="rail-chapters__title">网络与协议</span></a></li><li class="rail-chapters__group"><span>抓包</span></li><li class="is-current"><a href="/posts/network-tcpdump.html" aria-current="page"><span class="rail-chapters__num">02</span><span class="rail-chapters__title">tcpdump 抓包</span></a></li><li class=""><a href="/posts/network-wireshark.html"><span class="rail-chapters__num">03</span><span class="rail-chapters__title">Wireshark 抓包分析</span></a></li>
+        </ol>
+        
+      </div>
+      <nav class="toc toc--mobile" aria-label="本页目录">
+  <p class="rail-label">本页目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>Expression表达式</a></li><li class="toc__item toc__item--h2"><a href="#section-2" data-toc-link>基于协议域过滤</a></li><li class="toc__item toc__item--h2"><a href="#section-3" data-toc-link>文件操作</a></li><li class="toc__item toc__item--h2"><a href="#section-4" data-toc-link>输出时间戳格式</a></li><li class="toc__item toc__item--h2"><a href="#section-5" data-toc-link>分析信息详情</a></li>
+  </ol>
+</nav>
+    </div>
+  </details>
+    <div class="article-layout has-rail">
+      <article class="article">
+        <header class="article-head">
+          <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/series/network/">网络与协议</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">tcpdump 抓包</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span>第 2 章 · 网络与协议</p>
+          <h1>tcpdump 抓包</h1>
+          <p class="article-summary">tcpdump 的捕获参数、过滤表达式与协议过滤用法。</p>
+          <div class="article-meta">
+            <span class="meta-item"><time datetime="2022-08-14">2022 年 8 月 14 日</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><span>3 分钟阅读</span></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><a href="/series/network/">网络与协议 · 第 2 章</a></span>
+          </div>
+        </header>
+        <div class="prose">
+          <ul>
+<li>-D列举所有网卡设备</li>
+<li>-i选择网卡设备</li>
+<li>-c抓取多少条报文</li>
+<li>--time-stamp-precision 指定捕获时的时间精度，默认毫秒micro，可选纳秒nano</li>
+<li>-s指定每条报文的最大字节数，默认262144字节</li>
+</ul>
+<h2 id="section-1">Expression表达式</h2>
+<h4>Primitives原语：由名称或数字，以及描述它的多个限定词组成</h4>
+<ul>
+<li>
+<p>qualifiers限定词
+    <strong>Type: 设置数字或者名称所指定的类型，例如 host www.baidu.com</strong>
+        host, port
+        net, 设定子网， net 192.168.0.0 mask 255.255.255.0 等价于 net 192.168.0.0/24
+        portrange, 设置端口范围，例如portrange 6000-8000</p>
+<p><strong>Dir: 设置网络出入方向，例如 dst port 80</strong>
+    src、dst、src or dst、 src and dst
+    ra、ta、addr1、addr2、addr3、addr4(仅对IEEE802.11 Wireless LAN有效)</p>
+<p><strong>Proto: 指定协议类型，例如 udp</strong>
+    ether、fddi、tr、 wlan、 ip、 ip6、 arp、 rarp、 decnet、 tcp、udp、icmp、igmp、icmp、 igrp、pim、ah、esp、vrrp</p>
+<p><strong>其他</strong>
+    • gateway：指明网关 IP 地址，等价于 ether host ehost and not host host 
+    • broadcast：广播报文，例如 ether broadcast 或者 ip broadcast 
+    • multicast：多播报文，例如 ip multicast 或者 ip6 multicast 
+    • less, greater：小于或者大于
+- 原语运算符
+与： &amp;&amp; 或者  and
+或： || 或者 or
+非： ！或者 not</p>
+</li>
+<li>
+<p>举例：src or dst portrange 6000-8000 &amp;&amp; tcp or ip6</p>
+</li>
+</ul>
+<h2 id="section-2">基于协议域过滤</h2>
+<h4>捕获所有TCP中的RST报文</h4>
+<pre><code>tcp[13]&amp;4==4
+</code></pre>
+<h4>抓取HTTP GET报文</h4>
+<pre><code>port 80 and tcp[((tcp[12:1]&amp;0xf0)&gt;&gt;2):4] = 0x47455420
+   注意：47455420是ASCII码的16进制，表示 “GET”
+   TCP报头可能不只20字节，data offset提示了承载数据的偏移，但它以4字节为单位
+</code></pre>
+<p><img alt="image.jpeg" src="/files/network-tcpdump/tcpdump-001.jpeg" / loading="lazy" decoding="async"></p>
+<h2 id="section-3">文件操作</h2>
+<ul>
+<li>-w 输出结果至文件</li>
+<li>-C 限制输入文件的大小，超出后以后缀加1等数字的形式递增。注意：单位是1000000字节</li>
+<li>-W 指定输出文件的最大数量，到达后会重新覆写第1个文件</li>
+<li>-G 指定每隔N秒就重新输出至新文件，注意-w参数应基于strftime参数指定文件名</li>
+<li>-r 读取一个抓包文件</li>
+<li>-V 将待读取的多个文件名写入一个文件中，通过读取该文件同时读取多个文件</li>
+</ul>
+<h2 id="section-4">输出时间戳格式</h2>
+<ul>
+<li>-t 不显示时间戳</li>
+<li>-tt 自1970-01-01 00:00:00至今的秒数</li>
+<li>-ttt 显示邻近两行报文间经过的秒数</li>
+<li>-tttt 带日期的完整时间</li>
+<li>-ttttt 自第一个抓取的报文起经历的秒数</li>
+</ul>
+<h2 id="section-5">分析信息详情</h2>
+<ul>
+<li>-e 显示数据链路层头部</li>
+<li>-q 不显示传输层信息</li>
+<li>-v 显示网络层头部更多的信息，如TTL, id等</li>
+<li>-n 显示IP地址、数字端口代替hostname等</li>
+<li>-S TCP信息以绝对序列号替代相对序列号</li>
+<li>-A 以ASCII方式显示报文内容，适用HTTP分析</li>
+<li>-x 以16进制方式显示报文内容，显示数据链路层</li>
+<li>-xx 以16进制方式显示报文内容，显示数据链路层</li>
+<li>-X 同时以16进制及ASCII方式显示报文内容，不显示数据链路层</li>
+<li>-XX 同时以16进制及ASCII方式显示报文内容，显示数据链路层</li>
+</ul>
+        </div>
+        
+        <nav class="chapter-pager" aria-label="系列章节导航">
+    <a class="pager-card pager-card--prev" href="/posts/network.html"><span class="pager-card__label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg> 上一章</span><strong>网络与协议</strong></a>
+    <a class="pager-card pager-card--next" href="/posts/network-wireshark.html"><span class="pager-card__label">下一章 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span><strong>Wireshark 抓包分析</strong></a>
+  </nav>
+        <footer class="article-foot">
+          <div class="end-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="article-foot__row">
+            <div class="article-tags"><a class="tag tag--article" href="/tags/network/">#网络</a><a class="tag tag--article" href="/tags/packet-capture/">#抓包</a></div>
+            <a class="text-link article-return" href="/series/network/">返回系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <p class="article-colophon">写于 2022.08.14。文中内容仅代表个人当时的理解。</p>
+        </footer>
+      </article>
+      <aside class="article-rail" aria-label="系列目录与本页目录">
+        <div class="rail-series">
+    <p class="rail-label">系列</p>
+    <h2 class="rail-series__title"><a href="/series/network/">网络与协议</a></h2>
+    <div class="rail-series__progress">
+      <span>第 2 / 3 章</span>
+      <span>67%</span>
+    </div>
+    <div class="rail-bar" aria-hidden="true"><span style="width:67%"></span></div>
+    <ol class="rail-chapters">
+      <li class="rail-chapters__group"><span>导览</span></li><li class="">
+          <a href="/posts/network.html">
+            <span class="rail-chapters__num">01</span>
+            <span class="rail-chapters__title">网络与协议</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>抓包</span></li><li class="is-current">
+          <a href="/posts/network-tcpdump.html" aria-current="page">
+            <span class="rail-chapters__num">02</span>
+            <span class="rail-chapters__title">tcpdump 抓包</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/network-wireshark.html">
+            <span class="rail-chapters__num">03</span>
+            <span class="rail-chapters__title">Wireshark 抓包分析</span>
+            
+          </a>
+        </li>
+    </ol>
+    
+    <nav class="toc toc--rail" aria-label="本文目录">
+  <p class="rail-label">本文目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>Expression表达式</a></li><li class="toc__item toc__item--h2"><a href="#section-2" data-toc-link>基于协议域过滤</a></li><li class="toc__item toc__item--h2"><a href="#section-3" data-toc-link>文件操作</a></li><li class="toc__item toc__item--h2"><a href="#section-4" data-toc-link>输出时间戳格式</a></li><li class="toc__item toc__item--h2"><a href="#section-5" data-toc-link>分析信息详情</a></li>
+  </ol>
+</nav>
+  </div>
+      </aside>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+---
+{
+  "title": "AWK 原理与使用",
+  "slug": "linux-awk",
+  "type": "series",
+  "date": "2022-09-11",
+  "summary": "AWK 的执行流程、字段处理、操作符与常用示例。",
+  "tags": [
+    "Linux"
+  ],
+  "series": "linux",
+  "chapter": 12,
+  "section": "基础",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h3>AWK执行流程</h3>
+<ul>
+<li>主循环前置操作BEGIN{}</li>
+<li>主输入循环{}</li>
+<li>所有文件完成执行END{}</li>
+</ul>
+<p>BEGIN{} 可以设置在主循环{}之前设置环境变量等操作，比如设置分隔符：</p>
+<pre><code>// 将分隔符设置成&quot;:&quot;
+$ awk 'BEGIN{FS=&quot;:&quot;}{print $1}' /etc/passwd
+</code></pre>
+<p>主循环{}从文件或者管道循环一行一行读取内容，{}内的指令是针对这一行处理，比如输出每行第二列：</p>
+<pre><code>$ docker images | awk '{print $3}'
+IMAGE
+ff3b5098b416
+5d0da3dc9764
+</code></pre>
+<p>END{}在主循环{}处理完之后执行</p>
+<h3>AWK核心概念</h3>
+<ul>
+<li>每一行称作AWK的记录</li>
+<li>使用空格、制表符分隔开的单词称作字段</li>
+<li>可以自己指定分隔的字段</li>
+</ul>
+<p>指定自己的分隔字段，比如：</p>
+<pre><code>$ head -5 /etc/passwd | awk -F &quot;:&quot; '{print $1}'
+$ awk -F &quot;'&quot; '/^menu/{ print x++,$2 }' /boot/grub2/grub.cfg  // 每行menu开头，'分隔，x每行行号累加
+</code></pre>
+<p>其中，-F表示重置分隔符为":"</p>
+<h3>字段引用</h3>
+<ul>
+<li>awk '{print $1,$2,$3,$n}' filename</li>
+<li>awk -F ":" '{print $1, $2, $3}' filename</li>
+</ul>
+<h3>赋值操作符</h3>
+<pre><code>var1 = &quot;name&quot;
+var2 = &quot;hello&quot; &quot;world&quot;   // 最终 helloworld
+</code></pre>
+<p>++/--/+=/-=/*=//=/%=/^=</p>
+<h4>算术操作符</h4>
+<ul>
+<li>+、-、*、/、%、^</li>
+</ul>
+<h4>关系操作符</h4>
+<ul>
+<li>&lt;、 &gt;、 &lt;=、 &gt;=、 ==、 !=、 ~、 !~</li>
+</ul>
+<h4>系统变量</h4>
+<ul>
+<li>FS、OFS，FS表示输入分隔符，OFS表示输出分隔符</li>
+</ul>
+<p><code>$ head -5 /etc/passwd | awk 'BEGIN{FS=":";OFS="-"} {print $1, $2}'</code></p>
+<ul>
+<li>RS记录分隔符，指定行分隔符</li>
+</ul>
+<p><code>$ head -5 /etc/passwd | awk 'BEGIN{RS=":"}{print $0}'</code></p>
+<ul>
+<li>NR和FNR，表示行数</li>
+</ul>
+<p><code>$ head -5 /etc/passwd | awk '{print NR, $0}'  // NR显示行号
+  $ awk '{print FNR, $1}' /etc/hosts  /etc/hosts  // 多个文件FNR每个文件从头记数</code></p>
+<ul>
+<li>NF字段数量，最后一个字段内容可以用$NF取出</li>
+</ul>
+<p><code>$ head -i kpi.txt | awk '{for(c2;c&lt;=NF;c++) sum = sum+$c }' // 累加 NF表示每行字段数量
+  $ head -5 /etc/passwd | awk 'BEGIN{FS=":"}{print NF}'    // NF表示字段数量
+  $ head -5 /etc/passwd | awk 'BEGIN{FS=":"}{print $NF}'   // 最后一个字段内容</code></p>
+<h3>关系操作符</h3>
+<p>示例文件：kpi.txt</p>
+<pre><code>user1 70 72 74 76 74 72
+user2 80 82 84 82 80 78
+user3 60 61 63 64 65 62
+user4 90 89 88 87 86 85 
+user5 45 60 63 62 61 50
+</code></pre>
+<p>示例：</p>
+<pre><code>$ awk '{if($2&gt;=80) print $1}' kpi.txt // 如果第行第二个字段大于等于80，输出第一个字段
+$ awk '{if($2&gt;=80) { print $1; print $2} }'  kpi.txt // 条件语句中，多个语句用&quot;{}&quot;括起来
+</code></pre>
+<h4>循环</h4>
+<p>while循环</p>
+<pre><code>while(表达式)
+    awk语句
+</code></pre>
+<p>do循环</p>
+<pre><code>do {
+    awk 语句
+} while(表达式)
+</code></pre>
+<p>For循环</p>
+<pre><code>for (i=0;i&lt;NF;i++)
+    awk 语句
+</code></pre>
+<p>循环控制</p>
+<ul>
+<li>break</li>
+<li>Continue</li>
+</ul>
+<p>for循环示例</p>
+<pre><code>$ head -1 kpi.txt | awk '{for(c2;c&lt;=NF;c++) print $c}'    // c表示第几列，NF表示字段数，$c表示输出第c列字段的值
+$ head -i kpi.txt | awk '{for(c2;c&lt;=NF;c++) sum = sum+$c }' // 累加
+$ head -i kpi.txt | awk '{for(c2;c&lt;=NF;c++) { sum = sum+$c; print sum } }' // 累加
+$ head -i kpi.txt | awk '{sum=0; for(c2;c&lt;=NF;c++) { sum = sum+$c; print sum/(NF-1) } }' // 求平均值
+</code></pre>
+<h4>数组</h4>
+<ul>
+<li>
+<p>数组名[下标] = 值</p>
+</li>
+<li>
+<p>遍历 </p>
+</li>
+</ul>
+<p><code>for (变量 in 数组)</code></p>
+<ul>
+<li>删除元素</li>
+</ul>
+<p><code>delete 数组[下标]</code></p>
+<pre><code>$ awk '{sum=0; for(c=2;c&lt;=NF;c++) sum+=$c; average[$1]=sum/(NF-1)} END{for(user in average) print user, average[user]}'  kpi.txt
+
+$ awk '{sum=0; for(c=2;c&lt;=NF;c++) sum+=$c; average[$1] = sum/(NF-1)} END {for(user in average) sum2+=average[user]; print sum2/NR}' kpi.txt  // 求所有人平均值的平均值  
+</code></pre>
+<h5>使用文件保存awk脚本</h5>
+<p>vi avg.awk</p>
+<p>awk -f avg.awk kpi.txt</p>
+<h4>参数ARGC/ARGV</h4>
+<p>vi  argv.awk  </p>
+<pre><code>BEGIN {
+    for (i=0;i&lt;ARGC;i++)
+        print ARGV[i]
+
+    print ARGC
+
+}
+</code></pre>
+<ul>
+<li>
+<p>ARGC 表示参数个数</p>
+</li>
+<li>
+<p>ARGV 表示参数数组</p>
+</li>
+</ul>
+<p>示例</p>
+<pre><code>{
+    sum = 0
+    for (c = 2; c &lt;= NF; c++)
+        sum += $c
+
+    average[$1] = sum / (NF-1)
+
+    if (average[$1] &gt;= 80)
+        letter = &quot;S&quot;
+    else if (average[$1] &gt;= 70)
+        letter = &quot;A&quot;
+    else if (average[$1] &gt;= 60)
+        letter = &quot;B&quot;
+    else 
+        letter = &quot;C&quot;
+
+
+    letter_all[letter]++
+
+}
+END {
+    for (user in average)
+        sum_all += average[user]
+
+    avg_all = sum_all / NR
+
+    for (user in average) 
+        if (average[user] &gt; avg_all)
+            above ++
+        else 
+            below++
+
+    print &quot;above&quot;, above
+    print &quot;below&quot;, below
+
+    print &quot;S:&quot;, letter_all[&quot;S&quot;]
+    print &quot;A:&quot;, letter_all[&quot;A&quot;]
+    print &quot;B:&quot;, letter_all[&quot;B&quot;]
+    print &quot;C:&quot;, letter_all[&quot;C&quot;]
+
+}
+</code></pre>
+<h4>函数</h4>
+<ul>
+<li>sin() </li>
+<li>cos()</li>
+<li>int()</li>
+<li>rand() 0-1 伪随机</li>
+<li>srand()  </li>
+<li>
+<p>awk 'BEGIN{pi=3.14; print int(pi)}'</p>
+</li>
+<li>
+<p>gsub(r, s, t)</p>
+</li>
+<li>index(s, t)</li>
+<li>length(s)</li>
+<li>match(s, r)</li>
+<li>split(s, a, sep)</li>
+<li>sub(r, s, t)</li>
+<li>substr(s, p, n)</li>
+</ul>
+<h4>自定义函数</h4>
+<p>function 函数名 （参数） {
+    awk 语句
+    return awk变量
+}</p>
+<pre><code>awk 'function a(){return 0} BEGIN{ print a() }'   // 函数要放在主输入循环前面
+</code></pre>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>Redis 集群部署 · 程序员班吉</title>
+  <meta name="description" content="Redis Cluster 的安装、配置与节点加入。" />
+  <link rel="canonical" href="https://benggee.github.io/posts/redis-install.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="Redis 集群部署" />
+  <meta property="og:description" content="Redis Cluster 的安装、配置与节点加入。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/posts/redis-install.html" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  <meta property="article:published_time" content="2022-08-13" />
+    <meta property="article:modified_time" content="2022-08-13" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Redis 集群部署" />
+  <meta name="twitter:description" content="Redis Cluster 的安装、配置与节点加入。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Redis 集群部署","description":"Redis Cluster 的安装、配置与节点加入。","datePublished":"2022-08-13","dateModified":"2022-08-13","author":{"@type":"Person","name":"班吉"},"publisher":{"@type":"Organization","name":"程序员班吉"},"inLanguage":"zh-CN","articleSection":["中间件","Redis"],"mainEntityOfPage":"https://benggee.github.io/posts/redis-install.html"}</script>
+</head>
+<body class="page-post page-chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/" class="is-active" aria-current="page">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+    <details class="mobile-toc">
+    <summary>
+      <span>系列目录 · 第 6 / 7 章</span>
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="mobile-toc__body">
+      <div class="mobile-series">
+        <a class="mobile-series__title" href="/series/middleware/">中间件</a>
+        <ol class="rail-chapters">
+          <li class="rail-chapters__group"><span>MySQL</span></li><li class=""><a href="/posts/mysql.html"><span class="rail-chapters__num">01</span><span class="rail-chapters__title">MySQL 命令行指南</span></a></li><li class=""><a href="/posts/mysql-install.html"><span class="rail-chapters__num">02</span><span class="rail-chapters__title">MySQL 双主部署</span></a></li><li class=""><a href="/posts/mysql-users.html"><span class="rail-chapters__num">03</span><span class="rail-chapters__title">MySQL 用户与权限管理</span></a></li><li class=""><a href="/posts/mysql-deadlock.html"><span class="rail-chapters__num">04</span><span class="rail-chapters__title">MySQL 死锁排查</span></a></li><li class="rail-chapters__group"><span>Redis</span></li><li class=""><a href="/posts/redis.html"><span class="rail-chapters__num">05</span><span class="rail-chapters__title">Redis</span></a></li><li class="is-current"><a href="/posts/redis-install.html" aria-current="page"><span class="rail-chapters__num">06</span><span class="rail-chapters__title">Redis 集群部署</span></a></li><li class="rail-chapters__group"><span>Etcd</span></li><li class=""><a href="/posts/etcdctl.html"><span class="rail-chapters__num">07</span><span class="rail-chapters__title">etcdctl 常用命令</span></a></li>
+        </ol>
+        
+      </div>
+      <nav class="toc toc--mobile" aria-label="本页目录">
+  <p class="rail-label">本页目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>机器准备</a></li><li class="toc__item toc__item--h3"><a href="#section-2" data-toc-link>环境初始化</a></li><li class="toc__item toc__item--h3"><a href="#section-3" data-toc-link>下载redis源码并安装</a></li><li class="toc__item toc__item--h3"><a href="#section-4" data-toc-link>构建redis的base目录</a></li><li class="toc__item toc__item--h3"><a href="#section-5" data-toc-link>加入到环境变量</a></li><li class="toc__item toc__item--h2"><a href="#section-6" data-toc-link>Cluster部署</a></li>
+  </ol>
+</nav>
+    </div>
+  </details>
+    <div class="article-layout has-rail">
+      <article class="article">
+        <header class="article-head">
+          <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/series/middleware/">中间件</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Redis 集群部署</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span>第 6 章 · 中间件</p>
+          <h1>Redis 集群部署</h1>
+          <p class="article-summary">Redis Cluster 的安装、配置与节点加入。</p>
+          <div class="article-meta">
+            <span class="meta-item"><time datetime="2022-08-13">2022 年 8 月 13 日</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><span>4 分钟阅读</span></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><a href="/series/middleware/">中间件 · 第 6 章</a></span>
+          </div>
+        </header>
+        <div class="prose">
+          <h2 id="section-1">机器准备</h2>
+<p>操作系统：CentOS 7.8  amd64 </p>
+<p>内存：2G </p>
+<p>CPU：2core</p>
+<table>
+<thead>
+<tr>
+<th>HOST</th>
+<th>IP</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>node1</td>
+<td>192.168.1.221</td>
+<td>节点1</td>
+</tr>
+<tr>
+<td>node2</td>
+<td>192.168.1.222</td>
+<td>节点2</td>
+</tr>
+<tr>
+<td>node3</td>
+<td>192.168.1.223</td>
+<td>节点3</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-2">环境初始化</h3>
+<pre><code class="language-bash">[root@master ~]# yum install -y gcc g++ tcl jemalloc 
+</code></pre>
+<h3 id="section-3">下载redis源码并安装</h3>
+<pre><code class="language-bash">[root@master ~]# wget https://download.redis.io/releases/redis-6.2.2.tar.gz
+[root@master ~]# tar -zxvf redis-6.2.2.tar.gz
+[root@master ~]# cd redis-6.2.2 
+[root@master redis-6.2.2]# make MALLOC=libc
+[root@master redis-6.2.2]# make test
+[root@master redis-6.2.2]# make install
+</code></pre>
+<h3 id="section-4">构建redis的base目录</h3>
+<pre><code class="language-bash">[root@master ~]# mkdir -p /usr/local/redis-6.2/bin
+[root@master ~]# cp redis-6.2.2/src/redis-server /usr/local/redis-6.2/bin
+[root@master ~]# cp redis-6.2.2/src/redis-cli /usr/local/redis-6.2/bin
+[root@master ~]# cp redis-6.2.2/src/redis-benchmark /usr/local/redis-6.2/bin
+</code></pre>
+<h3 id="section-5">加入到环境变量</h3>
+<pre><code class="language-bash">[root@master ~]# vi /etc/profile.d/path.sh
+export PATH=/usr/local/redis-6.2/bin:$PATH
+[root@master ~]# source /etc/profile
+</code></pre>
+<h2 id="section-6">Cluster部署</h2>
+<p>我们在每台机器上模拟出两个实例（通过不同的端口号），但生产环境为了容灾和可用性，应该使用物理机</p>
+<p>下面在每台机器上分别进行下面的操作：</p>
+<pre><code class="language-bash">[root@master ~]# cd /usr/local/redis-6.2/
+[root@master redis-6.2]# mkdir cluster/6379  cluster/7000
+</code></pre>
+<p>然后在6379和7000文件夹下创建配置文件redis.conf，内容如下：</p>
+<pre><code>port 6379
+cluster-enabled yes
+cluster-config-file nodes.conf
+cluster-node-timeout 5000
+appendonly yes
+</code></pre>
+<p>注意，port要改为文件夹对应的端口号</p>
+<p>然后分别进入6379和7000文件夹，进行如下操作：</p>
+<pre><code class="language-bash">[root@master 6379]# redis-server ./redis.conf &amp;
+</code></pre>
+<p>最后，我们配置cluster，如下：</p>
+<pre><code class="language-bash">[root@master ~]# redis-cli --cluster create 192.168.1.221:6379 192.168.1.221:7000 \
+ 192.168.1.222:6379 192.168.1.222:7000 192.168.1.223:6379 192.168.1.223:7000 \
+ --cluster-replicas 1
+
+&gt;&gt;&gt; Performing hash slots allocation on 6 nodes...
+Master[0] -&gt; Slots 0 - 5460
+Master[1] -&gt; Slots 5461 - 10922
+Master[2] -&gt; Slots 10923 - 16383
+Adding replica 192.168.1.221:6379 to 192.168.1.221:7000
+Adding replica 192.168.1.222:6379 to 192.168.1.222:7000
+Adding replica 192.168.1.223:6379 to 192.168.1.223:7000
+...
+Can I set the above configuration? (type 'yes' to accept): yes
+...
+[OK] All nodes agree about slots configuration.
+&gt;&gt;&gt; Check for open slots...
+&gt;&gt;&gt; Check slots coverage...
+[OK] All 16384 slots covered.
+[root@iZbp1ei15txqpd9cc8ri50Z 7001]# 24515:S 30 Apr 2021 15:52:06.306 * AOF rewrite child asks to stop sending diffs.
+24529:C 30 Apr 2021 15:52:06.306 * Parent agreed to stop sending diffs. Finalizing AOF...
+24529:C 30 Apr 2021 15:52:06.306 * Concatenating 0.00 MB of AOF diff received from parent.
+24529:C 30 Apr 2021 15:52:06.306 * SYNC append only file rewrite performed
+24529:C 30 Apr 2021 15:52:06.307 * AOF rewrite: 0 MB of memory used by copy-on-write
+24507:M 30 Apr 2021 15:52:06.315 * Background saving terminated with success
+24507:M 30 Apr 2021 15:52:06.315 * Synchronization with replica 121.43.234.180:7001 succeeded
+24515:S 30 Apr 2021 15:52:06.385 * Background AOF rewrite terminated with success
+24515:S 30 Apr 2021 15:52:06.385 * Residual parent diff successfully flushed to the rewritten AOF (0.00 MB)
+24515:S 30 Apr 2021 15:52:06.385 * Background AOF rewrite finished successfully
+24507:M 30 Apr 2021 15:52:10.050 # Cluster state changed: ok
+</code></pre>
+<p>注意，中间有一步是确认配置信息，要输入yes确认</p>
+<p>到这里，cluster就部署完成了，下面我们来验证一下：</p>
+<p>在任意node上</p>
+<pre><code class="language-bash">[root@master ~]# redis-cli -p 6379 -c 
+[root@master ~]# set foo bar
+</code></pre>
+<p>然后我们在刚刚这个节点上连接上另一个实例</p>
+<pre><code class="language-bash">[root@master ~]# redis-cli -p 7000 -c 
+[root@master ~]# get foo
+-&gt; Redirected to slot [10439] located at 192.168.1.221:6379
+&quot;bar&quot;
+</code></pre>
+<p>设置密码</p>
+<p>登陆每个节点，执行以下操作：</p>
+<pre><code class="language-shell">./redis-cli -c -p 7000 
+config set masterauth passwd123 
+config set requirepass passwd123 
+config rewrite 
+</code></pre>
+<p>注意，-c表示的是cluster模式</p>
+        </div>
+        
+        <nav class="chapter-pager" aria-label="系列章节导航">
+    <a class="pager-card pager-card--prev" href="/posts/redis.html"><span class="pager-card__label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg> 上一章</span><strong>Redis</strong></a>
+    <a class="pager-card pager-card--next" href="/posts/etcdctl.html"><span class="pager-card__label">下一章 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span><strong>etcdctl 常用命令</strong></a>
+  </nav>
+        <footer class="article-foot">
+          <div class="end-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="article-foot__row">
+            <div class="article-tags"><a class="tag tag--article" href="/tags/middleware/">#中间件</a><a class="tag tag--article" href="/tags/redis/">#Redis</a></div>
+            <a class="text-link article-return" href="/series/middleware/">返回系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <p class="article-colophon">写于 2022.08.13。文中内容仅代表个人当时的理解。</p>
+        </footer>
+      </article>
+      <aside class="article-rail" aria-label="系列目录与本页目录">
+        <div class="rail-series">
+    <p class="rail-label">系列</p>
+    <h2 class="rail-series__title"><a href="/series/middleware/">中间件</a></h2>
+    <div class="rail-series__progress">
+      <span>第 6 / 7 章</span>
+      <span>86%</span>
+    </div>
+    <div class="rail-bar" aria-hidden="true"><span style="width:86%"></span></div>
+    <ol class="rail-chapters">
+      <li class="rail-chapters__group"><span>MySQL</span></li><li class="">
+          <a href="/posts/mysql.html">
+            <span class="rail-chapters__num">01</span>
+            <span class="rail-chapters__title">MySQL 命令行指南</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/mysql-install.html">
+            <span class="rail-chapters__num">02</span>
+            <span class="rail-chapters__title">MySQL 双主部署</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/mysql-users.html">
+            <span class="rail-chapters__num">03</span>
+            <span class="rail-chapters__title">MySQL 用户与权限管理</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/mysql-deadlock.html">
+            <span class="rail-chapters__num">04</span>
+            <span class="rail-chapters__title">MySQL 死锁排查</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Redis</span></li><li class="">
+          <a href="/posts/redis.html">
+            <span class="rail-chapters__num">05</span>
+            <span class="rail-chapters__title">Redis</span>
+            
+          </a>
+        </li><li class="is-current">
+          <a href="/posts/redis-install.html" aria-current="page">
+            <span class="rail-chapters__num">06</span>
+            <span class="rail-chapters__title">Redis 集群部署</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Etcd</span></li><li class="">
+          <a href="/posts/etcdctl.html">
+            <span class="rail-chapters__num">07</span>
+            <span class="rail-chapters__title">etcdctl 常用命令</span>
+            
+          </a>
+        </li>
+    </ol>
+    
+    <nav class="toc toc--rail" aria-label="本文目录">
+  <p class="rail-label">本文目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>机器准备</a></li><li class="toc__item toc__item--h3"><a href="#section-2" data-toc-link>环境初始化</a></li><li class="toc__item toc__item--h3"><a href="#section-3" data-toc-link>下载redis源码并安装</a></li><li class="toc__item toc__item--h3"><a href="#section-4" data-toc-link>构建redis的base目录</a></li><li class="toc__item toc__item--h3"><a href="#section-5" data-toc-link>加入到环境变量</a></li><li class="toc__item toc__item--h2"><a href="#section-6" data-toc-link>Cluster部署</a></li>
+  </ol>
+</nav>
+  </div>
+      </aside>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

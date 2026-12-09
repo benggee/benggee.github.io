@@ -1,0 +1,987 @@
+{
+  "generatedAt": "2026-12-09T13:26:01.242Z",
+  "count": 66,
+  "posts": [
+    {
+      "title": "编译原理",
+      "url": "/posts/compilers.html",
+      "summary": "编译器的核心流程：词法、语法、语义、优化与目标代码生成。",
+      "tags": [
+        "编译原理",
+        "编程语言"
+      ],
+      "date": "2026-03-03",
+      "type": "note",
+      "chapter": null,
+      "series": "",
+      "minutes": 1,
+      "text": "编译器是将源代码转换为可执行程序的程序，理解编译原理有助于深入理解程序运行机制。 核心内容 词法分析 - 将源代码分解为记号（Token） 语法分析 - 构建抽象语法树（AST） 语义分析 - 类型检查、语义验证 中间代码生成 - 生成中间表示（IR） 代码优化 - 优化中间代码 目标代码生成 - 生成机器码或汇编代码 内容持续更新中..."
+    },
+    {
+      "title": "配置管理",
+      "url": "/posts/conf.html",
+      "summary": "分布式配置中心的选型与 Apollo 索引。",
+      "tags": [
+        "云原生",
+        "配置管理"
+      ],
+      "date": "2026-03-03",
+      "type": "series",
+      "chapter": 10,
+      "series": "云原生",
+      "minutes": 1,
+      "text": "分布式系统中的配置管理是保证服务灵活性和可维护性的关键。 配置中心 Apollo 配置中心 - 携程开源的分布式配置中心"
+    },
+    {
+      "title": "嵌入式与单片机",
+      "url": "/posts/embedded.html",
+      "summary": "嵌入式开发与单片机学习路线，从 51、STM32 到嵌入式 Linux。",
+      "tags": [
+        "嵌入式",
+        "硬件"
+      ],
+      "date": "2026-03-03",
+      "type": "note",
+      "chapter": null,
+      "series": "",
+      "minutes": 1,
+      "text": "嵌入式开发是连接硬件与软件的桥梁。本模块涵盖： 单片机基础 - 51、STM32、ESP32等主流单片机 嵌入式Linux - 交叉编译、Bootloader、根文件系统 通信协议 - UART、I2C、SPI、CAN等总线协议 驱动开发 - 字符设备、块设备、网络设备驱动 实时操作系统 - FreeRTOS、RT-Thread等RTOS 内容持续更新中..."
+    },
+    {
+      "title": "设计模式",
+      "url": "/posts/design-pattern.html",
+      "summary": "常见设计模式的分类与索引：创建型、结构型与行为型。",
+      "tags": [
+        "设计模式",
+        "设计"
+      ],
+      "date": "2026-03-03",
+      "type": "note",
+      "chapter": null,
+      "series": "",
+      "minutes": 1,
+      "text": "设计模式是软件设计中常见问题的典型解决方案，是前人经验的结晶。 设计模式分类 创建型模式 单例模式 Singleton 工厂方法模式 Factory Method 抽象工厂模式 Abstract Factory 建造者模式 Builder 原型模式 Prototype 结构型模式 适配器模式 Adapter 装饰器模式 Decorator 代理模式 Proxy 外观模式 Facade 桥接模式 Bridge 组合模式 Composite 享元模式 Flyweight 行为型模式 观察者模式 Observer 策略模式 Strategy 命令模式 Command 责任链模式 Chain of Responsibility 状态模式 State 模板方法模式 Template Method 迭代器模式 Iterator 内容持续更新中..."
+    },
+    {
+      "title": "C/C++ 编程语言",
+      "url": "/posts/cpp.html",
+      "summary": "C/C++ 的学习路径：内存、对象、STL 与现代 C++。",
+      "tags": [
+        "编程语言",
+        "C/C++"
+      ],
+      "date": "2026-03-03",
+      "type": "series",
+      "chapter": 11,
+      "series": "编程语言",
+      "minutes": 1,
+      "text": "C 语言是计算机科学的基石，C++ 则在此基础上提供了面向对象和泛型编程的能力。 学习路径 C 语言基础：指针、内存管理、结构体 C++ 核心特性：类、继承、多态 STL 标准库：容器、算法、迭代器 现代 C++：C++11/14/17/20 新特性 内容持续更新中..."
+    },
+    {
+      "title": "Docker",
+      "url": "/posts/docker.html",
+      "summary": "Docker 核心概念、安装与 Dockerfile 文档索引。",
+      "tags": [
+        "云原生",
+        "Docker"
+      ],
+      "date": "2026-03-03",
+      "type": "series",
+      "chapter": 4,
+      "series": "云原生",
+      "minutes": 1,
+      "text": "Docker 是一个开源的应用容器引擎，让开发者可以打包他们的应用以及依赖包到一个可移植的容器中。 核心概念 镜像（Image）：应用的只读模板 容器（Container）：镜像的运行实例 仓库（Registry）：镜像存储服务 Dockerfile：构建镜像的脚本 文档 Docker 安装 Dockerfile 详解 Dockerfile 示例 - Nginx Dockerfile 示例 - Redis Dockerfile 示例 - Zookeeper"
+    },
+    {
+      "title": "go-zero",
+      "url": "/posts/gozero.html",
+      "summary": "go-zero 的核心特性与微服务治理能力。",
+      "tags": [
+        "云原生",
+        "go-zero"
+      ],
+      "date": "2026-03-03",
+      "type": "series",
+      "chapter": 12,
+      "series": "云原生",
+      "minutes": 1,
+      "text": "go-zero 是一个集成了各种工程实践的 Web 和 RPC 框架。 核心特性 内置服务发现、负载均衡 支持限流、熔断、降级 自动生成 API 文档 完善的微服务治理能力 内容持续更新中..."
+    },
+    {
+      "title": "gRPC",
+      "url": "/posts/grpc.html",
+      "summary": "gRPC 核心概念与 Protobuf 文档。",
+      "tags": [
+        "云原生",
+        "gRPC"
+      ],
+      "date": "2026-03-03",
+      "type": "series",
+      "chapter": 8,
+      "series": "云原生",
+      "minutes": 1,
+      "text": "gRPC 是一款高性能、开源的远程过程调用（RPC）框架。 核心概念 Protocol Buffers：接口定义语言 HTTP/2：传输协议 流式处理：单向流、双向流 拦截器：认证、日志、监控 文档 Protobuf 语法详解"
+    },
+    {
+      "title": "Kubernetes",
+      "url": "/posts/kubernetes.html",
+      "summary": "Kubernetes 核心概念、安装与延伸阅读。",
+      "tags": [
+        "云原生",
+        "Kubernetes"
+      ],
+      "date": "2026-03-03",
+      "type": "series",
+      "chapter": 1,
+      "series": "云原生",
+      "minutes": 1,
+      "text": "Kubernetes (K8s) 是用于自动化部署、扩展和管理容器化应用程序的开源系统。 核心概念 Pod：最小部署单元 Service：服务发现与负载均衡 Deployment：声明式应用部署 ConfigMap & Secret：配置与敏感信息管理 Ingress：HTTP/HTTPS 路由 安装部署 Kubeadm 安装 Ingress 配置 延伸阅读 Kubernetes网络原理剖析"
+    },
+    {
+      "title": "Rust 编程语言",
+      "url": "/posts/rust.html",
+      "summary": "Rust 的学习路径：所有权、类型系统、并发与异步。",
+      "tags": [
+        "编程语言",
+        "Rust"
+      ],
+      "date": "2026-03-03",
+      "type": "series",
+      "chapter": 12,
+      "series": "编程语言",
+      "minutes": 1,
+      "text": "Rust 是一门系统级编程语言，专注于安全、并发和性能。 学习路径 基础语法：所有权、借用、生命周期 类型系统：枚举、模式匹配、Trait 并发编程：线程、通道、共享状态 异步编程：Future、async/await 内容持续更新中..."
+    },
+    {
+      "title": "Vim 完全指南",
+      "url": "/posts/vim.html",
+      "summary": "Vim 模式、移动、编辑、选择与搜索的完整速查。",
+      "tags": [
+        "工具",
+        "Vim"
+      ],
+      "date": "2022-10-07",
+      "type": "series",
+      "chapter": 1,
+      "series": "程序员工作台",
+      "minutes": 5,
+      "text": "各个系统的快捷键配置 将将CapsLock配置成Esc键 Mac下 系统偏好 > 键盘 > 修饰键 > Capslock或者中/英文：Escape/Control Windows下 将下面代码保存为 capslock2esc.reg： Windows Registry Editor Version 5.00 [HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Keyboard Layout] \"Scancode Map\"=hex:00,00,00,00,00,00,00,00,02,00,00,00,01,00,3a,00,00,00,00,00 注：上面不是互换，如果要互换，则用下面代码： Windows Registry Editor Version 5.00 [HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Keyboard Layout] \"Scancode Map\"=hex:00,00,00,00,00,00,00,00,03,00,00,00,3a,00,01,00,01,00,3a,00,00,00,00,00 还原按键时，只需要在注册表的路径([HKEY_LOCAL_MACHINE\\SYSTEM\\CurrentControlSet\\Control\\Keyboard Layout])下，删除Scancode Map键即可。 1. vim模式 2. 移动 指令 作用 h / j / k / 左 / 下 / 上 / 右 Shift+$ 行尾 Shift+0 / Shift+^ 行首，^移动到行首第一个非空字符 b / w 、 B / W 向后 / 向前移动一个单词，小写认为单词由数字、字母、下划线组成，大写认为空格相格的都是单词 f / t 、 F / T 找到命令下一个输入字符，f包含这个字符，t不包含。大写是反向查找 ( / ) 上一句 / 下一句 { / } 上一段 / 下一段 gg / G 行首 / 最后一行 3. 修改 指令 说明 dd 删除一行，光标跳到下一行开头 D 删除一行，光标位置不变 cc / C 删除一行，进入插入模式，cc删除光标所在行，C删除光标所在行光标以后的所有内容 s 替换一个字符，删除光标后一个字符，进入插入模式 S 替换一整行，相当于cc i 在当前字符前进入插入模式 I 大写i，光标移动到第一个非空字符前，进入插入模式 a 在当前字符后进入插入模式 A 移动到行尾进入插入模式 o 在当前行下插入新行 O 在当前行上插入新行 r 替换光标下的字符 R 进入替换模式，每按一下字符替换一个 u 撤销最近一次修改 U 撤销当前行上的所有修改 4. 选择/删除 指令 说明 dw 删除一个词，从当前位置往后 diw 删除光标所在词 daw 删除光标所在词和后面的空格 diW 删除光标所在词，及相邻符号 daW 删除光标所在词， 及相邻符号和后面的空格 di\" 删除\" \"内的所有内容，还可以搭配 '' / () / {} / [] / <> / `` / t (xml/html标签) / s（句子） / p（段落） da\" 删除\" \"内的所有内容及双引号，还可以搭配 '' / () / {} / [] / <> / `` / t (xml/html标签) / s（句子） / p（段落） 数字+G 跳转到对应行 yy 复制一行 4yy 复制4行 p 粘贴复制 yw 复制一个单词(包括后面的空白字符) ye 复制一个单词(不包括单词后面的空白字符) yl 复制当前光标下的字符 yh 复制光标前面的一个字符 4yl 复制当前光标下的字符、以及后面三个字符 4yh 复制当前光标前的四个字符(不包含当前光标所在字符) 5. 屏幕移动 指令 说明 H 移动到屏幕顶部 M 移动到屏幕中部 L 移动到屏幕底部 zt / zz / zb 将当前行移动到屏幕顶部 / 中部 / 底部 6. 重复操作 指令 说明 ; 重复最近的字符查找 , 重复最近的字符查找，反向 n 重复最近的字符查找( / 和 ?) N 重复最近的字符查找(/ 和 ?) , 反向 . 重复最近的修改操作 7. 块操作 块选择 按v键 使用y键复制、x剪切、d删除 纵向选择 Ctrl + v h / j / k / l 选择 Shift + i 插入 或者del删除 Esc :w 8. 多文件 9. 调试/跳转 10. 编程语言支持 11. 命令行快捷操作 指令 说明 Ctrl + l 清屏 Ctrl + a 移动光标到行首 Ctrl + e 移动光标到行尾 Ctrl + h 往后删一个字符 Ctrl + d 往前删除一个字符 Ctrl + b 往后移动一个字符 Ctrl + f 往前移动一个字符 Ctrl + w 剪切前一个单词（空格间隔） Ctrl + u 剪切到行首 Ctrl + k 剪切到行尾 Ctrl + y 粘贴剪切 Ctrl + r 查找历史执行命令 Ctrl + p 前一条指令 Ctrl + n 后一条指令 12. 配置 set nocompatible set backspace=2 syntax on set tabstop=4 set autoindent set nu! set nobackup set scrolloff=1 set undodir=~/.vim/undodir if !isdirectory(&undodir) call mkdir(&undodir, 'p', 0700) endif let g:go_version_warning=0 if has('mouse') if has('gui_running') || (&term =~ 'xterm' && !has('mac')) set mouse=a else set mouse=nvi endif endif if exists('g:loaded_minpac') \" Minpac is loaded. call minpac#init() call minpac#add('k-takata/minpac', {'type': 'opt'}) \" Other plugins call minpac#add('tpope/vim-eunuch') call minpac#add('yegappan/mru') call minpac#add('preservim/nerdtree') endif if has('eval') \" Minpac commands command! PackUpdate packadd minpac | source $MYVIMRC | call minpac#update() command! PackClean packadd minpac | source $MYVIMRC | call minpac#clean() command! PackStatus packadd minpac | source $MYVIMRC | call minpac#status() endif if !has('gui_running') \" 设置文本菜单 if has('wildmenu') set wildmenu set cpoptions-=< set wildcharm=<C-Z> nnoremap <F10> :emenu <C-Z> inoremap <F10> <C-O>:emenu <C-Z> endif endif if !has('patch-8.0.210') \" 进入插入模式时启用括号粘贴模式 let &t_SI .= \"\\<Esc>[?2004h\" \" 退出插入模式时停用括号粘贴模式 let &t_EI .= \"\\<Esc>[?2004l\" \" 见到<Esc>[200~就调用XTermPasteBegin inoremap <special> <expr> <Esc>[200~ XTermPasteBegin() function! XTermPasteBegin() \" 设置使用<Esc>[201~ 关闭粘贴模式 set pastetoggle=<Esc>[201~ \" 开启粘贴模式 set paste return \"\" endfunction endif"
+    },
+    {
+      "title": "文本查找与匹配",
+      "url": "/posts/linux-grep-find.html",
+      "summary": "正则元字符、grep、cut、find 与 whereis 的使用。",
+      "tags": [
+        "Linux"
+      ],
+      "date": "2022-09-12",
+      "type": "series",
+      "chapter": 14,
+      "series": "Linux",
+      "minutes": 4,
+      "text": "正则元字符 字符 说明 . 匹配除换行符外的任意单个字符（注意：是单个字符） * 匹配任意多个跟在它前面的字符（注意：只匹配和前一个字符一样的字符） [] 匹配方括号中的字符类中任意一个 ^ 以什么开头，例如以a开头 ^a $ 匹配结尾 \\ 转义后面的特殊字符，在shell中，一般使用\"\"将其包起来 + 匹配前面的正则表达式至少出现一次 ？ 匹配前面的正则表达式出现零次或一次 | 匹配它前面或后面的正则表达式，将多个正则联合起来 grep命令 grep option file1[file2, file3] Option: -i 忽略大小写 shell grep -i \"server\" ./Application.Server.log -r 递归读取 shell grep -r \"server\" ./Application/ -v 显示不匹配的pattern行 shell grep -vi server ./Application.Server.log -n 显示行号 shell grep -n \"server\" ./Application.Server.log -E 支持扩展正则，比如\"|\" shell grep -E \"Client|connect\" ./Application.Server.log -F 不支持正则，grep -F \"aa*\" ... 会把*当作普通字符 shell grep -F \"Client\" ./Application.Server.log -c 只输出匹配行数，不显示内容 shell grep -c \"Client\" ./Application.Server.log -w 匹配整词 shell grep -w \"Client\" ./Application.Server.log -x 匹配整行 shell grep -x \"client\" ./Application.Server.log -l 只列出文件名，不显示内容 shell grep -l \"client\" cut命令 显示第1列，以\":\"分隔 cut -d \":\" -f1 /etc/passwd 以\":\"分隔，统计每列中的每行出现的次数（注意：uniq只统计相邻的） cut -d \":\" -f1 /etc/passwd | uniq -c 以\":\"分隔，统计每列中的每行出现的次数，先排序再统计 cut -d \":\" -f1 /etc/passwd | sort | uniq -c 以\":\"分隔，统计每列中的每行出现的次数，先排序再统计，将统计结果再排序 cut -d \":\" -f1 /etc/passwd | sort | uniq -c | sort wc统计行数 cut -d \":\" -f1 /etc/passwd | wc -l find命令 find path option [操作] Option: -name 指定文件名 -iname 指定文件名(不区分大小写) -user 指定文件属主 -group 指定文件属组 -type 指定文件类型 f 文件 d 目录 c 字符设备文件 b 块设备文件 l 链接文件 p 管道文件 -size 指定大小 -atime 访问时间 -mtime 修改时间 -ctime change时间，比如修改属主 -mmin 指定修改时间(分钟单位) -mindepth n 表示从n组子目录开始搜索 -maxdepth n 表示最多搜索n组子目录 -nouser 查看没有属主文件 -nogroup 查看没有属组文件 -perm 通过文件权限查找文件 例如：find -perm 664 -prune 通常和-path一起使用，用于将特定目录排除在外 找某个文件 find /etc -name passwd find /etc -regex .*wd 根据时间查找 find /var/log -name '\\*.log' -mtime +7 // 修改时间7天以内 find /var/log -atime 8 -regex .*wd // 8小时以前 find /var/log -ctime 8 -regex .*wd 查看文件mtime/atime/ctime $ stat kpi.txt ... Access: 2022-09-11 18:37:19.859025232 +0800 atime Modify: 2022-09-11 18:36:30.902725986 +0800 mtime Change: 2022-09-11 18:36:30.906726010 +0800 ctime ... 加上时区 $ LANG=C stat kpi.txt // 英语 ... Access: 2022-09-11 18:37:19.859025232 +0800 atime Modify: 2022-09-11 18:36:30.902725986 +0800 mtime Change: 2022-09-11 18:36:30.906726010 +0800 ctime ... **排队某个目录 ** // 查找当前目录所有普通文件，排除test目录 find ./ -path ./test -prune -o -type f // 查找当前目录下所有普通文件，排队etc和opt目录 find ./ -path ./etc -prune -o -path ./opt -prune -o -type f // 查找当前目录所有普通文件，排队etc和opt目录，属主为hdfs find ./ -path ./etc -prune -o -path ./opt -prune -o -type f -user hdfs 比某个文件更新的文件 find ./ -newer aaa.txt -type f 进一步操作（删除、打印） // 搜索/etc下的文件，文件名以conf结尾，大于10K, 将其删除 find ./etc -type f -name '\\*.conf' -size +10k -exec rm -f {} \\; // {}表示所有结果 // 将/var/log目录下以log结尾的文件，且修改时间在7天内的文件删除 find /var/log -name '\\*.log' -mtime +7 -exec rm -f {}\\; // 搜索/etc下的文件，文件名以conf结尾，大于10K, 将其复制到/root/conf目录下 find ./etc -size +10k -type f -name '\\*.conf' -exec cp {} /root/conf \\; // 交互式删除 find /tmp -regex '.*txt' -ok rm {} \\; 批量新建文件 touch /tmp/{1..9}.txt 逻辑操作 -a 与 -o 或 -not | ! 非 // 查找当前目录，属主不是hdfs的所有文件 find ./ -not -user hdfs | find ./ ! -user hdfs // 查找当前目录，属主属于hdfs, 且大于300字节的文件 find ./ -type f -a -user hdfs -a -size +300c // 查找当前目录属主为hdfs或者xml结尾的普通文件 find ./ -type f -a \\(-user hdfs -o -name '\\*.xml' \\) Whereis -b 只返回二进制文件 -m 只返回帮助文档 -s 只返回源代码 which 仅查找二进制文件"
+    },
+    {
+      "title": "sed 快速上手",
+      "url": "/posts/linux-sed.html",
+      "summary": "sed 的模式空间、编辑命令、分组与保持空间。",
+      "tags": [
+        "Linux"
+      ],
+      "date": "2022-09-12",
+      "type": "series",
+      "chapter": 13,
+      "series": "Linux",
+      "minutes": 8,
+      "text": "sed的基本工作模式： 将文件以行为单位读取到内存(模式空间) 使用sed的每个脚本对该行进行操作 处理完之后输出该行 sed的两种形式 stdout | sed [option] \"pattern command\" sed [option] \"pattern command\" file option -n 只打印模式匹配行 -e 直接在命令行进行sed编辑, 默认选项, 可以显示-e 指定多个 -f 编辑动作保存在文件中，指定文件执行 -r 支持扩展正则表达式 -i 直接修改文件内容 pattern 10command #匹配到第10行 10,20command #匹配从第10行开始，到第20行结束 10,+5command #匹配从第10行开始，到第16行结束 /pattern1/command #匹配到pattern1的行 /pattern1/,/pattern2/command #匹配pattern1开始的行到pattern2开始的行结束 10,/pattern1/command #匹配从第10行开始到pattern1的行结束 /pattern1/,10command #匹配到pattern1的行开始到第10行匹配结束 pattern示例： # 直接指定行号 > sed -n \"17p\" file # 打印file文件的第17行 # 指定起始行号和结束行号 > sed -n \"10,20p\" file # 打印file文件的10到20行 # 指定起始行号，然后后面N行 > sed -n \"10,+5p\" file # 打印file文件中从第10行开始，往后面5行的所有内容 # 正则表达式匹配的行 > sed -n \"/^root/p\" file # 打印file文件中以root开头的行 # 匹配从pattern1的行到pattern2的行 > sed -n \"/^ftp/,/^mail/p\" file # 打印file中ftp开头的行到mail开头的行 # 从指定行号开始匹配，直到匹配到pattern > sed -n \"4,/^hdfs/p\" file # 打印file文件中从第4行开始匹配，直到以hdfs开头的行 # 从pattern匹配的行开始，直到匹配到指定的行 > sed -n \"/root/,10p\" file sed中的编辑命令 p 打印 # 1. 打印passwd中第20行的内容 > sed -n '20p' /etc/passwd # 2. 打印passwd中从第8行开始，到15行结束的内容 > sed -n '8,15p' /etc/passwd # 3. 打印passwd中从第8行开始，然后+5行结束的内容 > sed -n '8,+5p' /etc/passwd # 4. 打印passwd中开头匹配hdfs字符串的内容 > sed -n '/^hdfs/p' /etc/passwd # 5. 打印passwd中开头为root的行开始，到开头为hdfs的行结束的内容 > sed -n '/^root/,/^hdfs/p' /etc/passwd # 6. 打印passwd中第8行开始，到含有/sbin/nologin的内容的行结束的内容 > sed -n '8,/\\/sbin\\/nologin/p' /etc/passwd # 7. 打印passwd中第一个包含/bin/bash内容的行开始，到第5行结束的内容 > sed -n '/\\/bin\\/bash/,5p' /etc/passwd 追加 ​ a 行后追加 ​ i 行前追加 ​ r 外部文件读入，行后追加 ​ w 匹配行写入外部文件 a - append # 1. passwd文件第10行后面追加“Add Line Behind” > sed -i '10a Add Line Begind' passwd # 2. passwd文件第10行到20行，每一行后面都追加“Test Line Behind” > sed -i '10,20a Test Line Behind' passwd # 3. passwd文件匹配到/bin/bash的行后面追加“Insert Line For /bin/bash Behind” > sed -i \"/\\/bin\\/bash/a Insert Line For /bin/bash Behind\" passwd i - insert # 1. passwd文件匹配到以yarn开头的行，在匹配行前面加上“Add Line Before” > sed -i '/^yarn/i Add Line Before' passwd # 2. passwd 文件每一行前面都追加“Insert Line Before Every Line” > sed -i 'i Insert Line Before Every Line' passwd r # 1. 将fstab文件的内容追加到passwd文件的第20行后面 > sed -i '20r /etc/fstab' passwd # 2. 将inittab文件内容追加到passwd文件匹配/bin/bash行的后面 > sed -i '/\\/bin\\/bash/r /etc/inittab' passwd w # 1. 将passwd文件匹配到/bin/bash的行追加到/tmp/sed.txt文件中 > sed -i '/\\/bin\\/bash/w tmp/sed.txt' passwd # 2. 将passwd文件从第10行开始，到匹配到hdfs开头的所有行内容追加到/tmp/sed-1.txt > sed -i '10,/^hdfs/w /tmp/sed-1.txt' passwd 删除 d 删除 1d 5,10d 10,+10d /pattern1/d /pattern1/,/pattern2/d /pattern1/,20d 15,/pattern1/d # 1. 删除passwd中的第15行 > sed -i '15d' passswd # 2. 删除passwd中的第8行到14行的所有内容 > sed -i '8,14d' passwd # 3. 删除passwd中的不能登陆的用户 > sed -i '/\\/sbin\\/nologin/d' passwd # 4. 删除passwd中以mail开头的行，到以yarn开头的行的所有内容 > sed -i '/^mail/,/^yarn/d' passwd # 5. 删除passwd中第一个不能登陆的用户，到13行的所有内容 > sed -i '/\\/sbin\\/nologin/,13d' passwd # 6. 删除passwd中第5行到以ftp开头的所有行的内容 > sed -i '5,/^ftp/d' passwd # 7. 删除passwd中以yarn形头的行到最后行的所有内容 > sed -i '/^yarn/,$d' passwd # 删除配置文件中的所有注释行和空行 > sed -i '/[:blank:]*#/d;/^$/d' nginx.conf # 在配置文件中所有不以#开头的行前面添加*号，注意：以#开头的行不添加 > sed -i 's/^[^#]/\\*&/g' nginx.conf 替换 ​ s/old/new # 将行内第一个old替换为new ​ s/old/new/g # 将行内全部的old替换为new（全局替换） ​ s/old/new/2 # 替换前2个old为new ​ s/old/new/2g # 从第2个开始替换 ​ s/old/new/ig # 将行内oid全部替换为new, 忽略大小写** 修改用法总结： 1s/old/new/ 5,10s/old/new/ 10,+10s/old/new/ /pattern1/s/old/new /pattern1/,/pattern2/s/old/new/ /pattern1/,20s/old/new 15,/pattern1/s/old/new/ # 1. 修改/passwd中第1行中第1个root为ROOT > sed -i '1s/root/ROOT/' passwd # 2. 修改passwd中第5行到第10行中所有的/sbin/nologin为/bin/bash > sed -i '5,10s/\\/sgin\\/nologin/\\/bin\\/bash/g' passwd # 3. 修改passwd中匹配到/sbin/nologin的行，将匹配到行中的login改为大写的LOGIN > sed -i '/\\/sbin\\/nologin/s/login/LOGIN/g' passwd # 4. 修改passwd中从匹配到以root开头的行，到匹配到行中包含mail的所有行。修改为将这些所有匹配到的行 > sed -i '/^root/,/mail/s/gin/HADOOP/g' passwd # 5. 修改passwd中匹配到以root开头的行，到第15行中的所有行，修改内容为将这些行中的nologin修改为SPARK > sed -i '/^root/,15s/nologin/SPARK/g' passwd # 6. 修改passwd中从第15行开始，到匹配以yarn开头的所有行，修改内容为将这些行中的bin换成BIN > sed -i '15,/^yarn/s/bin/BIN/g' passwd 正则引用分组 // cfile 内容：axyzb s…"
+    },
+    {
+      "title": "AWK 原理与使用",
+      "url": "/posts/linux-awk.html",
+      "summary": "AWK 的执行流程、字段处理、操作符与常用示例。",
+      "tags": [
+        "Linux"
+      ],
+      "date": "2022-09-11",
+      "type": "series",
+      "chapter": 12,
+      "series": "Linux",
+      "minutes": 4,
+      "text": "AWK执行流程 主循环前置操作BEGIN{} 主输入循环{} 所有文件完成执行END{} BEGIN{} 可以设置在主循环{}之前设置环境变量等操作，比如设置分隔符： // 将分隔符设置成\":\" $ awk 'BEGIN{FS=\":\"}{print $1}' /etc/passwd 主循环{}从文件或者管道循环一行一行读取内容，{}内的指令是针对这一行处理，比如输出每行第二列： $ docker images | awk '{print $3}' IMAGE ff3b5098b416 5d0da3dc9764 END{}在主循环{}处理完之后执行 AWK核心概念 每一行称作AWK的记录 使用空格、制表符分隔开的单词称作字段 可以自己指定分隔的字段 指定自己的分隔字段，比如： $ head -5 /etc/passwd | awk -F \":\" '{print $1}' $ awk -F \"'\" '/^menu/{ print x++,$2 }' /boot/grub2/grub.cfg // 每行menu开头，'分隔，x每行行号累加 其中，-F表示重置分隔符为\":\" 字段引用 awk '{print $1,$2,$3,$n}' filename awk -F \":\" '{print $1, $2, $3}' filename 赋值操作符 var1 = \"name\" var2 = \"hello\" \"world\" // 最终 helloworld ++/--/+=/-=/*=//=/%=/^= 算术操作符 +、-、*、/、%、^ 关系操作符 <、 >、 <=、 >=、 ==、 !=、 ~、 !~ 系统变量 FS、OFS，FS表示输入分隔符，OFS表示输出分隔符 $ head -5 /etc/passwd | awk 'BEGIN{FS=\":\";OFS=\"-\"} {print $1, $2}' RS记录分隔符，指定行分隔符 $ head -5 /etc/passwd | awk 'BEGIN{RS=\":\"}{print $0}' NR和FNR，表示行数 $ head -5 /etc/passwd | awk '{print NR, $0}' // NR显示行号 $ awk '{print FNR, $1}' /etc/hosts /etc/hosts // 多个文件FNR每个文件从头记数 NF字段数量，最后一个字段内容可以用$NF取出 $ head -i kpi.txt | awk '{for(c2;c<=NF;c++) sum = sum+$c }' // 累加 NF表示每行字段数量 $ head -5 /etc/passwd | awk 'BEGIN{FS=\":\"}{print NF}' // NF表示字段数量 $ head -5 /etc/passwd | awk 'BEGIN{FS=\":\"}{print $NF}' // 最后一个字段内容 关系操作符 示例文件：kpi.txt user1 70 72 74 76 74 72 user2 80 82 84 82 80 78 user3 60 61 63 64 65 62 user4 90 89 88 87 86 85 user5 45 60 63 62 61 50 示例： $ awk '{if($2>=80) print $1}' kpi.txt // 如果第行第二个字段大于等于80，输出第一个字段 $ awk '{if($2>=80) { print $1; print $2} }' kpi.txt // 条件语句中，多个语句用\"{}\"括起来 循环 while循环 while(表达式) awk语句 do循环 do { awk 语句 } while(表达式) For循环 for (i=0;i<NF;i++) awk 语句 循环控制 break Continue for循环示例 $ head -1 kpi.txt | awk '{for(c2;c<=NF;c++) print $c}' // c表示第几列，NF表示字段数，$c表示输出第c列字段的值 $ head -i kpi.txt | awk '{for(c2;c<=NF;c++) sum = sum+$c }' // 累加 $ head -i kpi.txt | awk '{for(c2;c<=NF;c++) { sum = sum+$c; print sum } }' // 累加 $ head -i kpi.txt | awk '{sum=0; for(c2;c<=NF;c++) { sum = sum+$c; print sum/(NF-1) } }' // 求平均值 数组 数组名[下标] = 值 遍历 for (变量 in 数组) 删除元素 delete 数组[下标] $ awk '{sum=0; for(c=2;c<=NF;c++) sum+=$c; average[$1]=sum/(NF-1)} END{for(user in average) print user, average[user]}' kpi.txt $ awk '{sum=0; for(c=2;c<=NF;c++) sum+=$c; average[$1] = sum/(NF-1)} END {for(user in average) sum2+=average[user]; print sum2/NR}' kpi.txt // 求所有人平均值的平均值 使用文件保存awk脚本 vi avg.awk awk -f avg.awk kpi.txt 参数ARGC/ARGV vi argv.awk BEGIN { for (i=0;i<ARGC;i++) print ARGV[i] print ARGC } ARGC 表示参数个数 ARGV 表示参数数组 示例 { sum = 0 for (c = 2; c <= NF; c++) sum += $c average[$1] = sum / (NF-1) if (average[$1] >= 80) letter = \"S\" else if (average[$1] >= 70) letter = \"A\" else if (average[$1] >= 60) letter = \"B\" else letter = \"C\" letter_all[letter]++ } END { for (user in average) sum_all += average[user] avg_all = sum_all / NR for (user in average) if (average[user] > avg_all) above ++ else below++ print \"above\", above print \"below\", below print \"S:\", letter_all[\"S\"] print \"A:\", letter_all[\"A\"] print \"B:\", letter_all[\"B\"] print \"C:\", letter_all[\"C\"] } 函数 sin() cos() int() rand() 0-1 伪随机 srand() awk 'BEGIN{pi=3.14; print int(pi)}' gsub(r, s, t) index(s, t) length(s) match(s, r) split(s, a, sep) sub(r, s, t) substr(s, p, n) 自定义函数 function 函数名 （参数） { awk 语句 return awk变量 } awk 'function a(){return 0} BEGIN{ print a() }' // 函数要放在主输入循环前面"
+    },
+    {
+      "title": "MySQL 命令行指南",
+      "url": "/posts/mysql.html",
+      "summary": "MySQL 命令行操作、双主部署与用户管理索引。",
+      "tags": [
+        "中间件",
+        "MySQL"
+      ],
+      "date": "2022-09-11",
+      "type": "series",
+      "chapter": 1,
+      "series": "中间件",
+      "minutes": 1,
+      "text": "MySQL命令行操作指南 更好的展示结果 select * from user \\G; 显示建表DDL show create table user; MySQL双主部署 MySQL用户管理 MySQL死锁问题"
+    },
+    {
+      "title": "网络与协议",
+      "url": "/posts/network.html",
+      "summary": "网络工具、协议与网络编程相关的文章索引。",
+      "tags": [
+        "网络",
+        "网络协议"
+      ],
+      "date": "2022-08-25",
+      "type": "series",
+      "chapter": 1,
+      "series": "网络与协议",
+      "minutes": 1,
+      "text": "网络工具 tcpdump wireshark 网络协议 HTTPS协议深入剖析 为什么MSS比MTU小 Kubernetes网络原理剖析 TCP协议为什么可靠？ TCP连接管理 网络编程"
+    },
+    {
+      "title": "Linux 性能优化",
+      "url": "/posts/linux-performance.html",
+      "summary": "Linux 性能优化索引：CPU、内存、I/O 与网络。",
+      "tags": [
+        "Linux",
+        "性能优化"
+      ],
+      "date": "2022-08-17",
+      "type": "series",
+      "chapter": 15,
+      "series": "Linux",
+      "minutes": 1,
+      "text": "Linux性能优化 Linux下的性能优化，从CPU、内存、I/O、网络四个大的方面入手 CPU平均负载"
+    },
+    {
+      "title": "Python",
+      "url": "/posts/python.html",
+      "summary": "Python 学习笔记索引：对象、容器、迭代器与元类。",
+      "tags": [
+        "编程语言",
+        "Python"
+      ],
+      "date": "2022-08-17",
+      "type": "series",
+      "chapter": 3,
+      "series": "编程语言",
+      "minutes": 1,
+      "text": "类与对象 自定义序列类 深入set和dict 对象引用 可变性 垃圾回收 元类编程 迭代器和生成器 创建自己的模块"
+    },
+    {
+      "title": "Redis",
+      "url": "/posts/redis.html",
+      "summary": "Redis 安装与集群部署。",
+      "tags": [
+        "中间件",
+        "Redis"
+      ],
+      "date": "2022-08-17",
+      "type": "series",
+      "chapter": 5,
+      "series": "中间件",
+      "minutes": 1,
+      "text": "Redis 安装"
+    },
+    {
+      "title": "字符编码与 ASCII",
+      "url": "/posts/encoding.html",
+      "summary": "ASCII 编码表、控制字符与常见乱码排查。",
+      "tags": [
+        "工具",
+        "编码"
+      ],
+      "date": "2022-08-14",
+      "type": "series",
+      "chapter": 9,
+      "series": "程序员工作台",
+      "minutes": 11,
+      "text": "ASCII码中常用区间 常用符号32-47 数字 48 - 57(0-9) 大写字母65-90(A-Z) 小写字母97-122(a-z) ASCII控制字符 十进制DEC 八进制OCT 十六进制HEX 二进制BIN 符号Symbol HTML实体编码 中文解释 Description 0 000 00 00000000 NUL \\\u0000 空字符 1 001 01 00000001 SOH \\\u0001 标题开始 2 002 02 00000010 STX \\\u0002 正文开始 3 003 03 00000011 ETX \\\u0003 正文结束 4 004 04 00000100 EOT \\\u0004 传输结束 5 005 05 00000101 ENQ \\\u0005 询问 6 006 06 00000110 ACK \\\u0006 收到通知 7 007 07 00000111 BEL \\\u0007 铃 8 010 08 00001000 BS \\\b 退格 9 011 09 00001001 HT \\ 水平制表符 10 012 0A 00001010 LF \\ 换行键 11 013 0B 00001011 VT \\ 垂直制表符 12 014 0C 00001100 FF \\ 换页键 13 015 0D 00001101 CR \\ 回车键 14 016 0E 00001110 SO \\\u000e 移出 15 017 0F 00001111 SI \\\u000f 移入 16 020 10 00010000 DLE \\\u0010 数据链路转 17 021 11 00010001 DC1 \\\u0011 设备控制 1 18 022 12 00010010 DC2 \\\u0012 设备控制 2 19 023 13 00010011 DC3 \\\u0013 设备控制 3 20 024 14 00010100 DC4 \\\u0014 设备控制 4 21 025 15 00010101 NAK \\\u0015 拒绝接收 22 026 16 00010110 SYN \\\u0016 同步空闲 23 027 17 00010111 ETB \\\u0017 传输块结束 24 030 18 00011000 CAN \\\u0018 取消 25 031 19 00011001 EM \\\u0019 介质中断 26 032 1A 00011010 SUB \\\u001a 替换 27 033 1B 00011011 ESC \\\u001b 换码符 28 034 1C 00011100 FS \\\u001c 文件分隔符 29 035 1D 00011101 GS \\\u001d 组分隔符 30 036 1E 00011110 RS \\\u001e 记录分离符 31 037 1F 00011111 US \\\u001f 单元分隔符 ASCII打印字符 十进制DEC 八进制OCT 十六进制HEX 二进制BIN 符号Symbol HTML实体编码 中文解释Description 32 040 20 00100000 \\ 空格 33 041 21 00100001 ! \\! 感叹号 34 042 22 00100010 \" \\\" 双引号 35 043 23 00100011 # \\# 井号 36 044 24 00100100 $ \\$ 美元符 37 045 25 00100101 % \\% 百分号 38 046 26 00100110 & \\& 与 39 047 27 00100111 ' \\' 单引号 40 050 28 00101000 ( \\( 左括号 41 051 29 00101001 ) \\) 右括号 42 052 2A 00101010 * \\* 星号 43 053 2B 00101011 + \\+ 加号 44 054 2C 00101100 , \\, 逗号 45 055 2D 00101101 - \\- 连字号或 46 056 2E 00101110 . \\. 句点或小 47 057 2F 00101111 / \\/ 斜杠 48 060 30 00110000 0 \\0 0 49 061 31 00110001 1 \\1 1 50 062 32 00110010 2 \\2 2 51 063 33 00110011 3 \\3 3 52 064 34 00110100 4 \\4 4 53 065 35 00110101 5 \\5 5 54 066 36 00110110 6 \\6 6 55 067 37 00110111 7 \\7 7 56 070 38 00111000 8 \\8 8 57 071 39 00111001 9 \\9 9 58 072 3A 00111010 : \\: 冒号 59 073 3B 00111011 ; \\; 分号 60 074 3C 00111100 < \\< 小于 61 075 3D 00111101 = \\= 等号 62 076 3E 00111110 > \\> 大于 63 077 3F 00111111 ? \\? 问号 64 100 40 01000000 @ \\@ 电子邮件符号 65 101 41 01000001 A \\A 大写字母 A 66 102 42 01000010 B \\B 大写字母 B 67 103 43 01000011 C \\C 大写字母 C 68 104 44 01000100 D \\D 大写字母 D 69 105 45 01000101 E \\E 大写字母 E 70 106 46 01000110 F \\F 大写字母 F 71 107 47 01000111 G \\G 大写字母 G 72 110 48 01001000 H \\H 大写字母 H 73 111 49 01001001 I \\I 大写字母 I 74 112 4A 01001010 J \\J 大写字母 J 75 113 4B 01001011 K \\K 大写字母 K 76 114 4C 01001100 L \\L 大写字母 L 77 115 4D 01001101 M \\M 大写字母 M 78 116 4E 01001110 N \\N 大写字母 N 79 117 4F 01001111 O \\O 大写字母 O 80 120 50 01010000 P \\P 大写字母 P 81 121 51 01010001 Q \\Q 大写字母 Q 82 122 52 01010010 R \\R 大写字母 R 83 123 53 01010011 S \\S 大写字母 S 84 124 54 01010100 T \\T 大写字母 T 85 125 55 01010101 U \\U 大写字母 U 86 126 56 01010110 V \\V 大写字母 V 87 127 57 01010111 W \\W 大写字母 W 88 130 58 01011000 X \\X 大写字母 X 89 131 59 01011001 Y \\Y 大写字母 Y 90 132 5A 01011010 Z \\Z 大写字母 Z 91 133 5B 01011011 [ \\[ 左中括号 92 134 5C 01011100 \\\\ 反斜杠 93 135 5D 01011101 ] \\] 右中括号 94 136 5E 01011110 ^ \\^ 音调符号 95 137 5F 01011111 _ \\_ 下划线 96 140 60 01100000 ` \\` 重音符 97 141 61 01100001 a \\a 小写字母 a 98 142 62 01100010 b \\b 小写字母 b 99 143 63 01100011 c \\c 小写字母 c 100 144 64 01100100 d \\d 小写字母 d 101 145 65 01100101 e \\e 小写字母 e 102 146 66 01100110 f \\f 小写字母 f 103 147 67 01100111 g \\g 小写字母 g 104 150 68 01101000 h \\h 小写字母 h 105 151 69 01101001 i \\i 小写字母 i 106 152 6A 01101010 j \\j 小写字母 j 107 153 6B 01101011 k \\k 小写字母 k 108 154 6C 01101100 l \\l 小写字母 l 109 155 6D 01101101 m \\m 小写字母 m 110 156 6E 01101110 n \\n 小写字母 n 111 157 6F 01101111 o \\o 小写字母 o 112 160 70 01110000 p \\p 小写字母 p 113 161 71 01110001 q \\q 小写字母 q 114 162 72 01110010 r \\r 小写字母 r 115 163 73 01110011 s \\s 小写字母 s 116 164 74 01110100 t \\t 小写字母 t 117 165 75 01110101 u \\u 小写字母 u 118 166 76 01110110 v \\v 小写字母 v 119 167 77 01110111 w \\w 小写字母 w 120 170 78 01111000 x \\x 小写字母 x 121 171 79 01111001 y \\y 小写字母 y 122 172 7A 01111010 z \\z 小写字母 z 123 173 7B 01111011 { \\{ 左大括号 124 174 7C 01111100 \\| 125 175 7D 01111101 } \\} 右大括号 126 176 7E 01111110 ~ \\~ 波浪号 127 177 7F 01111…"
+    },
+    {
+      "title": "tcpdump 抓包",
+      "url": "/posts/network-tcpdump.html",
+      "summary": "tcpdump 的捕获参数、过滤表达式与协议过滤用法。",
+      "tags": [
+        "网络",
+        "抓包"
+      ],
+      "date": "2022-08-14",
+      "type": "series",
+      "chapter": 2,
+      "series": "网络与协议",
+      "minutes": 3,
+      "text": "-D列举所有网卡设备 -i选择网卡设备 -c抓取多少条报文 --time-stamp-precision 指定捕获时的时间精度，默认毫秒micro，可选纳秒nano -s指定每条报文的最大字节数，默认262144字节 Expression表达式 Primitives原语：由名称或数字，以及描述它的多个限定词组成 qualifiers限定词 Type: 设置数字或者名称所指定的类型，例如 host www.baidu.com host, port net, 设定子网， net 192.168.0.0 mask 255.255.255.0 等价于 net 192.168.0.0/24 portrange, 设置端口范围，例如portrange 6000-8000 Dir: 设置网络出入方向，例如 dst port 80 src、dst、src or dst、 src and dst ra、ta、addr1、addr2、addr3、addr4(仅对IEEE802.11 Wireless LAN有效) Proto: 指定协议类型，例如 udp ether、fddi、tr、 wlan、 ip、 ip6、 arp、 rarp、 decnet、 tcp、udp、icmp、igmp、icmp、 igrp、pim、ah、esp、vrrp 其他 • gateway：指明网关 IP 地址，等价于 ether host ehost and not host host • broadcast：广播报文，例如 ether broadcast 或者 ip broadcast • multicast：多播报文，例如 ip multicast 或者 ip6 multicast • less, greater：小于或者大于 - 原语运算符 与： && 或者 and 或： || 或者 or 非： ！或者 not 举例：src or dst portrange 6000-8000 && tcp or ip6 基于协议域过滤 捕获所有TCP中的RST报文 tcp[13]&4==4 抓取HTTP GET报文 port 80 and tcp[((tcp[12:1]&0xf0)>>2):4] = 0x47455420 注意：47455420是ASCII码的16进制，表示 “GET” TCP报头可能不只20字节，data offset提示了承载数据的偏移，但它以4字节为单位 文件操作 -w 输出结果至文件 -C 限制输入文件的大小，超出后以后缀加1等数字的形式递增。注意：单位是1000000字节 -W 指定输出文件的最大数量，到达后会重新覆写第1个文件 -G 指定每隔N秒就重新输出至新文件，注意-w参数应基于strftime参数指定文件名 -r 读取一个抓包文件 -V 将待读取的多个文件名写入一个文件中，通过读取该文件同时读取多个文件 输出时间戳格式 -t 不显示时间戳 -tt 自1970-01-01 00:00:00至今的秒数 -ttt 显示邻近两行报文间经过的秒数 -tttt 带日期的完整时间 -ttttt 自第一个抓取的报文起经历的秒数 分析信息详情 -e 显示数据链路层头部 -q 不显示传输层信息 -v 显示网络层头部更多的信息，如TTL, id等 -n 显示IP地址、数字端口代替hostname等 -S TCP信息以绝对序列号替代相对序列号 -A 以ASCII方式显示报文内容，适用HTTP分析 -x 以16进制方式显示报文内容，显示数据链路层 -xx 以16进制方式显示报文内容，显示数据链路层 -X 同时以16进制及ASCII方式显示报文内容，不显示数据链路层 -XX 同时以16进制及ASCII方式显示报文内容，显示数据链路层"
+    },
+    {
+      "title": "Wireshark 抓包分析",
+      "url": "/posts/network-wireshark.html",
+      "summary": "Wireshark 面板、捕获/显示过滤器与抓包分析速查。",
+      "tags": [
+        "网络",
+        "抓包"
+      ],
+      "date": "2022-08-14",
+      "type": "series",
+      "chapter": 3,
+      "series": "网络与协议",
+      "minutes": 4,
+      "text": "菜单 时间显示格式 绝对时间 相对时间 设定基于某一个数据包的相对时间 数据包列表面板标记符号 四种流跟踪 TCP UDP SSL HTTP 标记报文 ctrl + m 抓取移动设备包 在操作系统打开wifi热点 手机连接wifi热点 用wireshark打开捕获->选项面板，选择wifi热点对应的接口设备抓包 2. Wireshark过滤器 BPF过滤器：Wireshark捕获过滤器 Berkeley Packet Filter, 在设备驱动级别提供抓包过滤接口，多数抓包工具都支持 expression 表达式：由多个源语组成 Expression表达式 Primitives原语：由名称或数字，以及描述它的多个限定词组成 qualifiers限定词 Type: 设置数字或者名称所指定的类型，例如 host www.baidu.com host, port net, 设定子网， net 192.168.0.0 mask 255.255.255.0 等价于 net 192.168.0.0/24 portrange, 设置端口范围，例如portrange 6000-8000 Dir: 设置网络出入方向，例如 dst port 80 src、dst、src or dst、 src and dst ra、ta、addr1、addr2、addr3、addr4(仅对IEEE802.11 Wireless LAN有效) Proto: 指定协议类型，例如 udp ether、fddi、tr、 wlan、 ip、 ip6、 arp、 rarp、 decnet、 tcp、udp、icmp、igmp、icmp、 igrp、pim、ah、esp、vrrp 其他 • gateway：指明网关 IP 地址，等价于 ether host ehost and not host host • broadcast：广播报文，例如 ether broadcast 或者 ip broadcast • multicast：多播报文，例如 ip multicast 或者 ip6 multicast • less, greater：小于或者大于 - 原语运算符 与： && 或者 and 或： || 或者 or 非： ！或者 not 举例：src or dst portrange 6000-8000 && tcp or ip6 基于协议域过滤 捕获所有TCP中的RST报文 tcp[13]&4==4 抓取HTTP GET报文 port 80 and tcp[((tcp[12:1]&0xf0)>>2):4] = 0x47455420 注意：47455420是ASCII码的16进制，表示 “GET” TCP报头可能不只20字节，data offset提示了承载数据的偏移，但它以4字节为单位 显示过滤器的过滤属性 任何在报文细节面板中解析出的字段名，都可以作为过滤属性。菜单：视图>内部>支持的协议面板 例如，在报文细节面板中TCP协议头中的Source Port，对应着过滤属性为tcp.srcport 过滤值比较符号 英文 符号 描述及示例 eq == 等于.ip.src=10.0.0.5 ne != 不等于.ip.src!=10.0.0.5 gt > 大于.frame.len>10 lt < 小于.frame.len<128 ge >= 大于等于.frame.len ge 0x100 le <= 小于等于.fram.len <=0x20 contains 包含.sip.To contains \"a1762\" matches ~ 正则匹配.host matches \"acme.(org bitwise_and & 位与操作.tcp.flags & 0x02 过滤值类型 Unsigned integer: 无符号整型，例如 ip.len le 1500 Signed integer: 有符号整型 Boolean: 布尔值，例如 tcp.flags.syn Ethernet address: 以：、-或者.分隔的6字节地址，例如 eth.dst==ff:ff:ff:ff:ff:ff IPv4 address: 例如 ip.addr==192.168.0.1 IPv6 address: 例如 ipv6.addr==::1 Text string: 例如 http.request.uri==\"https://www.wireshark.org/\" 多个表达式间的组合 英文 符号 意义及示例 and && AND逻辑与.ip.src==10.0.0.5 and tcp.flags.fin or xor ^^ XOR逻辑异或.tr.dst[0:3] ==0.6.29 xor tr.src[0:3]==0.6.29 not ! NOT逻辑非. not [...] 见slice切片操作符 in 见集合操作符 其它常用操作符 大括号{}集合操作符 例如tcp.port in {443 4430..4434}，实际操作等价于tcp.port==443||(tcp.port>=4430 &&tcp.port<=4434) 中括号[]slice切片操作符 [n:m]表示n是起始偏移量，m是切片长度，eth.src[0:3]==00:00:83 [n-m]表示n是起始偏移量，m是截止偏移量，eth.src[1-2]==00:83 [:m]表示从开始处至m截止偏移量，eth.src[:4]==00:00:83:00 [m:]表示m是起始偏移量，至字段结尾，eth.src[4:] == 20:20 [m]表示取偏移量m处的字节,eth.src[2] == 83 [,]使用逗号分隔时，允许以上方式同时出现, eth.src[0:3,1-2,:4,4:,2]==00:00:83:00:83:00:00:83:00:20:20:83 可用函数 upper Converts a string field to uppercase lower Converts a string field to lowercase len Returns the byte length of a string or bytes field count Returns the number of field occurrences in a frame. string Converts a non-string field to a string. 显示过滤器的可视化对话框"
+    },
+    {
+      "title": "程序员必读书单",
+      "url": "/posts/book-list.html",
+      "summary": "按主题整理的精读书单，覆盖哲学、经济、心理与技术。",
+      "tags": [
+        "认知",
+        "书单",
+        "阅读"
+      ],
+      "date": "2022-08-13",
+      "type": "note",
+      "chapter": null,
+      "series": "",
+      "minutes": 2,
+      "text": "精读 《苏格拉底的申辩》 加速时代的对策 精读 《谢谢你迟到》 通识教育 精读 《优秀的绵羊》 人性的奥秘 精读 《白板》 品格的进阶 精读 《品格之路》 成为“英雄” 精读 《千面英雄》 我们和他们 精读 《Us and Them: The Science of Idenity》 行为经济学 精读 《怪诞行为学》 文学与移情力 精读 《包法利夫人》 爱的艺术 精读 《爱的艺术》 教育的迷思 精读 《教育的迷思》 童话启示录 精读 《小王子》 思维工具箱 精读 《Intuition Pumps and Other Tools for Thinking》 数字商 精读 《魔鬼数字》 第七感 精读 《第七感》 语言本能 精读 《女人、火与危险事物》 写作技巧 精读 《写作这回事》 演讲法则 精读 《演讲的力量》 博弈论 精读 《策略思维》 战略5论 精读 《战略：一部历史》 创新思维 精读 《创新者的窘境》 信仰的本能 精读 《信仰的本能》 质道禅 精读 《禅与摩托车维修艺术》 逆境法则 精读 《返璞归真》 何以中国 精读 《中国青铜时代》 帝国的兴衰逻辑 精读 《罗马帝国衰亡史》 西方的兴起 精读 《西方的兴起：人类共同体史》 革命论 精读 《旧制度与大革命》 变革社会 精读 《变革社会中的政治秩序》 决策内幕 精读 《防务与外交决策中的政治》 城市化 精读 《城市的胜利》 全球化新启示 精读 《全球化的悖论》 经济增长的道德含义 精读 《经济增长的道德含义》 道德动物 精读 《正义之心》 阶层的内涵 精读 《我们的孩子》 不平等规则 精读 《逃离不平等》 技术的本质 精读 《技术的本质》 人工智能 精读 《如何思考会思考的机器》 技术革命 精读 《The Rise and Fall of American Growth> 基辛格风格 精读 《Kissinger: A Biography》 大国政治 精读 《大国政治的悲剧》 地缘政治5例 精读 《即将到来的地缘战争》 文明边界 精读 《疯癫与文明》 第二性 精读 《阁楼上的疯女人》 我一代 精读 《我一代》 自我迭代法 精读 《爆裂：未来社会的9大生存法则》 洞察未来 精读 《超预测：遇见未来的艺术和科学》 幸福真谛 精读 《真实的幸福》 人生回忆 精读 《道德箴言录》 回到孔子 精读 《论语》"
+    },
+    {
+      "title": "创建 Python 模块",
+      "url": "/posts/python-module.html",
+      "summary": "创建、打包和发布一个 Python 模块。",
+      "tags": [
+        "编程语言",
+        "Python"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 10,
+      "series": "编程语言",
+      "minutes": 1,
+      "text": "一、创建一个文件夹 /test 二、将自己的python文件复制到文件夹 /test/list.py 三、创建setup.py文件加入以下内容 from distutils.core import setup setup( name = 'test', version = '1.0.0', py_modules = ['test'], author = 'heads', author_email = 'seepre@seepre.com', url = 'www.seepre.com', description = 'test list', ) 四、构建发布文件 > python3 setup.py sdist 五、将发布包安装在本地Python副本中 > python3 setup.py install 六、导入并使用 import test ... ... 注意： 一、这里的test是一个命名空间在使用test中的函数的时候应该使用 test.fun()来限定 二、如果想直接使用，可以在导入的时候使用 from test import fun 但是如果当前命名空间有一个名叫fun的函数会被覆盖 最后，可以将代码发布到PyPI网站 http://pypi.python.org 注册一个帐号 然后 > python3 setup.py register 输入用户名密码 发布 > python3 setup.py sdist upload 如果要更新版本 则修改setup.py文件里的version 然后 python3 setup.py sdist upload"
+    },
+    {
+      "title": "数据结构与算法",
+      "url": "/posts/datastruct.html",
+      "summary": "数据结构与算法的文章索引，按基础结构、树、图与排序整理。",
+      "tags": [
+        "数据结构",
+        "算法"
+      ],
+      "date": "2022-08-13",
+      "type": "note",
+      "chapter": null,
+      "series": "",
+      "minutes": 1,
+      "text": "基础数据结构 数组 Array 链表 LinkList 集合 Set & 映射 Map 哈希表 Hash 队列 Queue 堆栈（栈）Stack 树 二分搜索树 Binary Search Tree 堆 Heap AVL树 AVL Tree 红黑树 Red Black Tree 图 并查集 图 Graph 排序算法"
+    },
+    {
+      "title": "Apollo 配置中心使用",
+      "url": "/posts/conf-usage.html",
+      "summary": "Apollo 配置中心的部署、Meta Service 与 Golang 使用示例。",
+      "tags": [
+        "云原生",
+        "配置管理"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 11,
+      "series": "云原生",
+      "minutes": 1,
+      "text": "apollo使用逻辑 安装部署： https://ctripcorp.github.io/apollo/#/zh/deployment/distributed-deployment-guide Meta Service信息： 管理工具> 系统信息 环境: DEV Active: true Meta server地址: http://121.43.234.180:8080 Web界面： http://1.1.2.1:8070 端口可在startsh脚本里面查看 使用示例（Golang） import ( \"fmt\" \"github.com/philchia/agollo/v4\" ) func main() { apollo := agollo.NewClient(&agollo.Conf{ AppID: \"apollo-more-appid\", Cluster: \"default\", NameSpaceNames: []string{\"application.properties\"}, MetaAddr: \"http://1.1.2.1:8080\", }) apollo.Start() allKyes := apollo.GetAllKeys() fmt.Println(allKyes) host := apollo.GetString(\"mysql.dns\") fmt.Println(host) user := apollo.GetString(\"mysql.user\") fmt.Println(user) passwd := apollo.GetString(\"mysql.passwd\") fmt.Println(passwd) }"
+    },
+    {
+      "title": "Docker 安装（CentOS 7）",
+      "url": "/posts/docker-install.html",
+      "summary": "在 CentOS 7 上安装 Docker 的步骤。",
+      "tags": [
+        "云原生",
+        "Docker"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 5,
+      "series": "云原生",
+      "minutes": 1,
+      "text": "CentOS7及以上版本的安装 Dcoker安装 安装依赖 [root@docker ~]# yum install vim bash-completion net-tools gcc -y [root@docker ~]# yum install -y yum-utils device-mapper-persistent-data lvm2 添加阿里云的源 [root@docker ~]# yum-config-manager --add-repo https://mirrors.aliyun.com/docker-ce/linux/centos/docker-ce.repo 安装docker [root@docker ~]# yum -y install docker-ce 如果出现错误 [root@docker ~]# Error: Problem: package docker-ce-3:19.03.8-3.el7.x86_64 requires containerd.io >= 1.2.2-3, but none of the providers can be installed 解决方法 [root@docker ~]# wget https://download.docker.com/linux/centos/7/x86_64/edge/Packages/containerd.io-1.2.6-3.3.el7.x86_64.rpm [root@docker ~]# yum install containerd.io-1.2.6-3.3.el7.x86_64.rpm 然后再运行yum -y install docker-ce就可以了 配置阿里云加速器 [root@docker ~]# mkdir -p /etc/docker [root@docker ~]# tee /etc/docker/daemon.json <<-'EOF' { \"registry-mirrors\": [\"https://fl791z1h.mirror.aliyuncs.com\"] } EOF [root@docker ~]# systemctl daemon-reload [root@docker ~]# systemctl restart docker Docker-compose安装 [root@docker ~]# sudo curl -L \"https://github.com/docker/compose/releases/download/1.26.2/docker-compose-$(uname -s)-$(uname -m)\" -o /usr/local/bin/docker-compose [root@docker ~]# sudo chmod +x /usr/local/bin/docker-compose"
+    },
+    {
+      "title": "Dockerfile 编写",
+      "url": "/posts/docker-dockerfile.html",
+      "summary": "通过一个 Python Web 服务示例理解 Dockerfile。",
+      "tags": [
+        "云原生",
+        "Docker"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 6,
+      "series": "云原生",
+      "minutes": 1,
+      "text": "Dockerfile核心说明 下面是使用python部署一个web服务的Dockerfile的例子，能过这个例子来说明Dockerfile的编写 Dockerfile文件内容 # 使用官方提供的Python开发镜像作为基础镜像 FROM python:2.7-slim # 将工作目录切换为/app WORKDIR /app # 将当前目录下的所有内容复制到/app下 ADD . /app # 使用pip命令安装这个应用所需要的依赖 RUN pip install --trusted-host pypi.python.org -r requirements.txt # 允许外界访问容器的80端口 EXPOSE 80 # 设置环境变量 ENV NAME World # 设置容器进程为：python app.py，即：这个Python应用的启动命令 CMD [\"python\", \"app.py\"] 上面的Dockerfile文件名在构建的时候不通过-f参数是可以自支匹配到的，如果自己定义了名字可以通过-f参数来手动的指定Dockerfile"
+    },
+    {
+      "title": "Effective Go 笔记",
+      "url": "/posts/golang-effective.html",
+      "summary": "写出地道 Go 代码的格式、命名与工程实践。",
+      "tags": [
+        "编程语言",
+        "Golang"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 2,
+      "series": "编程语言",
+      "minutes": 4,
+      "text": "介绍 虽然go借鉴了其它编程语言的特性，但其实go是一门全新的编程语言，它具有很多独特的特性，使得其在构建代码的时候区别于其它编程语言。java和c++代码是很难直接翻译成go代码的，但如果我们从go的角度去考虑问题，我们可以构建一个完全不一样的程序。换句话说，写出符合go风格的代码对于理解其风格和特性是非常重要的。了解go的编程规范很重要，比如命名、格式、代码结构等等，这样写出来的程序才便于其它开发人员理解。 这篇文档会给出很多技巧，让你能编写出干练、地道的go代码。 格式 格式是争议最大但影响最小的部分，虽然每个人都可以使用不同的格式，但如果大家使用统一的格式，就能节省很多讨论争议的时间。问题是如果没有一个规范的使用手册如何达到风格统一呢？在go中，大多数的格式问题都可以用机器解决，gofmt（也可以使用go fmt，这个工具是包级别的，会自动搜索所有的包）可以读取go代码并自动缩进，和垂直对齐，保留并且重新格式化注释，然后输出最新的代码。如果你想知道怎么格式化代码，你可以运行gofmt，如果答案看起来不正确，你可以重新调整格式，这可能是gofmt的bug导致的。 举个例子，我们不需要花时间去排列注释的格式，gofmt会帮我们格式化，下面是gofmt格式化之前的代码： type T struct { name string // name of the object value int // its value } gofmt会将注释自动对齐，如下： type T struct { name string // name of the object value int // its value } 所有标准库都通过gofmt格式化过。 要注意的一些格式细节，非常简单： 缩进 ​ 非常必要不要使用空格缩进，要使用tab 每行长度 ​ go中每行长度没有限制，如果一行太长，可以使用制表符换行，并适当缩进 括号 ​ 相比java、c，go在很if、for、switch语句都不需要括号，去处符优先级结构和层次更加清晰，比如： x<<8 + y<<16 与其它语言不同，表示空格的含义。 注释 go提供了c风格的/**/多行注释和//单行注释，一般单行注释比较常用，多行注释一般用于包级别的注释，但如果有大段的注释也可以使用多行注释。 godoc进程可以提取包级别的注释来生成文档，出现在顶级声明之前的注释（没有中间的换行符）将与声明一起提取，作为该项的解释性文本。这些评论的性质和风格决定了godoc制作的文档的质量。 在package语句之前，每个包都应该有包级别的注释，对于一个包有多个文件，只需要写在其中一个文件里就可以了，包注释应该包含包整体的的介绍以及包提供了哪些功能。它会出现在文档的最开始。 /* Package regexp implements a simple library for regular expressions. The syntax of the regular expressions accepted is: regexp: concatenation { '|' concatenation } concatenation: { closure } closure: term [ '*' | '+' | '?' ] term: '^' '$' '.' character '[' [ '^' ] character-ranges ']' '(' regexp ')' */ package regexp 如果包比较简单，注释也可以比较简短 // Package path implements utility routines for // manipulating slash-separated filename paths. 注释不需要额外的格式，比如使用*号分隔，不保证以相同宽度字体输出。所以，不要依赖空格对齐，godoc会和gofmt一样自己处理。注释为纯文本，不能解析比如html这类格式化文本。godoc做的一件事情就是以固定宽度字体显示文档内容，以适配段落。可以参考go fmt包的注释。 godoc工作取决于上下文，所以要确保注释格式是正确的，使用正确的拼写、标点、段落格式、长行换行等等。 在包内，顶级声明前面的内容都将被当作文档注释，每个输出都应该包含一个文档注释 文档注释最好是一段连贯句子，第一句应该是一句摘要，以所声明的内容为准。 // Compile parses a regular expression and returns, if successful, // a Regexp that can be used to match against text. func Compile(str string) (*Regexp, error) {"
+    },
+    {
+      "title": "etcdctl 常用命令",
+      "url": "/posts/etcdctl.html",
+      "summary": "etcdctl 常用命令与 v3 API 设置。",
+      "tags": [
+        "中间件",
+        "Etcd"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 7,
+      "series": "中间件",
+      "minutes": 1,
+      "text": "Etcdctl使用指南 github地址：https://github.com/etcd-io/etcd/tree/main/etcdctl 指定Etcdctl版本： export ETCDCTL_API=3 etcdct常用命令 查看所key $ etcdctl --endpoints=http://localhost:2379 ls /"
+    },
+    {
+      "title": "GDB 调试指南",
+      "url": "/posts/gdb.html",
+      "summary": "GDB 调试原理、基础命令与进阶用法。",
+      "tags": [
+        "工具",
+        "GDB"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 8,
+      "series": "程序员工作台",
+      "minutes": 3,
+      "text": "1. 调试器的原理 编译程序的时候带上调试信息 // 对于gcc来讲 gcc -g 调试信息包含：指令地址、对应源代码及行号 指令完成后，回调调试器来获取CPU寄存器的信息 使用方式 > gdb testsoft 2. GDB基础命令 Command Simplify Action Description run r 支行程序 调试开始，注意在run之前要先设置断点 break b 设置断点 b 函数名 info i 查看信息 查看断点i b，等后面详细内容 delete d 删除断点 d 断点编号 disable disable 禁用断点 disable 断点编号 backtrace bt,where 查看栈帧 bt N显示开头N个栈帧, bt -N最后N个栈帧 print p 打印信息 p argc打印变量 x x 显示内存 x 0xffffffff set set 设置变量的值 set variable <变量>=<表达式>;比如 set var test=3 next n 单步执行 执行到下一步 step s 单步执行/进入函数 如果下一行是函数，则进入到函数内 continue c 执行到最后 c 可以设置执行次数，默认表示1次 finish finish 从当前函数跳出，会执行完当前函数所有逻辑 until until 执行完代码块 2.1. 打印变量值 Format Description x p/x var 显示16进制 d p/d var 显示10进制 u p/u var 显示无符号10进制 o p/o var 显示8进制 t p/t var 显示2进制 a p/a var 显示地址 c p/c var 显示字符 f p/f var 符点数 s p/s var 显示字符串 2.2. 查看内存 (gdb) x &a 0xfffffffffdddd: 0x000000001 (gdb) x 0xfffffffffdddd 0xfffffffffdddd: 0x000000001 2.3. 自动换行 (gdb) set hight 0 2.4. 打印所有线程堆栈 (gdb) thread apply all bt 2.5. 查看某个地址详细信息 这个似乎只针对函数有效 (gdb) info line 0xfffffffddddd 2.6. 查看结构体定义 (gdb) ptype pTimeVal 2.7. 美化格式 (gdb) set print pretty on 2.8. 打印数组 (gdb) p *pStTmp->pst@4 2.9. 显示信息 // display (gdb) display var // 显示变量信息 // info // info args 查看当前函数参数 // info line 查看源代码在内存中地址，可以跟行号、函数名 // info locals 显示当前函数的局部变量 // info symbol 显示全局变量信息 // info function 显示所有函数名 // info thread 查看线程信息 // info registers 列举寄存器的值 2.10. 指定动态库位置 (gdb) set solib-search-pathc ./libso/ (gdb) set solib-absolute-prefix ./libso/ 2.11. 打印当前进程map信息 (gdb) i proc map 3. GDB进阶 3.1. 多纯程调试 (gdb) set scheduler-locking on (gdb) set scheduler-locking off // 锁定某个线程 (gdb) b getTimeOfDay thread 23 // 23表示线程号 3.2. 反汇编 (gdb) disassemble /m 汇编单步调试 (gdb) nexti (gdb) stepi 汇编指令偏移 (gdb) b * main + 4"
+    },
+    {
+      "title": "Git",
+      "url": "/posts/git.html",
+      "summary": "Git 版本控制与常用配置。",
+      "tags": [
+        "工具",
+        "Git"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 4,
+      "series": "程序员工作台",
+      "minutes": 1,
+      "text": "Git配置文件"
+    },
+    {
+      "title": "Git 配置",
+      "url": "/posts/git-config.html",
+      "summary": "Git 配置文件、别名与常用设置。",
+      "tags": [
+        "工具",
+        "Git"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 5,
+      "series": "程序员工作台",
+      "minutes": 1,
+      "text": "Git配置文件常用配置 root% vi ~/.gitconfig 配置文件内容如下 [user] name = your_name email = your_email [alias] ci = commit -m co = checkout st = status br = branch wc = whatchanged df = diff pom = push origin master unstage = reset HEAD last = log -1 HEAD sl = shortlog -s lg = log -p gl = log --all --graph --pretty=format:'%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset' --abbrev-commit --date=relative praise = blame [core] autocrlf = input quotepath = false ignorecase = false pager = diff-so-fancy | less --tabs=4 -RFX whitespace = trailing-space,space-before-tab,indent-with-non-tab editor = /usr/bin/vim [merge] ff = false [pull] rebase = false [push] default = matching [color] status = auto branch = auto diff = auto ui = true pager = true [color \"branch\"] current = green reverse local = yellow remote = red [color \"diff\"] meta = yellow bold frag = magenta bold old = red bold new = green bold [color \"status\"] added = yellow bold changed = red bold untracked = white bold [color \"diff-highlight\"] oldNormal = red bold oldHighlight = red bold 52 newNormal = green bold newHighlight = green bold 22"
+    },
+    {
+      "title": "Golang",
+      "url": "/posts/golang.html",
+      "summary": "Golang 学习入口与 Effective Go 笔记。",
+      "tags": [
+        "编程语言",
+        "Golang"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 1,
+      "series": "编程语言",
+      "minutes": 1,
+      "text": "EffectiveGo"
+    },
+    {
+      "title": "Ingress 部署",
+      "url": "/posts/kubernetes-ingress.html",
+      "summary": "部署 ingress-nginx 并暴露服务。",
+      "tags": [
+        "云原生",
+        "Kubernetes"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 3,
+      "series": "云原生",
+      "minutes": 1,
+      "text": "以版本v0.30.0为例 下载yaml文件 $wget https://github.com/kubernetes/ingress-nginx/blob/nginx-0.30.0/deploy/static/mandatory.yaml $wget https://github.com/kubernetes/ingress-nginx/blob/nginx-0.30.0/deploy/static/provider/baremetal/service-nodeport.yaml # 也可以从我的github上下载, 注意我仓库里的yaml文件叫deplay.yaml https://github.com/seepre/kubernetes-kubeadm/tree/main/ingress 然后将下载的yaml文件apply起来 $ kubectl apply -f mandatory.yaml $ kubectl apply -f service-nodeport.yaml 查看service和ingress信息 $ kubectl get svc -n ingress-nginx NAME TYPE CLUSTER-IP EXTERNAL-IP PORT(S) AGE ingress-nginx NodePort 10.103.255.100 <none> 80:32522/TCP,443:30946/TCP 24m 然后我们使用http://47.97.40.26:32522/ 就可以访问了"
+    },
+    {
+      "title": "Java",
+      "url": "/posts/java.html",
+      "summary": "Java 学习入口与 Spring Bean 实践。",
+      "tags": [
+        "编程语言",
+        "Java"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 13,
+      "series": "编程语言",
+      "minutes": 1,
+      "text": "Java Bean坑"
+    },
+    {
+      "title": "Kubeadm 安装 Kubernetes 集群",
+      "url": "/posts/kubernetes-kubeadm.html",
+      "summary": "使用 Kubeadm 部署 Kubernetes 高可用集群。",
+      "tags": [
+        "云原生",
+        "Kubernetes"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 2,
+      "series": "云原生",
+      "minutes": 8,
+      "text": "1. 环境准备 机器配置 操作系统：centos7.6 CPU：2核 内存：2G 机器信息 节点名 IP地址 Hostname Master01 192.168.0.220 m1 Master02 192.168.0.221 m2 Node01 192.168.0.222 n1 Node02 192.168.0.223 n2 快捷键 cmmand + shift + i 在iterm中批量运行命令 1.1 设置hostname # 192.168.0.220 [root@master01 ~]# hostnamectl set-hostname m1 # 192.168.0.221 [root@master02 ~]# hostnamectl set-hostname m2 # 192.168.0.222 [root@node01 ~]# hostnamectl set-hostname n1 # 192.168.0.223 [root@node02 ~]# hostnamectl set-hostname n2 1.2 修改host # 在4台机器上分别运行 [root@node02 ~]# vi /etc/hosts # 加入如下内容 192.168.0.220 m1 192.168.0.221 m2 192.168.0.222 n1 192.168.0.223 n2 1.3 安装依赖包 [root@master01 ~] yum update -y [root@master01 ~] yum install -y conntrack ipvsadm ipset jq sysstat curl iptables libseccomp 1.4 关闭防火墙、swap # 关闭防火墙 $ systemctl stop firewalld && systemctl disable firewalld # 重置iptables $ iptables -F && iptables -X && iptables -F -t nat && iptables -X -t nat && iptables -P FORWARD ACCEPT # 关闭swap $ swapoff -a $ sed -i '/swap/s/^\\(.*\\)$/#\\1/g' /etc/fstab # 关闭selinux $ setenforce 0 $ sed -i 's/enforcing/disabled/g' /etc/selinux/config # 关闭dnsmasq(否则可能导致docker容器无法解析域名) $ service dnsmasq stop && systemctl disable dnsmasq 1.5 系统参数设置 # 制作配置文件 $ cat > /etc/sysctl.d/kubernetes.conf <<EOF net.bridge.bridge-nf-call-iptables=1 net.bridge.bridge-nf-call-ip6tables=1 net.ipv4.ip_forward=1 vm.swappiness=0 vm.overcommit_memory=1 vm.panic_on_oom=0 fs.inotify.max_user_watches=89100 EOF # 生效文件 $ sysctl -p /etc/sysctl.d/kubernetes.conf 1.6 安装Docker # 配置yum源 $ yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo # 清理原有版本 $ yum remove docker \\ docker-client \\ docker-client-latest \\ docker-common \\ docker-latest \\ docker-latest-logrotate \\ docker-logrotate \\ docker-engine \\ container-selinux # 查看版本列表 $ yum list docker-ce --showduplicates | sort -r # 根据kubernetes对docker版本的兼容测试情况，我们选择18.09版本 $ yum install docker-ce-18.09.9 docker-ce-cli-18.09.9 containerd.io # 开机启动 $ systemctl enable docker # 设置参数 # 1.查看磁盘挂载 $ df -h Filesystem Size Used Avail Use% Mounted on /dev/sda2 98G 2.8G 95G 3% / devtmpfs 63G 0 63G 0% /dev /dev/sda5 1015G 8.8G 1006G 1% /tol /dev/sda1 197M 161M 37M 82% /boot # 2.选择比较大的分区（我这里是/tol）如果根分区比较大就不用创建目录了 $ mkdir -p /tol/docker-data $ cat <<EOF > /etc/docker/daemon.json { \"graph\": \"/tol/docker-data\", /*这个没有创建目录的情况下可以不配*/ \"exec-opts\": [\"native.cgroupdriver=systemd\"] } EOF # 启动docker服务 $ systemctl daemon-reload $ systemctl restart docker 1.7 安装工具 # 配置yum源（科学上网的同学可以把\"mirrors.aliyun.com\"替换为\"packages.cloud.google.com\"） $ cat <<EOF > /etc/yum.repos.d/kubernetes.repo [kubernetes] name=Kubernetes baseurl=http://mirrors.aliyun.com/kubernetes/yum/repos/kubernetes-el7-x86_64 enabled=1 gpgcheck=0 repo_gpgcheck=0 gpgkey=http://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg http://mirrors.aliyun.com/kubernetes/yum/doc/rpm-package-key.gpg EOF # 安装工具 # 找到要安装的版本号 $ yum list kubeadm --showduplicates | sort -r # 安装指定版本（这里用的是1.14.0） $ yum install kubelet-1.14.0-0 -y && yum install kubectl-1.14.0-0 -y && yum install kubeadm-1.14.0-0 -y # 设置kubelet的cgroupdriver（kubelet的cgroupdriver默认为systemd，如果上面没有设置docker的exec-opts为systemd，这里就需要将kubelet的设置为cgroupfs） # 由于各自的系统配置不同，配置位置和内容都不相同 # 1. /etc/systemd/system/kubelet.service.d/10-kubeadm.conf(如果此配置存在的情况执行下面命令：) $ sed -i \"s/cgroup-driver=systemd/cgroup-driver=cgroupfs/g\" /etc/systemd/system/kubelet.service.d/10-kubeadm.conf # 2. 如果1中的配置不存在，则此配置应该存在(不需要做任何操)：/usr/lib/systemd/system/kubelet.service.d/10-kubeadm.conf # 启动kubelet $ systemctl enable kubelet && systemctl start kubelet 2. 集群部署 2.1 部署keepalived-apiserver高可用（阿里云不支持，可以跳过此步骤） 2.1.1 安装keepalived # 在两个主节点上安装keepalived（一主一备） $ yum install -y keepalived 2.1.2 创建keepalived配置文件 # 创建目录 $ ssh <user>@<master-ip> \"mkdir -p /etc/keepalived\" $ ssh <user>@<backup-ip> \"mkdir -p /etc/keepalived\" # 分发配置文件 $ scp target/configs/keepalived-master.conf <user>@<master-ip>:/etc/keepalived/keepalived.conf $ scp target/configs/keepalived-backup.conf <user>@<backup-ip>:/etc/keepalived/keepalived.conf # 分发监测脚本 $ scp target/scr…"
+    },
+    {
+      "title": "Linux 网络配置与查看",
+      "url": "/posts/linux-network.html",
+      "summary": "net-tools 与 iproute2 的网络配置、路由与网卡命名方法。",
+      "tags": [
+        "Linux",
+        "网络"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 1,
+      "series": "Linux",
+      "minutes": 4,
+      "text": "net-tools工具集 net-tools工具集是CentOS 7.0之前网络工具集，工具集有：ifconfig 、route、netstat // 物理网卡信息 # mii-tool eth0 // 查看物理网卡连接状态 // 网卡的禁用与启用 # ifconfig eth0 up # ifconfig eth0 down # ifup eth0 # ifdown eth0 // 修改ip地址 # ifconfig eth0 192.168.0.1 # ifconfig eth0 192.168.0.1 netmask 255.255.255.0 // 路由管理 # route -n // 查看路由网关 -n表示不解析主机名 # route add default gw 192.168.0.1 # route add -host 192.168.0.22 gw 192.168.0.1 // 表示到0.22的机器走0.1网关 # route add -net 192.168.0.0 netmask 255.255.255.0 gw 192.168.0.1 // 指定网段 # route del default gw 192.168.0.1 // 删除默认网关 iproute2 工具集 iproute2是CentOS 7.0以后的版本新的一套网络工具集，包括：ip 、ss # ip addr ls # ip link set dev eth0 up // 相当于ifup eth0 # ip addr add 10.0.0.1/24 dev eth1 // 相当于ifconfig eth1 10.0.0.1 netmask 255.255.255.0 # ip route add 10.0.0.1/24 via 192.168.0.1 // 相当于route add -net 10.0.0.0 netmask 255.255.255.0 gw 192.168.0.1 网络接口命名修改 网卡命名规则可以通过修改biosdevname和net.ifnames参数来修改 编辑/etc/default/grub，增加biosdevname=0 net.ifnames=0 然后更新grub # grub2-mkconfig -o /boot/grub2/grub.cfg 最后重启生效 网络故障排查 ping、traceroute、mtr、nslookup、telnet、tcpdump、netstat、ss # ping www.baidu.com # ping 192.168.1.111 // traceroute 用来追踪到目的主机所经过的路由，需要中间的主机支持才会显示 # traceroute -w 1 www.baidu.com // -w 1 表示最多等待1秒 // mtr比traceroute显示的信息更全一点, 会显示连接到本机的网络信息 # mtr // dns信息 # nslookup www.baidu.com # telnet www.baidu.com 2200 # telnet 192.168.1.221 80 # tcpdump -i any -n port 80 // -i any 表示监听所有网卡 -n ip方式显示 # tcpdump -i any -n host 192.168.1.221 and port 80 # tcpdump -i any -n host 192.168.1.221 and port 80 -w /tmp/filter.log // netstat 查看进程的ip和端口 // -n 表示显示ip,不显示域名 // -t tcp协议 // -p 是哪个进程 // -l tcp的状态 表示listen状态 # netstat -ntpl # ss -ntpl // 和netstat类似，显示信息理丰富 网络服务管理 网络服务管理程序分为两种，分别是SysV和systemd // SysV # service network status // 设置活跃状态 # service network start|stop|restart # chkconfig --list network // 查看对应等级是否打开 # chkconfig --level 2345 network off/on // 2345表示chkconfig --list里的级别 // systemd # systemctl list-unit-files NetworkManager.service // 查看NetworkManager是否开启 # systemctl start|stop|restart NetworkManager # systemctl enable|disable NetworkManager // 关闭或开启NetworkManager 从CentOS 7.0开始提供了两种服务管理方式，但一般我们只需要其中一个就可以了，我们可以使用对应的命令选择关闭或打开服务即可 网络配置文件 网络配置文件一般在/etc/sysconfig/network-script/ifcfg-xxx TYPE=\"Ethernet\" PROXY_METHOD=\"none\" BROWSER_ONLY=\"no\" BOOTPROTO=\"dhcp\" // dhcp | none | static DEFROUTE=\"yes\" IPV4_FAILURE_FATAL=\"no\" IPV6_AUTOCONF=\"yes\" IPV6_DEFROUTE=\"yes\" IPV6_FAILURE_FATAL=\"no\" IPV6_ADDR_GEN_MODE=\"stable-privacy\" NAME=\"eth0\" UUID=\"xxxx\" DEVICE=\"eth0\" ONBOOT=\"yes\" Host文件一般在/etc/hosts Hostname管理 # hostname // 查看主机名 # hostnamectl set-hostname centos7 注意，一般我们修改了主机名之后需要在/etc/hosts里面加一条记录 netstat interval: 重新显示选定的统计信息，各个显示间暂停的间隔秒数 - -a 显示所有连接和侦听端口 - -n 以数字形式（如ip地址）显示地址和端口号 - -r 显示路由表 - -s 显示每个协议的统计信息 - -o(windows) 显示拥有的与每个连接关联的进程ID - -b(windows)/-p(Linux) 显示对应的可执行程序名字"
+    },
+    {
+      "title": "Mac",
+      "url": "/posts/mac.html",
+      "summary": "Mac 开发环境与常用工具。",
+      "tags": [
+        "工具",
+        "Mac"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 6,
+      "series": "程序员工作台",
+      "minutes": 1,
+      "text": "Mac下常用工具"
+    },
+    {
+      "title": "Mac 常用开发工具",
+      "url": "/posts/mac-tools.html",
+      "summary": "Mac 常用开发工具清单。",
+      "tags": [
+        "工具",
+        "Mac"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 7,
+      "series": "程序员工作台",
+      "minutes": 1,
+      "text": "Mac 常用开发工具 zsh：macOS 自带，从 Homebrew 安装是为了以后方便升级 git：macOS 自带，从 Homebrew 安装是为了以后方便升级 diff-so-fancy：更好看的 diff 工具 mycli：MySQL 命令行客户端 cloc：统计代码行数的工具 bat：cat 命令的克隆版本 fx: json 处理的命令行工具"
+    },
+    {
+      "title": "MySQL 双主部署",
+      "url": "/posts/mysql-install.html",
+      "summary": "MySQL 双主复制集群的完整部署步骤。",
+      "tags": [
+        "中间件",
+        "MySQL"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 2,
+      "series": "中间件",
+      "minutes": 7,
+      "text": "机器准备 操作系统：CentOS 7.8 amd64 内存：2G CPU：2core HOST IP 说明 master1 192.168.1.221 主节点1 master2 192.168.1.222 主节点2 此部署方式为双主部署，也就是两台机器互为主从 环境初始化 [root@master1 ~]# yum -y upgrade [root@master1 ~]# yum install -y wget libaio MySQL安装 下载MySQL二进制包 [root@master1 ~]# cd /usr/local/src [root@master1 src]# wget https://cdn.mysql.com//Downloads/MySQL-5.7/mysql-5.7.34-linux-glibc2.12-x86_64.tar 解压包 [root@master1 src]# tar xvf mysql-5.7.34-linux-glibc2.12-x86_64.tar [root@master1 src]# ls -al -rw-r--r-- 1 root root 699447296 Mar 26 14:43 mysql-5.7.34-linux-glibc2.12-x86_64.tar -rw-r--r-- 1 7161 31415 665389778 Mar 26 15:42 mysql-5.7.34-linux-glibc2.12-x86_64.tar.gz -rw-r--r-- 1 7161 31415 34054690 Mar 26 15:40 mysql-test-5.7.34-linux-glibc2.12-x86_64.tar.gz 解压出来有两个tar.gz的包，其中带test是支持debug的，我们人使用的是不带test的，继续解压： [root@master1 src]# tar -zxvf mysql-5.7.34-linux-glibc2.12-x86_64.tar.gz [root@master1 src]# mv mysql-5.7.34-linux-glibc2.12-x86_64 /usr/local/mysql-5.7.34 创建data目录和用户 [root@master1 src]# mkdir -p /data/mysql [root@master1 src]# useradd mysql 设置属主 [root@master1 src]# chown -R /usr/local/mysql-5.7.34 [root@master1 src]# chown -R /data/mysql 创建my.cnf，也可以使用/usr/local/mysql-5.7.34/support-files 里的my.cnf [root@master1 src]# vim /usr/local/mysql-5.7.34/my.cnf my.cnf内容如下： [mysql] port=3306 socket=/tmp/mysql.sock default-character-set=utf8 [mysqld] user=nobody server_id=11000 datadir=/data/mysql default_storage_engine=InnoDB character_set_server=utf8 transaction_isolation=REPEATABLE-READ explicit_defaults_for_timestamp=true log_bin_trust_function_creators=1 federated port=3306 socket=/tmp/mysql.sock back_log=150 max_connections=3000 max_connect_errors=10 skip-name-resolve # thread buffer table_open_cache=2048 thread_cache_size=8 thread_stack=192K query_cache_size=512M query_cache_limit=2M sort_buffer_size=8M join_buffer_size=8M read_buffer_size=2M read_rnd_buffer_size=16M max_allowed_packet=16M bulk_insert_buffer_size=64M max_heap_table_size=64M tmp_table_size=64M sql_mode=\"ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION\" #binlog parameters binlog_cache_size=1M max_binlog_cache_size=16M log-bin=mysql-bin binlog_format=row sync_binlog=1 expire_logs_days=7 slow_query_log=1 long_query_time=1 max_binlog_size=128M #binlog-ignore-db=test #binlog-ignore-db=performance_schema #MyISAM parameters key_buffer_size=32M myisam_sort_buffer_size=16M myisam_max_sort_file_size=16M myisam_repair_threads=1 #Innodb storage engine parameters innodb_file_format=barracuda innodb_flush_method=O_DIRECT innodb_file_per_table=1 innodb_strict_mode=1 innodb_buffer_pool_size=8G innodb_buffer_pool_instances=1 innodb_data_home_dir=/data/mysql innodb_data_file_path=ibdata1:100M:autoextend innodb_max_dirty_pages_pct=90 innodb_lock_wait_timeout=2 innodb_thread_concurrency=16 innodb_log_buffer_size=8M innodb_log_group_home_dir=/data/mysql innodb_log_file_size=64M innodb_log_files_in_group=3 innodb_flush_log_at_trx_commit=2 #innodb_undo_tablespaces=16 #innodb_undo_directory #innodb_undo_logs #innodb_file_io_threads=4 #innodb_use_native_aio=0 #master-slave replication parameters #enforce-gtid-consistency=true #gtid-mode=on master_info_repository=\"TABLE\" relay_log_info_repository=\"TABLE\" relay_log_recovery=1 skip_slave_start log_slave_updates=1 relay_log=mysql-relay-bin [mysqld_safe] open-files-limit=8192 [client] default-character-set= utf8 初始化数据库： [root@master1 src]# cd /usr/local [root@master1 local]# mysql-5.7.34/bin/mysqld --defaults-file=/usr/local/mysql-5.7.34/my.cnf --lc_messages_dir=/usr/local/mysql-5.7.34/share/ --initialize 设置环境变量 [root@master1 local]# vi /etc/profile.d/path.sh 加入如下内容 export PATH=/usr/local/mysql-5.7.34/bin:$PATH 如果不生效的话，需要source一下 启动mysql [root@master1 local]# mysqld_safe --defaults-file=/usr/local/mysql-5.7.34/my.cnf & 注意，这一步之后在终端会把root帐号的密码显示出来，需要记住密码 使用root用户登陆mysql [root@master1 local]# mysql -uroot -p Enter password: 输入上一步记录下来的密码 查看用户权限 mysql> SELECT DISTINCT CONCA…"
+    },
+    {
+      "title": "MySQL 死锁排查",
+      "url": "/posts/mysql-deadlock.html",
+      "summary": "用 innodb status 查看 MySQL 死锁信息。",
+      "tags": [
+        "中间件",
+        "MySQL"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 4,
+      "series": "中间件",
+      "minutes": 1,
+      "text": "mysql> show engine innodb status;"
+    },
+    {
+      "title": "MySQL 用户与权限管理",
+      "url": "/posts/mysql-users.html",
+      "summary": "MySQL 用户、权限、host 与密码管理。",
+      "tags": [
+        "中间件",
+        "MySQL"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 3,
+      "series": "中间件",
+      "minutes": 2,
+      "text": "用户创建 create user username@'host' # mysql5.7版本不支持 create user username@'host' identified by 'passwd' grant all on *.* to username@'host' identified by 'passwd' host说明 root@'localhost' root@'%' root@'10.0.0.%' root@'10.0.%.%' root@'10.%.%.%' root@'10.0.0.5%' 范围：50-59 root@'10.0.0.0/255.255.255.0' 查找用户 select * from mysql.user; 修改用户密码 @ grant grant all on *.* to username@'host' identified by 'passwd' @ mysqladmin mysqladmin -uusername -ppasswd password 'new passwd' @ update update mysql.user set password=PASSWORD('new passwod') where user='username' and host ='host' # 5.7版本以后使用此方法 update mysql.user set authentication_string=PASSWORD('new password') where user='username' and host='host' # 刷新权限 flush privileges @ set 修改当前用户密码 set password=PASSWORD('new passwd') @ alter 从5.7.6开始建议使用此方法 ALTER USER 'username'@'host' IDENTIFIED BY 'new passwd' # 如果当前用户是匿名用户 ALTER USER USER() IDENTIFIED BY 'new passwd'; 修改用户名 @ update update mysql.user set user='username1' where user='username' # 修改完记得grant alter user 'username1'@'host' indentified by 'passwd' @ rename rename user username@'host' to username1@'host' 删除用户 drop user username@'::1' delete from mysql.user where user='username' and host='::1' flush privileges 权限 show grants # 查看权限 grant select on testdb.* to 'username'@'host' flush privileges grant update(name,math) on dbtest.tabletest to 'username'@'host' flush privileges grant all on *.* to 'username'@'host' identified by 'passwd' flush privileges 权限相关表 mysql.user mysql.db mysql.table_priv mysql.columns_priv mysql.procs_priv 权限回收 revoke select on mysql.user from username@host; revoke all privileges,grant option from username@'host'; 忘记root密码 systemctl stop mysqld mysql_safe --skip-grant-tables --skip-networking & update mysql.user set password=PASSWORD('new passwd') where user='root' and host='host'; flush privileges"
+    },
+    {
+      "title": "Nginx 反向代理配置",
+      "url": "/posts/docker-nginx.html",
+      "summary": "为 Harbor 配置 Nginx 反向代理的示例。",
+      "tags": [
+        "云原生",
+        "Docker"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 7,
+      "series": "云原生",
+      "minutes": 2,
+      "text": "Nginx反向代理 以下是Harbor反向代理的简单配置，下面是将配置放在了/etc/nginx/nginx.conf里面 user nginx; worker_processes 1; error_log /var/log/nginx/error.log warn; pid /var/run/nginx.pid; events { worker_connections 1024; } http { upstream hub { server 106.54.22.232:80; } access_log /var/log/nginx/access.log; client_max_body_size 500m; server { listen 443 ssl; #SSL协议访问端口号为443。此处如未添加ssl，可能会造成Nginx无法启动。 server_name www.seepre.com; #将localhost修改为您证书绑定的域名，例如：www.example.com。 root html; index index.html index.htm; ssl_certificate cert/ssl.pem; #将domain name.pem替换成您证书的文件名。 ssl_certificate_key cert/ssl.key; #将domain name.key替换成您证书的密钥文件名。 ssl_session_timeout 5m; ssl_ciphers ECDHE-RSA-AES128-GCM-SHA256:ECDHE:ECDH:AES:HIGH:!NULL:!aNULL:!MD5:!ADH:!RC4; #使用此加密套件。 ssl_protocols TLSv1 TLSv1.1 TLSv1.2; #使用该协议进行配置。 ssl_prefer_server_ciphers on; location / { proxy_pass http://hub; root html; index index.html index.htm; } } server { listen 80; server_name www.seepre.com; #将localhost修改为您证书绑定的域名，例如：www.example.com。 rewrite ^(.*)$ https://$host$1 permanent; #将所有http请求通过rewrite重定向到https。 location / { index index.html index.htm; } } } 通过脚本的方式启动Nginx #!/bin/bash docker stop nginx docker rm nginx docker run -idt --net=host --name nginx -v /etc/nginx/nginx.conf:/etc/nginx/nginx.conf nginx:1.13.12 在harbor新建一个项目hub 然后在本地找一个镜像打一上tag docker tag nginx:1.13.12 harbor.seepre.com/hub/nginx:1.13.12 遇到以下错误 error parsing HTTP 413 response body: invalid character '<' looking for beginning of value: \"<html>\\r\\n<head><title>413 Request Entity Too Large</title></head>\\r\\n<body>\\r\\n<center></center>\\r\\n <center>nginx/1.19.1</center>\\r\\n</body>\\r\\n</html>\\r\\n\" 设置nginx配置client_max_body_size 200 M"
+    },
+    {
+      "title": "Protobuf 使用",
+      "url": "/posts/grpc-protobuf.html",
+      "summary": "protoc 与 Go 插件安装、Protobuf 使用与版本问题。",
+      "tags": [
+        "云原生",
+        "gRPC"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 9,
+      "series": "云原生",
+      "minutes": 2,
+      "text": "官方使用方式 protoc-gen-go工具安装： $ go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.26 $ go install google.golang.org/grpc/cmd/protoc-gen-go-grpc@v1.1 将gopath的bin目录添加到系统path $ export PATH=\"$PATH:$(go env GOPATH)/bin\" 通过proto文件生成pb.go $ protoc --go_out=. --go_opt=paths=source_relative \\ --go-grpc_out=. --go-grpc_opt=paths=source_relative helloworld.proto 这种方式生成的pb文件有两个 $ helloworld.pb.go $ helloworld_grpc.pb.go helloworld.pb.go里面生成了对应的参数信息 helloworld_grpc.pb.go里面生成了对应的方法 2. 异常 2.1. 缺少选项 WARNING: Missing 'go_package' option in \"helloworld.proto\" 在proto文件加入go_package选项 syntax = \"proto3\"; package helloworld; option go_package = \"../helloword\"; 2.2. 接口实现问题 Cannot use 'ret' (type *HelloWorldServiceWithGRPC) as the type helloworld.HelloWorldServerServer Type does not implement 'helloworld.HelloWorldServerServer' as some methods are missing: mustEmbedUnimplementedHelloWorldServerServer() 这种情况，可以将UnsafeHelloWorldServerServer嵌入到实现的struct里，如下： type HelloWorldService struct { ... helloworld.UnsafeHelloWorldServerServer } 2.3. 版本问题 ../../protos/helloworld/helloworld_grpc.pb.go:15:11: undefined: grpc.SupportPackageIsVersion7 ../../protos/helloworld/helloworld_grpc.pb.go:34:5: undefined: grpc.ClientConnInterface ../../protos/helloworld/helloworld_grpc.pb.go:37:31: undefined: grpc.ClientConnInterface ../../protos/helloworld/helloworld_grpc.pb.go:167:35: undefined: grpc.ServiceRegistrar 出现这种情况有两种解决方法： （1）升级gRPC版本 // This is a compile-time assertion to ensure that this generated file // is compatible with the grpc package it is being compiled against. // Requires gRPC-Go v1.32.0 or later. 但这种方式，可能会导致其它组件编译不成功，例如： ../../vendor/github.com/coreos/etcd/clientv3/balancer/picker/err.go:37:44: undefined: balancer.PickOptions ../../vendor/github.com/coreos/etcd/clientv3/balancer/picker/roundrobin_balanced.go:55:54: undefined: balancer.PickOptions # github.com/coreos/etcd/clientv3/balancer/resolver/endpoint ../../vendor/github.com/coreos/etcd/clientv3/balancer/resolver/endpoint/endpoint.go:114:78: undefined: resolver.BuildOption ../../vendor/github.com/coreos/etcd/clientv3/balancer/resolver/endpoint/endpoint.go:182:31: undefined: resolver.ResolveNowOption （2）降protoc-gen-go版本 $ go install github.com/golang/protobuf/protoc-gen-go@1.3.0 然后使用下面的命令生成pb文件 $ protoc --go_out=plugins=grpc:. helloworld.proto"
+    },
+    {
+      "title": "Redis 集群部署",
+      "url": "/posts/redis-install.html",
+      "summary": "Redis Cluster 的安装、配置与节点加入。",
+      "tags": [
+        "中间件",
+        "Redis"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 6,
+      "series": "中间件",
+      "minutes": 4,
+      "text": "机器准备 操作系统：CentOS 7.8 amd64 内存：2G CPU：2core HOST IP 说明 node1 192.168.1.221 节点1 node2 192.168.1.222 节点2 node3 192.168.1.223 节点3 环境初始化 [root@master ~]# yum install -y gcc g++ tcl jemalloc 下载redis源码并安装 [root@master ~]# wget https://download.redis.io/releases/redis-6.2.2.tar.gz [root@master ~]# tar -zxvf redis-6.2.2.tar.gz [root@master ~]# cd redis-6.2.2 [root@master redis-6.2.2]# make MALLOC=libc [root@master redis-6.2.2]# make test [root@master redis-6.2.2]# make install 构建redis的base目录 [root@master ~]# mkdir -p /usr/local/redis-6.2/bin [root@master ~]# cp redis-6.2.2/src/redis-server /usr/local/redis-6.2/bin [root@master ~]# cp redis-6.2.2/src/redis-cli /usr/local/redis-6.2/bin [root@master ~]# cp redis-6.2.2/src/redis-benchmark /usr/local/redis-6.2/bin 加入到环境变量 [root@master ~]# vi /etc/profile.d/path.sh export PATH=/usr/local/redis-6.2/bin:$PATH [root@master ~]# source /etc/profile Cluster部署 我们在每台机器上模拟出两个实例（通过不同的端口号），但生产环境为了容灾和可用性，应该使用物理机 下面在每台机器上分别进行下面的操作： [root@master ~]# cd /usr/local/redis-6.2/ [root@master redis-6.2]# mkdir cluster/6379 cluster/7000 然后在6379和7000文件夹下创建配置文件redis.conf，内容如下： port 6379 cluster-enabled yes cluster-config-file nodes.conf cluster-node-timeout 5000 appendonly yes 注意，port要改为文件夹对应的端口号 然后分别进入6379和7000文件夹，进行如下操作： [root@master 6379]# redis-server ./redis.conf & 最后，我们配置cluster，如下： [root@master ~]# redis-cli --cluster create 192.168.1.221:6379 192.168.1.221:7000 \\ 192.168.1.222:6379 192.168.1.222:7000 192.168.1.223:6379 192.168.1.223:7000 \\ --cluster-replicas 1 >>> Performing hash slots allocation on 6 nodes... Master[0] -> Slots 0 - 5460 Master[1] -> Slots 5461 - 10922 Master[2] -> Slots 10923 - 16383 Adding replica 192.168.1.221:6379 to 192.168.1.221:7000 Adding replica 192.168.1.222:6379 to 192.168.1.222:7000 Adding replica 192.168.1.223:6379 to 192.168.1.223:7000 ... Can I set the above configuration? (type 'yes' to accept): yes ... [OK] All nodes agree about slots configuration. >>> Check for open slots... >>> Check slots coverage... [OK] All 16384 slots covered. [root@iZbp1ei15txqpd9cc8ri50Z 7001]# 24515:S 30 Apr 2021 15:52:06.306 * AOF rewrite child asks to stop sending diffs. 24529:C 30 Apr 2021 15:52:06.306 * Parent agreed to stop sending diffs. Finalizing AOF... 24529:C 30 Apr 2021 15:52:06.306 * Concatenating 0.00 MB of AOF diff received from parent. 24529:C 30 Apr 2021 15:52:06.306 * SYNC append only file rewrite performed 24529:C 30 Apr 2021 15:52:06.307 * AOF rewrite: 0 MB of memory used by copy-on-write 24507:M 30 Apr 2021 15:52:06.315 * Background saving terminated with success 24507:M 30 Apr 2021 15:52:06.315 * Synchronization with replica 121.43.234.180:7001 succeeded 24515:S 30 Apr 2021 15:52:06.385 * Background AOF rewrite terminated with success 24515:S 30 Apr 2021 15:52:06.385 * Residual parent diff successfully flushed to the rewritten AOF (0.00 MB) 24515:S 30 Apr 2021 15:52:06.385 * Background AOF rewrite finished successfully 24507:M 30 Apr 2021 15:52:10.050 # Cluster state changed: ok 注意，中间有一步是确认配置信息，要输入yes确认 到这里，cluster就部署完成了，下面我们来验证一下： 在任意node上 [root@master ~]# redis-cli -p 6379 -c [root@master ~]# set foo bar 然后我们在刚刚这个节点上连接上另一个实例 [root@master ~]# redis-cli -p 7000 -c [root@master ~]# get foo -> Redirected to slot [10439] located at 192.168.1.221:6379 \"bar\" 设置密码 登陆每个节点，执行以下操作： ./redis-cli -c -p 7000 config set masterauth passwd123 config set requirepass passwd123 config rewrite 注意，-c表示的是cluster模式"
+    },
+    {
+      "title": "Spring Bean 的使用",
+      "url": "/posts/java-bean.html",
+      "summary": "在 Spring 中获取 Bean 的实践与常见坑。",
+      "tags": [
+        "编程语言",
+        "Java"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 14,
+      "series": "编程语言",
+      "minutes": 1,
+      "text": "最近在做一个项目的时候遇到一个问题，期望在main方法里面获取到Spring容器里的类，由于main函数是整个代码的入口。所以，直接获取是获取不到的，必须借助其它方法来实现。 首先，创建一个BeanUtil类 package com.tuya.demo.java.starter; import org.springframework.context.ConfigurableApplicationContext; public class BeanUtil { public static ConfigurableApplicationContext applicationContext; public static <T> T getBean(Class<T> c){ return applicationContext.getBean(c); } } 然后我们在Starter里面把Spring上下文注入进去 public class DemoJavaStarterApplication { public static void main(String[] args) { ConfigurableApplicationContext run = SpringApplication.run(DemoJavaStarterApplication.class, args); BeanUtil.applicationContext = run; GrpcConsumerService grpc = BeanUtil.getBean(GrpcConsumerService.class); System.out.println(\"====================================\"); System.out.println(grpc); System.out.println(\"====================================\"); } }"
+    },
+    {
+      "title": "Vim 命令",
+      "url": "/posts/vim-commands.html",
+      "summary": "Vim 常用移动、编辑、选择与搜索命令。",
+      "tags": [
+        "工具",
+        "Vim"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 3,
+      "series": "程序员工作台",
+      "minutes": 3,
+      "text": "Mac下修改Caps Lock键为Esc键/Control键 系统偏好设置>键盘>修饰键>Capslock或者中/英文: Escape/Control 移动命名 h 左 j 下 k 上 l 右 $ 行尾 0 行首 ^ 行首第一个非空字符 b/w B/W 前、后移动一个单词，小写和大写的区别在于，小写认为单词是由字母、数字、下划线组成，大写认为只要没有空格都是一个单词 f/t F/T 找到命令下一个输入的字符，f会包含这个字符，t不会包含这个字符。大写是反向查找 ( 和 ) 上一句和下一句 { 和 } 上一段和下一段 gg 和 G 跳转到首行和最后一行 文本修改 dd 删除一行，光标跳到下一行开头 D 删除一行，光标位置不变 cc/C 删除一行，进入插入模式 s 替换一个字符 S 替换一整行相当于cc i 在当前字符前进入插入模式 I 光标移动到第一个非空字符前，进入插入模式 a 在当前字符后进入插入模式 A 移动到行尾进入插入模式 o 在当前行下插入新行 O 在当前行上插入新行 r 替换光标下的字符 R 进入替换模式，每按一个字符替换一个 u 撤消最近一次修改 U 撤消当前行上的所有修改 文本对象选择 dw 删除一个词，从当前位置往后 diw 删除光标所在的词 daw 删除光标所在单词及后面的空格 diW 删除光标所在单词，及相邻的符号 daW 删除光标所在单词，及相邻符号和后面的空格 di\" 删除\"\"内的内容 da\" 删除\"\"及里面的内容 di( 或者 ) 删除括号内的内容 da( 或者 ) 删除括号以及里面的内容 除了上面的还可以搭配 s (句子) p(段落) t(xml/hmtl标签) ` 和 ' [ 和 ] { 和 } < 和 > 在a和i前面加数字可以对层级进行操作，例如：c2i 表示在当前光标所在位置，两层代码进行编辑 数字+G 跳转到指定行 中转到某行某列： vim -c 'normal 5G36|' // 表示跳转到5行66列 捕获输出的正则： ^([_a-zA-Z0-9+/.-]+):([0-9]+):([0-9]+): (?:fatal error|error|warning|note) 屏幕移动 H 移动到屏幕顶部 M 移动到屏幕中部 L 移动到屏幕底部 zt zz zb 将当前行移到屏幕顶部、中间、底部 上面屏幕移动会受一个配置影响 scrolloff=4 这是默认配置，如果不想上下始终保持4行，可以将其设置为1，如下： set scrolloff=1 重复上一次操作 ; 重复最近的字符查找 , 重复最近的字符查找，反向 n 重复最近的字符查找操作 （/ 和 ？） N 重复最近的字符查找操作（/ 和 ？）， 反方向 . 重复最近的修改操作 Shell命令行快捷操作 C-l 清屏，clear 命令 C-a 移动光标到行首 C-e 移动光标到行尾 C-h 往后删除一字符 C-d 往前删除一字符 C-b 往后移动一个字符 C-f 往前移动一个字符 下面几个操作原理估计类似 emacs 的 yank 操作，可以理解为一套独立的粘贴板机制: C-w 剪切前一个单词(空格间隔的字符串单元) C-u 剪切到行首 C-k 剪切到行尾 C-y 粘贴剪切 C-r 查找历史执行命令，很便捷的调用历史命令的方式，输入历史命令关键字，就会及时显示匹配命令，enter 即可执行 C-p 前一条指令 C-n 后一条指令"
+    },
+    {
+      "title": "Vim 配置",
+      "url": "/posts/vim-config.html",
+      "summary": "一份可直接使用的 Vim 配置与说明。",
+      "tags": [
+        "工具",
+        "Vim"
+      ],
+      "date": "2022-08-13",
+      "type": "series",
+      "chapter": 2,
+      "series": "程序员工作台",
+      "minutes": 1,
+      "text": "set enc=utf-8 set tabstop=4 // 不兼容vi set nocompatible // 加载vim默认配置 source $VIMRUNTIME/vimrc_example.vim // 关闭备份 set nobackup // 撤销文件自定义目录，防止在当前目录下产生不必要的文件 set undodir=~/.vim/undodir // 撤销文件目录不存在需要创建 if !isdirectory(&undodir) call mkdir(&undodir, 'p', 0700) endif // 表示满足以下条件时响应鼠标事件 // 1.图形界面正在运行 // 2.终端是xterm兼容，并且不是Mac if has('mouse') if has('gui_running') || (&term =~ 'xterm' && !has('mac')) set mouse=a else set mouse=nvi endif endif"
+    },
+    {
+      "title": "Linux Shell 编程",
+      "url": "/posts/linux-shell.html",
+      "summary": "从 Linux 启动过程到 Shell 变量、数组、转义与文本处理。",
+      "tags": [
+        "Linux",
+        "Shell"
+      ],
+      "date": "2021-12-30",
+      "type": "series",
+      "chapter": 2,
+      "series": "Linux",
+      "minutes": 17,
+      "text": "linux的启动过程分为以下几个步骤： BIOS -> MBR -> BootLoader(grub) -> Kernel -> systemd -> init -> shell 查看MBR引导记录 dd if=/dev/sda of=mbr.bin bs=512 count=1 hexdump -C mbr.bin | more 查看BootLoader(grub) /boo/grub2 grub2-editenv list # 查看内核版本 查看Systemd 在centos6使用的是/usr/sbin/init /etc/rc.d 下有很多系统初始化的脚本 在centos7下会到/etc/systemd/system 然后会进入/usr/lib/systemd/system 常用命令 # 查看进程 $ ps aux | grep \"procceser\" # 查看端口 $ netstat -anpl | grep \"8080\" $ lsof -i -P | grep \"8080\" # 可以在mac下使用 # 只要结果的某一列 $ docker ps -a | awk '{print $3}' SHELL脚本的规则 ! /bin/bash “#” 单行注释 chmod u+rx ./test.sh 加可读和可执行权限 运行： 开一个子进程 用cd命令不会对当前目录有影响 base test.sh 需要有执行权限 ./test.sh 在当前进程运行 用cd命令会进入到脚本里的目录 source ./test.sh . test.sh 管道和重定向 重定向符号：| 重定向 输入重定向 < read var < /path/to/a/file 输出重定向符号 > 清空文件，输出内容到文件 >> 追加 2> 错误输出 &> 无论正确错误全部输出到文件 变量的高级用法 变量替换 替换规则 说明 ${变量#匹配规则} 从头开始匹配，最短删除 ${变量##匹配规则} 从头开始匹配，最长删除 ${变量%匹配规则} 从尾开始匹配，最短删除 ${变量%%匹配规则} 从尾开始匹配，最长删除 ${变量/旧字符串/新字符串} 替换变量内的旧字符串为新字符串，只替换第一个 ${变量//旧字符串/新字符串} 替换变量内的旧字符串为新字符串，全部替换 举例 variable_1 = \"I love you, Do you love me\" var1=${variable_1#*ov} var2=${variable_1##*ov} var3=${variable_1%ov*} var4=${variable_1%%ov*} var5=${PATH/bin/BIN} var6=${PATH//bin/BIN} 变量测试 变量配置方式 str没有配置 str为空字符串 str已配置且非空 var=${str-expr} var=expr var= var=$str var=${str:-expr} var=expr var=expr var=$str var=${str+expr} var= var=expr var=expr var=${str:+expr} var= var= var=expr var=${str=expr} var=expr var= var=$str var={str:=expr} var=expr var=expr var=$str 字符串处理 语法 说明 方法1 ${#string} 无 方法2 expr length \"$string\" string有空格，则必须加双引号 > str1=\"therr are many companies connected with the computer\" # str_len就是str2的长度 > str_len=${#str1} # 或者 > str_len=`expr length \"$str1\"` 获取子串在字符串中的索引位置 expr index $string $substring idx_str1=`expr index \"$str1\" \"many\"` 计算子串长度 expr match $string substr > sub_str_len=`expr match \"$str1\" \"there\"` 注意：expre match 的子串必须是字符串第一个出现的 抽取子串 语法 说明 方法一 ${string:position} 从string中的position开始 方法二 ${string:position:length} 从position开始，匹配长度为length 方法三 ${string: -position} 从右边开始匹配，-position前面有空格 方法四 ${string:(position)} 从左边开始匹配 方法五 Expr substr $string $position $length 从position开始，匹配长度为length > sub_str=${str1:20} > sub_str=${str1:10:10} # -10前面是有空格的 > sub_str=${str1: -10} > sub_str=${str1:(10)} > sub_str=expr substr $str1 10 20 命令替换 方法1： command 方法2：$(command) cut命令 # 以“:”分隔并取第一列 > cat /etc/passwd | cut -d \":\" -f 1 在使用data+%j这类操作的时候，会自动在前面补零，导致在做运算的时候出现异常： Value too great for base (error token is \"089\") 解决办法：将data + %j改为data + %-j就可以了 类型变量 参数 说明 -r 将变量设为只读 -i 将变量设为整数 -a 将变量定义为数组 -f 显示此脚本前定义过的所有函数及内容 -F 仅显示此脚本定义过的函数名 -x 将变量声明为环境变量 > num1=10 > num2=num1+20 > echo $num2 # 结果为10+20是一个字符串 > expr $num1+10 # 结果为20 > declare -i num3 > num=$num1+90 # 结果为100 SHELL语法 变量 变量定义 # 变量“=”两侧不能出现空格 a=123 let a=10+20 a=ls # 命令名赋值给a let c=$(ls -l /etc) # 将命令执行结果赋值c let c=`ls -l /etc` # 和()的效果一样 # 字符串赋值需要使用单引号或者双引号，不然出现空格的时候会认为是两个表达式 string1=\"hello bash\" string2='hello \"bash\"' 变量的引用 a=100 $a ${a} echo $a echo ${a} # 100 echo ${a}2345 # 1002345 变量的作用域 变量默认只对当前bash生效，假设我们有如下一个脚本var.sh，脚本内容如下： #!/bin/bash echo $var1 然后我们回到终端定义一个变量var1，来通过几种运行方式测试一下 # var1=\"hello bash\" # base ./var.sh // 没有输出，因为bash会开一个子进程，此时var.sh里的var1是另一个子进程的变量 # ./var.sh // 和使用bash是一样的 # . var.sh // 输出 hello bash 这是因为在当前进行运行 # source ./var.sh // 输出hello bash 这是因为在当前进程运行的 如果我们要使变量在父进程也可见，我们可以使用export # export var1=\"hello bash\" # bash ./var.sh // hello bash # ./var.sh // hello bash 数组 定义数组 IPTS=( 10.0.0.1 10.0.0.2 10.0.0.3 ) 显示所有元素 echo ${IPTS[@]} 显示元素个数 echo ${#IPTS[@]} 显示数组第一个元素 echo ${IPTS[0]} 输出第一个元素的长度 echo ${#array[0]} # 输出第一个元素的长度 转义和引用 特殊字符 # ； \\ \" ' 转义符号 \\n \\r \\t \\$ \\\" \\\\ 引用 \" 双引号 不完全引用 如果里面有变量会被解析 ' 单引号 完全引用 原样输出 ` 反引号 执行命令 运算符 # 赋值 = # 运算 expr 4 + 5 # 符号和数字之前有空格 + - * / **(乘方) % num1=`expr 10 + 20` num2=`expr a + b` expr 只支持整形 let \"变量名=变量值\" 变量名使用0开头为八进制 变量值使用0x开头为十六进制 let的简化： ((a=10)) ((a=10+5)) ((a++)) echo $((10+20)) TEST判断与比较 在我们自己的脚本里面我们可以使用exit来约定一个退出的编号判断是否成功与失败，比如： #！/bin/bash # 1.sh pwd exit 0 ./1.sh echo $? # 0 在bash中，test内置了很多的判断，具体的内容我们可以使用man test来查看 man test test的使用方式有三种 test 1 -gt 2 echo $? [ 1…"
+    },
+    {
+      "title": "CPU 性能优化",
+      "url": "/posts/linux-cpu.html",
+      "summary": "CPU 平均负载、使用率与性能排查实验。",
+      "tags": [
+        "Linux",
+        "性能优化"
+      ],
+      "date": "2021-07-01",
+      "type": "series",
+      "chapter": 16,
+      "series": "Linux",
+      "minutes": 29,
+      "text": "1. cpu平衡负载 单位时间里的活跃进程数，包含了可运行状态和不可中断状态的平均进程数，一般认为平均进程数和cpu的个数保持一致是最理想状态。 查看cpu核数 $ grep 'model name' /proc/cpuinfo | wc -l 平均负载和cpu使用率 CPU密集开，平均负载和CPU使用率是一致的 I/O密集型，等待I/O会产生不可中断进程，此时平均负载升高，CPU使用率不一定很高 大量等待CPU的进程调度也会导致平均负载升高，此时CPU使用率也会比较高 模拟实验 我们模拟CPU密集型、I/O密集型、和大量进程的场景分别来看CPU的使用情况。 工具： $ yum stress sysstat -y stress linux压测工具 sysstat 包含mpstat和pidstat， mpstat是多核分析工具，来用实时查看每个CPU的使用情况。pidstat是一个进程分析工具，实时查看进程的CPU、I/O、内存以及上下文切换指标 实验一：CPU密集型 # 一个CPU使用率100% $ stress --cpu 1 --timeout 600 # -d 表示高亮变化的部分 $ watch -d uptime 17:19:32 up 133 days, 19:03, 3 users, load average: 0.01, 2.46, 3.58 查看CPU使用率变化情况 # -P ALL 表示监控所有CPU, 5表示5秒刷新一次 $ mpstat -P ALL 5 Linux 4.18.0-193.6.3.el8_2.x86_64 (seepre) 04/19/2021 _x86_64_ (2 CPU) 05:25:48 PM CPU %usr %nice %sys %iowait %irq %soft %steal %guest %gnice %idle 05:25:53 PM all 50.15 0.00 0.30 0.00 0.20 0.00 0.00 0.00 0.00 49.35 05:25:53 PM 0 99.60 0.00 0.00 0.00 0.40 0.00 0.00 0.00 0.00 0.00 05:25:53 PM 1 0.60 0.00 0.60 0.00 0.00 0.00 0.00 0.00 0.00 98.80 找出使用率高的进程 # 隔5秒输出结果,输出1次 $ pidstat -u 5 1 Linux 4.18.0-193.6.3.el8_2.x86_64 (seepre) 04/19/2021 _x86_64_ (2 CPU) 05:26:15 PM UID PID %usr %system %guest %wait %CPU CPU Command 05:26:20 PM 0 114567 0.20 0.00 0.00 0.00 0.20 0 tuned 05:26:20 PM 989 178452 0.00 0.20 0.00 0.00 0.20 0 mysqld 05:26:20 PM 0 3115279 0.40 0.20 0.00 0.00 0.60 1 hosteye 05:26:20 PM 0 3116185 99.60 0.00 0.00 0.00 99.60 0 stress 实验二：I/O密集型 $ stress -i 1 --timeout 600 # -d 表示高亮变化的部分 $ watch -d uptime 17:28:31 up 133 days, 19:12, 3 users, load average: 1.28, 1.00, 2.22 查看CPU使用情况 $ mpstat -P ALL 5 Linux 4.18.0-193.6.3.el8_2.x86_64 (seepre) 04/19/2021 _x86_64_ (2 CPU) 05:31:21 PM CPU %usr %nice %sys %iowait %irq %soft %steal %guest %gnice %idle 05:31:26 PM all 1.80 0.00 48.50 0.40 0.30 0.10 0.00 0.00 0.00 48.90 05:31:26 PM 0 2.00 0.00 94.80 0.00 0.40 0.00 0.00 0.00 0.00 2.80 05:31:26 PM 1 1.60 0.00 2.20 0.80 0.20 0.20 0.00 0.00 0.00 95.00 查看是哪个进程导致的 $ pidstat -u 5 1 Linux 4.18.0-193.6.3.el8_2.x86_64 (seepre) 04/19/2021 _x86_64_ (2 CPU) 05:32:26 PM UID PID %usr %system %guest %wait %CPU CPU Command 05:32:31 PM 0 462 0.00 0.20 0.00 0.00 0.20 0 jbd2/vda1-8 05:32:31 PM 0 1272 0.00 0.20 0.00 0.00 0.20 1 bcm-agent 05:32:31 PM 989 178452 0.00 0.20 0.00 0.00 0.20 1 mysqld 05:32:31 PM 0 3115279 0.80 0.20 0.00 0.00 1.00 1 hosteye 05:32:31 PM 0 3116697 1.60 97.01 0.00 0.20 98.60 0 stress 实验三：大量进程 $ stress -c 10 --timeout 600 $ watch -d uptime 17:33:48 up 133 days, 19:17, 3 users, load average: 5.25, 2.16, 2.25 查看CPU使用情况 $ mpstat -P ALL 5 Linux 4.18.0-193.6.3.el8_2.x86_64 (seepre) 04/19/2021 _x86_64_ (2 CPU) 05:34:11 PM CPU %usr %nice %sys %iowait %irq %soft %steal %guest %gnice %idle 05:34:16 PM all 99.50 0.00 0.10 0.00 0.40 0.00 0.00 0.00 0.00 0.00 05:34:16 PM 0 99.60 0.00 0.00 0.00 0.40 0.00 0.00 0.00 0.00 0.00 05:34:16 PM 1 99.40 0.00 0.20 0.00 0.40 0.00 0.00 0.00 0.00 0.00 查看是哪个进程导致的 $ pidstat -u 5 1 Linux 4.18.0-193.6.3.el8_2.x86_64 (seepre) 04/19/2021 _x86_64_ (2 CPU) 05:34:53 PM UID PID %usr %system %guest %wait %CPU CPU Command 05:34:58 PM 0 1272 0.00 0.20 0.00 0.00 0.20 1 bcm-agent 05:34:58 PM 989 178452 0.00 0.20 0.00 0.00 0.20 1 mysqld 05:34:58 PM 0 3113781 0.20 0.00 0.00 0.40 0.20 0 watch 05:34:58 PM 0 3116889 19.76 0.00 0.00 79.24 19.76 0 stress 05:34:58 PM 0 3116890 19.76 0.00 0.00 79.44 19.76 1 stress 05:34:58 PM 0 3116891 19.76 0.00 0.00 80.24 19.76 1 stress 05:34:58 PM 0 3116892 19.96 0.00 0.00 80.84 19.96 0 stress 05:34:58 PM 0 3116893 19.96 0.00 0.00 79.64 19.96 1 stress 05:34:58 PM 0 3116894 19.96 0.00 0.00 80.04 19.96 0 stress 05:34:58 PM 0 3116895 19.76 0.00 0.00 80.44 19.76 1 stress 05:34:58 PM 0 3116896 19.76 0.00 0.00 79.44 19.76 0 stress 05:34:58 PM 0 3116897 19.56 0.00 0.00 80.24 19.56 1 stress 05:34:58 PM 0 3116898 19.76 0.00 0.00 80.04 19.76 0 stress 2. CPU使用率 CPU节拍率 为了维护CPU时间，Linux通过事先定义的节拍率（HZ），触发时间中断，并使用全局变量Jiffies记录了开机以来的节拍数。每发生一次中断，Jiffies的值就加1. 查看内核中节拍配置项 $ grep 'CONFIG_HZ' /boot/config-$(uname -r) # CONFIG_HZ_PERIODIC is not set # CONFIG_HZ_100 is not set # C…"
+    },
+    {
+      "title": "Linux 防火墙",
+      "url": "/posts/linux-firewall.html",
+      "summary": "iptables 规则表、链与 firewalld 的常用配置。",
+      "tags": [
+        "Linux",
+        "网络"
+      ],
+      "date": "2021-05-12",
+      "type": "series",
+      "chapter": 10,
+      "series": "Linux",
+      "minutes": 4,
+      "text": "Linux防火墙 iptables逻辑 iptables包防火墙，底层是内核netfilter去过滤 规则表 iptables 能支持的功能 filter 规则过滤 nat 网络地址转换 mangle raw 规则链 INPUT OUTPUT FORWARD（转发） PREROUTING（路由前置化） POSTROUTING（路由后置化） 选路之前或者之后进行前置化操作 iptables -t filter 命令 规则链 规则 命令 -L -A -l -D -F -P -N -X -E 规则 -p -s -d -i -o -j 示例: 查看filter规则链 [root@localhost ~]# iptables -t filter -L Chain INPUT (policy ACCEPT) target prot opt source destination Chain FORWARD (policy ACCEPT) target prot opt source destination Chain OUTPUT (policy ACCEPT) target prot opt source destination 添加一条规则链 [root@localhost ~]# iptables -t filter -A INPUT -s 192.168.1.225 -j DROP 查看规则链（更详细） -v 表示显示更详细的信息 -n 表示不解析ip背后的域名 [root@localhost ~]# iptables -t filter -vnL Chain INPUT (policy ACCEPT 156 packets, 11604 bytes) pkts bytes target prot opt in out source destination 153 12466 DROP all -- * * 192.168.1.225 0.0.0.0/0 Chain FORWARD (policy ACCEPT 0 packets, 0 bytes) pkts bytes target prot opt in out source destination Chain OUTPUT (policy ACCEPT 100 packets, 8800 bytes) pkts bytes target prot opt in out source destination 添加规则链到第一条 iptables的规则链是由上到下解析的，以最上面一条为准，所以顺序很重要，可以使用-I 参数来添加到第一条。 [root@localhost ~]# iptables -t filter -I INPUT -s 192.168.1.225 -j ACCEPT 阻止所有请求，开放一部分的规则配置 配置默认规则 [root@localhost ~]# iptables -P INPUT DROP [root@localhost ~]# iptables -vnL Chain INPUT (policy DROP 91 packets, 7124 bytes) pkts bytes target prot opt in out source destination 57 5688 ACCEPT all -- * * 192.168.1.225 0.0.0.0/0 Chain FORWARD (policy ACCEPT 0 packets, 0 bytes) pkts bytes target prot opt in out source destination Chain OUTPUT (policy ACCEPT 69 packets, 6280 bytes) pkts bytes target prot opt in out source destination 注意，如果是用ssh连接到主机上，这个操作会使当前链接立即断开 清除所有规则 [root@localhost ~]# iptables -F 删除规则 [root@localhost ~]# iptables -D INPUT -s 192.168.1.225 -j ACCEPT 允许某一段IP [root@localhost ~]# iptables -A INPUT -s 10.0.0.0/24 -j ACCEPT 限制网卡、端口、协议 [root@localhost ~]# iptables -t filter -A INPUT -i eth0 -s 10.0.0.2 -p tcp --dport 80 -j ACCEPT 设置所有规则 [root@localhost ~]# iptables -t filter -A INPUT -j ACCEPT # 或者DROP iptables -t nat 命令 规则链 规则 PREROUTING 目的地址转换 [root@localhost ~]# iptables -t nat -A PREROUTING -i eth0 -d 114.115.116.117 -p tcp --dport 80 -j DNAT --to-destination 10.0.0.1 POSTROUTING 源地址转换 将本地ip伪装成外网ip [root@localhost ~]# iptables -t nat -A POSTROUTING -s 10.0.0.0/24 -o eth1 -j SNAT --to-source 111.112.113.114 iptables 配置文件 /etc/sysconfig/iptables centos6 service iptables save | start | stop | restart centos7 yum install iptables-services 保存配置文件 [root@localhost ~]# iptables-save > /etc/sysconfig/iptables Firewalld [root@localhost ~]# firwall-cmd --state running [root@localhost ~]# firwall-cmd --list-all public (active) target: default icmp-block-inversion: no interfaces: eth0 sources: services: dhcpv6-client ssh ports: 22/tcp protocols: masquerade: no forward-ports: source-ports: icmp-blocks: rich rules: 查看信息 [root@localhost ~]# firewall-cmd --zone=public --list-interfaces eth0 [root@localhost ~]# firewall-cmd --list-interfaces eth0 [root@localhost ~]# firewall-cmd --list-ports 22/tcp [root@localhost ~]# firewall-cmd --list-services dhcpv6-client ssh [root@localhost ~]# firewall-cmd --get-zones block dmz drop external home internal public trusted work [root@localhost ~]# firewall-cmd --get-default-zone public [root@localhost ~]# firewall-cmd --get-active-zone public interfaces: eth0 添加规则 [root@localhost ~]# firewall-cmd --add-service=https success [root@localhost ~]# firewall-cmd --add-port=81/tcp success 持久化 [root@localhost ~]# firewall-cmd --add-prot=82/tcp --permanent [root@localhost ~]# firewall-cmd --reload 删除规则 [root@localhost ~]# firewall-cmd --remove-source=10.0.0.1"
+    },
+    {
+      "title": "Python 迭代器与生成器",
+      "url": "/posts/python-iterator.html",
+      "summary": "Python 迭代器协议、生成器与惰性求值。",
+      "tags": [
+        "编程语言",
+        "Python"
+      ],
+      "date": "2021-01-03",
+      "type": "series",
+      "chapter": 9,
+      "series": "编程语言",
+      "minutes": 4,
+      "text": "1. 迭代器 1.1. 什么是迭代器？ 迭代器协议是访问集合内元素的一种方式，用来遍历数据，和以下标方式访问不一样，迭代器是不能返回的，迭代器提供了一种惰性访问数据的方式，来看下面的代码： from collections.abc import Iterable,Iterator a = [1,2] iter_rator = iter(a) # 这是一个迭代器 print(isinstance(a,Iterable)) print(isinstance(iter_rator, Iterator)) 1.2. 迭代对象和迭代方法 Iterable表示可迭代类型的对象，Iterator表示一个迭代对象，他们是有很大区别的。通常我们说的可以迭代对象，比如list，set， tugle 都是一种可迭代的类型，并不是一个迭代器。这些对象都实现了__iter__方法，可以认为是可迭代的对象。迭代器是实现了__next__方法的。 1.3. 自定义迭代器 from collections.abc import Iterator class Company: def __init__(self,employee_list): self.employee = employee_list # 这里实现__iter__方法，在调用iter()函数的的时候返回一个迭代器对象 def __iter__(self): return MyIterator(self.employee) # 实现迭代器 继承Iterator对象 class MyIterator(Iterator): def __init__(self,employee_list): self.iter_list = employee_list self.index = 0 def __next__(self): try: item = self.iter_list[self.index] except IndexError: raise StopIteration # 这个地方很关键，当取不到元素的时候抛出一个StopIteration异常 self.index += 1 return item if __name__ == \"__main__\": company = Company([\"tom\", \"bob\", \"jane\"]) my_itor = iter(company) for item in my_itor: print(item) 2. 生成器 2.1. 生成器函数 带有yield关键字的函数叫做生成器函数 def gen_func(): yield 1 生成器函数返回的是一个生成器对象，可以对其进行遍历，如下： def gen_func(): yield 1 yield 2 yield 3 yield_obj = gen_func() for ob in yield_obj: print(ob) # 返回结果如下： 1 2 3 下面来看一个具体例子，我们用yield来生成斐波那契数列 def gen_fib(index): n,a,b = 0,0,1 while n<index: yield b a,b = b, a+b n += 1 for data in gen_fib(10): print(data) 2.2. 生成器的工作原理 python.exe会用一个叫做PyEval_EvalFramEx(c函数)去执行foo函数，首先会创建一个栈帧（stack frame) 所有的栈帧都是分配在堆内存上的，这就决定了栈帧可以独立于调用者存在，让生成器成为了可能。 python的dis库提供了一个方法可以查看对象的字节码，如下： def gen_func(): yield 1 name = \"bobby\" yield 2 age = 20 return \"heads\" gen = gen_func() print(dis.dis(gen)) 最终结果： 2.3. 通过UserList来看生成器的应用 通常我们使用的list是通过C语言来写的，看不到源码，但是python为我们实现了一个list，叫UserList,我们可以通过查看源来看理解其中的原理 from collections import UserList class UserList(MutableSequence[_T]): def __init__(self, initlist: Optional[Iterable[_T]] = ...) -> None: ... def __lt__(self, other: object) -> bool: ... def __le__(self, other: object) -> bool: ... def __gt__(self, other: object) -> bool: ... def __ge__(self, other: object) -> bool: ... def __contains__(self, item: object) -> bool: ... def __len__(self) -> int: ... @overload def __getitem__(self, i: int) -> _T: ... @overload def __getitem__(self, i: slice) -> MutableSequence[_T]: ... @overload def __setitem__(self, i: int, o: _T) -> None: ... @overload def __setitem__(self, i: slice, o: Iterable[_T]) -> None: ... def __delitem__(self, i: Union[int, slice]) -> None: ... def __add__(self: _UserListT, other: Iterable[_T]) -> _UserListT: ... def __iadd__(self: _UserListT, other: Iterable[_T]) -> _UserListT: ... def __mul__(self: _UserListT, n: int) -> _UserListT: ... def __imul__(self: _UserListT, n: int) -> _UserListT: ... def append(self, item: _T) -> None: ... def insert(self, i: int, item: _T) -> None: ... def pop(self, i: int = ...) -> _T: ... def remove(self, item: _T) -> None: ... def clear(self) -> None: ... def copy(self: _UserListT) -> _UserListT: ... def count(self, item: _T) -> int: ... def index(self, item: _T, *args: Any) -> int: ... def reverse(self) -> None: ... def sort(self, *args: Any, **kwds: Any) -> None: ... def extend(self, other: Iterable[_T]) -> None: ... _UserStringT = TypeVar('_UserStringT', bound=UserString) UserList继承了MutableSequence，而MutableSequence又继承了Sequence，在Sequence里面我们可以看到基实现了了__Iter__ def __iter__(self): i = 0 try: while True: v = self[i] yield v i += 1 except IndexError: return 2.4. 生成器实现大文件读取 #500G, 特殊 一行 def myreadlines(f, newline): buf = \"\" while True: while newline in buf: pos = buf.index(newline) yield buf[:pos] buf = buf[pos + len(newline):] chunk = f.read(4096) if not chunk: #说明已经读到了文件结尾 yield buf break buf += chunk with open(\"input.txt\") as f: for line in myreadlines(f, \"{|}\"): print (line)"
+    },
+    {
+      "title": "Python 对象、引用与垃圾回收",
+      "url": "/posts/python-object.html",
+      "summary": "Python 变量、引用、可变性与垃圾回收。",
+      "tags": [
+        "编程语言",
+        "Python"
+      ],
+      "date": "2021-01-03",
+      "type": "series",
+      "chapter": 4,
+      "series": "编程语言",
+      "minutes": 1,
+      "text": "1. python的变量到底是什么 python变量实际上是一个指针，变量内容是指针指向内容，变量在使用过程中要注意几个问题： a = 123 b = 123 print(id(a)==id(b)) # 结果为True c = [1,2,3] d = [1,2,3] print(id(c)==id(d)) # 结果为False 2. ==和is的区别 c = [1,2,3] d = [1,2,3] print(c is d) # 结果为False print(c == d) # 结果为True 3. del语句和垃圾回收 a = object() b = a del a print(b) # object实例 print(a) # 抛异常 python中变量赋值的时候会增加引用，同一个变量赋值多次会累加多次引用，del并不是真正意义上的垃圾回收，只有引用次数为0的时候才会垃圾回收。 4. 一个经典的错误 def add(a,b): a += b return a class Company: def __init__(self,name,staffs=[]): self.name = name self.staffs = staffs def add(self, staff_name): self.staffs.append(staff_name) def remove(self,staff_name): self.staffs.remove(staff_name) if __name__ == \"__main__\": com1 = Company(\"com1\", [\"bobby1\", \"bobby2\"]) com1.add(\"bobby3\") com1.remove(\"bobby1\") print(com1.staffs) com2 = Company(\"com2\") com2.add(\"bobby\") print(com2.staffs) print(Company.__init__.__defaults__) com3 = Company(\"com3\") com3.add(\"bobby5\") print(com2.staffs) print(com3.staffs) print(com2.staffs is com3.staffs) # 结果 ['bobby2', 'bobby3'] ['bobby'] (['bobby'],) ['bobby', 'bobby5'] ['bobby', 'bobby5'] True 可以看到com2和com3由于没有传入staffs初始化，所以使用了类里的默认值，是同一个值。 init .__defaults__可以查看类的默认属性"
+    },
+    {
+      "title": "Python 类与对象",
+      "url": "/posts/python-class.html",
+      "summary": "Python 的 type、object、class 关系与实例化过程。",
+      "tags": [
+        "编程语言",
+        "Python"
+      ],
+      "date": "2021-01-03",
+      "type": "series",
+      "chapter": 6,
+      "series": "编程语言",
+      "minutes": 9,
+      "text": "1. type、object、class之间的关系 在python中，所有类都继承object类，所有类本身都是是type的实例 python中的type type是一切对象的实例，包括type自己 >>> a = \"abc\" >>> type(a) // class 'str' >>> type(str) // class 'type' >>> type(type) // class 'type' >>> type(object) // class 'type' python中的object: 可以通过__bases__查看父类 >>> class MyClass: >>> def func1(): >>> return \"abc\" >>> MyClass.__bases__ // class 'object' >>> object.__bases__ // class 'object' >>> type.__bases__ // class 'object' \\2. python中的常见内置类型 python中对象可以通过id()来查看唯一id >>> class MyClass: >>> id(MyClass) python中全局只有一个None对象 >>> a = None >>> b = None >>> id(a)==id(b) // True python中的内置类型： None(全局只有一个) 数值 int float complex（复数） bool 迭代类型 序列类型 list Bytes、bytearray、memoryview(二进制序列) range tuple str array 映射（dict） 集合 set frozenset 上下文管理类型（with） 其它 模块类型 class和实例 函数类型 方法类型 代码类型 object对象 type类型 ellipsis类型 notimplemented类型 1. 鸭子类型和多态 1.1. 鸭子类型 在python中，并不严格规定类型一致，而是鼓励使用一种类型的，比如extend接收一个可以迭代的参数，其不关心参数是list还是dict 1.2. 多态 class Cat(object): def say(self): print(\"I am a cat\") class Dog(object): def say(self): print(\"I am a Dog\") class Duck(object): def say(self): print(\"I am a Duck\") animal_list = [Cat, Dog, Duck] for anima in animal_list: anima().say() 2. 抽象基类（abc模块） 2.1. 检查某个类是否有某种方法（hasattr) class Company(object): def __init__(self, employee_list): self.employee = employee_list # 魔术方法__len__可以使类在支持len()方法 def __len__(self): return len(self.employee) com = Company([\"bobby1\", \"bobby2\"]) print(hasattr(com, \"__len__\")) // 结果为True 2.2. 判断某个对象的类型（isinstance) # 以以上Company对象实例 com为例 from collections.abc import Sized print(isinstance(com, Sized)) class A: pass class B: pass b = B() # 表示判断b是否是A类型的实例 print(isinstance(b,A)) # False 如果B继承A的话，判断出来的结果应该是True class A: pass class B(A): pass b = B() print(isinstance(b,A)) # True 2.3. 如果模拟一个抽象类 实现抽象类必须实现抽象类所有方法，类似于JAVA的接口 第一种方法： import abc from collections.abc import * class CacheBase() def get(self,key): raise NotImplementedError def set(self,key,val): raise NotImplementedError class RedisCache(CaheckBase): def set(self, key, val): pass 这种方法是利用在父类里面抛出异常来模拟的，但是有一个缺点，就是在真正调用的时候才会抛出异常，下面我们来看第二种方法： import abc from clollections.abc import * class CacheBase(metaclass=abc.ABCMeta): @abc.abstractmethod def get(self,key): pass @abc.abstractmethod def set(self,key,val): pass class RedisCache(CacheBase): def set(self, key, val): pass redis_cache = RedisCache() # 实例化的时候会抛异常 这种方法，在实例化的时候就会抛出异常 3. 使用isinstance而不是type type的背后，实际上比较的是类的ID, 而isinstance背后比较的是类型，如下实例： class A: pass class B(A): pass b = B() print(isinstance(b,B)) # True print(isinstance(b,A)) # True print(type(b)==A) # False print(type(b)==B) # True 4. 类变量和对象变量 class A: aa = 1 def __init__(self,x,y): self.x = x self.y = y a = A(2,3) A.aa = 11 a.aa = 100 print(a.x) # 2 print(a.y) # 3 print(a.aa) # 100 print(A.aa) # 11 b = A(3,5) print(b.aa) # 11 5. 类属性和实例属性以及查找顺序 5.1. 深度优先 现有a继承c , c继承d。a同继承b, b继承e ， 那么以深度优先的算法进行遍历，顺序为a,c,d,b,e 5.2. 广度优先 现有a继承d和c, d和c都继承e， 那么以广度优先进行遍历，顺序为a,c,d,e 5.3. python3.X使用C3算法 C3算法可以自动识别是应该使用深度优先还是广度优先算法 6. 静态方法、类方法以及对象方法 6.1. 静态方法 使用@staticmethod标注 使用类名直接调用 不需要传self参数 使用类名调用，也是一个缺点，只能使用类名调用 6.2. 类方法 使用@classmethod标注 使用类名直接调用 会默认似一个cls参数，这个参数名字可以自定义 在方法体内可以使用cls来动态调用 6.3. 对象方法 通常我们声明的方法都是对象方法 只能通过类的实例才可以调用 class Date: # 构造方法 def __init__(self, year,month,day): self.year = year self.month = month self.day = day # 对象方法 def tomorrow(self): self.day += 1 # 静态方法 # 使用staticmethod标注这是一个静态方法 @staticmethod def parse_from_string(date_str): year,month,day = tuple(date_str.split(\"-\")) return Date(int(year), int(month), int(day)) # 静态方法 @staticmethod def valid_str(date_str): year,month,day = tuple(date_str.split(\"-\")) if int(year)>0 and (int(month)>0) and (int(month)<=12) and (int(day)>0) and int(day)<=31: return True else: return False # 类方法 # 使用@classmethod声明一个类方法， 可以看到传入了一个cls, # 这个cls类传于静态方法里面使用Date()调用的方法 @classmethod def from_string(cls, date_str): year,month,day = tuple(date_str.split(\"-\")) return cls(int(year),int(month),int(day)) def __str__(self): return \"{year}/{month}/{day}\".format(year=self.year,month=self.month,day=self.day) i…"
+    },
+    {
+      "title": "Python 元类与属性",
+      "url": "/posts/python-metaclass.html",
+      "summary": "Python property、元类与属性查找机制。",
+      "tags": [
+        "编程语言",
+        "Python"
+      ],
+      "date": "2021-01-03",
+      "type": "series",
+      "chapter": 7,
+      "series": "编程语言",
+      "minutes": 4,
+      "text": "1. property动态属性 使用property标注，我可以直接像使用人属性一样使用方法，例如： from datetime import date,datetime class User: def __init__(self, name, birthday): self.name = name self.birthday = birthday self._age = 20 @property def age(self): return datetime.now().year - self.birthday.year @age.setter def age(self,value): self._age = value # __name__ == \"__main__\" 如果没有这一行代码别的文件引入当前包就会自动执行 if __name__== \"__main__\": user = User(\"bobby\", date(year=1990, month=3, day=6)) print(user.name) #print(user.get_age()) user.age = 40 print(user.age) print(user._age) 使用setter标注可以像设置属性值一样设置使用函数，其中user.age = 40 实际上会去调用age(self,value)函数 2. getattr 、__getattribute__魔法函数 __getattr__是在访问类属性但是类属性不存在的时候会触发这个函数，例如： class User: def __init__(self, name, age, info = {}): self.name = name self.age = age self.info = info def __getattr__(self, item): return \"This is get attr\" if __name__ == \"__main__\": user = User(\"刘发军\", \"18\", {\"company_name\":\"找油网\", \"group\":\"php\"}) print(user.test) # 访问一个不存在的属性会触发__getattr__方法 __getattribute__是在访问任何类属性的时候都会触发，例如： class User: def __init__(self, name, age, info = {}): self.name = name self.age = age self.info = info # __getattribute__会在访问所有属性的时候触发 def __getattribute__(self, item): return \"This is getattribute\" if __name__ == \"__main__\": user = User(\"刘发军\", \"18\", {\"company_name\":\"找油网\", \"group\":\"php\"}) print(user.name) print(user.test) 这个例子中，两次调用都会触发__getattribute__函数 3. 属性描述符和属性查找过程 3.1. 什么是属性描述符 属性描述符是类属性可以通过一个类来对其进行操作，而那个类必须实现__set__或者__get__或者__delete__任意一个方法，下面来看一个例子： # 做int类型验证的属性描述符 class IntField: def __set__(self,instance,value): pass def __get__(self,instance,value): pass def __delete__(self,instance,value): pass class User: age = IntField() 在上面的例子中，我们说IntField就是age的属性描述符。属性描述符可以属性进行任意的操作。在我们实现ORM的时候，对字段进行分类验证是非常有用的一个特性。 上面IntField属性描述符实现了__set__和__get__我们叫数据属性描述符。那么相反的非数据属性描述符是只实现了一个__get__方法，如下： class NonDataIntField: def __get__(self, instance, owner): return self.value 那么，假如一个属性同时拥有__getattr__、 getattribute 、数据属性描述符、非数据属性描述符的时候它们查找的先后顺序是什么样的呢？ 假如user是某个类的实例，那么user.age或者getattr(user,'age') 首先调用__getattribute__，如果类定义了__getattr__方法，那么在__getattribute__抛出AttributeError的时候就会调用到__getattr__，而对于描述符( get )的调用。则是发生在__getattribute__内部的。 假如user=User()，那么user.age顺序如下： （1）如果“age”是出现在User或其基类的__dict__中，且age是data descriptor(数据描述符)，那么调用其__get__方法 （2）如果“age”出现在user的__dict__中，那么直接返回obj. dict ['age'] （3）如果“age”出现在User或其基类的__dict__中，如果\"age\"是非数据描述符，那么调用其__get__方法，否则返回__dict__['age'] （4）如果User有__getattr__方法，调用__getattr__方法，否则抛出AttributeError异常 4. __new__和__init__的区别 __new__是用来控制对象的生成过程，在对象生成之前 __init__是用来完善对象的，如果__new__方法不返回对象，则不会调用init函数 class User: def __new__(cls, *args, **kwargs): print(\"in new\") def __init__(self,name): print(\"in init\") pass if __name__==\"__main__\": user = User(name=\"bobby\") 上面的例子中，__init__里面不会执行，因为__new__没有返回对象。如果要让__init__执行，需要__new__返回一个对象，这里使用super的方法返回基类 class User: def __new__(cls, *args, **kwargs): print(\"in new\") return super().__init__(cls) def __init__(self,name): print(\"in init\") pass if __name__==\"__main__\": user = User(name=\"bobby\") 5. 自定义元类 元类就是创建类的类 在python中，类的实例化过程是首先寻找metaclass(元类)，通过metaclass去创建类，类对象，实例。元类必须继承type类 # MetaClass是一个元类 class MetaClass(type): def __new__(cls, *args, **kwargs): return super().__new__(cls, *args, **kwargs) class User(metaclass=MetaClass): def __init__(self,name): self.name = name def __str__(self): return \"User\" if __name__==\"__main__\": my_obj = User(name=\"bobby\") print(my_obj) 也可以像下面这样 class MetaClass(type): def __new__(cls, *args, **kwargs): return super().__new__(cls, *args, **kwargs) class BaseClass(metaclass=MetaClass): def answer(self): return \"i am baseclass\" class User(BaseClass): def __init__(self,name): self.name = name def __str__(self): return \"User\" if __name__==\"__main__\": my_obj = User(name=\"bobby\") print(my_obj.answer()) print(my_obj) 如果当前类没有继承元类，则会找基类的元类"
+    },
+    {
+      "title": "Python 自定义序列类",
+      "url": "/posts/python-sequence.html",
+      "summary": "Python 序列协议与自定义序列类的实现。",
+      "tags": [
+        "编程语言",
+        "Python"
+      ],
+      "date": "2021-01-03",
+      "type": "series",
+      "chapter": 8,
+      "series": "编程语言",
+      "minutes": 11,
+      "text": "1. 序列类型的分类 1.1. 容器序列 list、tuple(元组）、deque(???) 1.2. 扁平序列 str、bytes、bytearray、array.array 1.3. 可变序列 list、deque、bytesarray、array 1.4. 不可变序列 str、tuple、bytes 2. 序列的abc继承关系 2.1. Sequence (不可变序列) 和容器相关的数据结构，抽象基类都是放在abc里面的 在python类库：/Lib/collections/abc.py from _collections_abc import * from _collections_abc import __all__ __all__在Lib/_collections_abc.py如下： __all__ = [\"Awaitable\", \"Coroutine\", \"AsyncIterable\", \"AsyncIterator\", \"AsyncGenerator\", \"Hashable\", \"Iterable\", \"Iterator\", \"Generator\", \"Reversible\", \"Sized\", \"Container\", \"Callable\", \"Collection\", \"Set\", \"MutableSet\", \"Mapping\", \"MutableMapping\", \"MappingView\", \"KeysView\", \"ItemsView\", \"ValuesView\", \"Sequence\", \"MutableSequence\", \"ByteString\", ] 这里我们主要研究Sequence（不可变序列）和MutableSequence(可变序列)。MutableSequence其实是在Sequence基础之上加的一些方法，例如append，extend方法从而实现可变序列 我们来看一下Sequence class Sequence(Reversible, Collection): \"\"\"All the operations on a read-only sequence. Concrete subclasses must override __new__ or __init__, __getitem__, and __len__. \"\"\" __slots__ = () @abstractmethod def __getitem__(self, index): raise IndexError def __iter__(self): i = 0 try: while True: v = self[i] yield v i += 1 except IndexError: return def __contains__(self, value): for v in self: if v is value or v == value: return True return False def __reversed__(self): for i in reversed(range(len(self))): yield self[i] def index(self, value, start=0, stop=None): '''S.index(value, [start, [stop]]) -> integer -- return first index of value. Raises ValueError if the value is not present. Supporting start and stop arguments is optional, but recommended. ''' if start is not None and start < 0: start = max(len(self) + start, 0) if stop is not None and stop < 0: stop += len(self) i = start while stop is None or i < stop: try: v = self[i] if v is value or v == value: return i except IndexError: break i += 1 raise ValueError def count(self, value): 'S.count(value) -> integer -- return number of occurrences of value' return sum(1 for v in self if v is value or v == value) Sequence.register(tuple) Sequence.register(str) Sequence.register(range) Sequence.register(memoryview) 可以看到Sequence继承了两个类，Reversible(反转器)和Collection 其中Collection又继承了Sized、Iterable、Container class Collection(Sized, Iterable, Container): __slots__ = () @classmethod def __subclasshook__(cls, C): if cls is Collection: return _check_methods(C, \"__len__\", \"__iter__\", \"__contains__\") return NotImplemented 通过Sized可以计算序列的长度， 通过Iterable可以对序列进行迭代，Container可以使用in判断是否在序列内，下面我们分别看一下Sized、Iterable、Container的源码： Sized源码如下： class Sized(metaclass=ABCMeta): __slots__ = () @abstractmethod def __len__(self): return 0 @classmethod def __subclasshook__(cls, C): if cls is Sized: return _check_methods(C, \"__len__\") return NotImplemented 我们看到在Sized类中，有一个抽象方法__len__表示需要实现__len__方法才能实现序列的协议 Iterable的源码如下： class Iterable(metaclass=ABCMeta): __slots__ = () @abstractmethod def __iter__(self): while False: yield None @classmethod def __subclasshook__(cls, C): if cls is Iterable: return _check_methods(C, \"__iter__\") return NotImplemented 在Iterable的中有一个抽象方法__iter__，表示要实现__iter__方法才能满足实现序列的协议 最后我们看一下Container的源码： class Container(metaclass=ABCMeta): __slots__ = () @abstractmethod def __contains__(self, x): return False @classmethod def __subclasshook__(cls, C): if cls is Container: return _check_methods(C, \"__contains__\") return NotImplemented 在Container中有一个抽象方法__contains__表示需要实现__contains__方法才能满足实现序列的协议 然后我们回到Sequence类 ... @abstractmethod def __getitem__(self, index): raise IndexError ... 可以看到，在Sequence类中有一个抽象方法__getitem__，那么结全Sized、Iterable、Container来看的话，至少需要实现4个方法才能满足实现一个不可变序列的协议 ，他们分别是： getitem len iter contains 2.2. MutableSequence（可变序列） MutableSequence可变序列是继承了Sequence。所以，先要满足不可变序列的实现协议，也就是需要实现__getitem__、 len 、 iter 、__contains__方法 以下是MutableSequence源码： class MutableSequence(Sequence): __slots__ = () \"\"\"All the operations on a read-write sequence. Concrete subclasses must provide __new__ or __init__, __getitem__, __setitem__, __delitem__, __len__, and insert(). \"\"\" @abstractmethod def __s…"
+    },
+    {
+      "title": "Python set 与 dict",
+      "url": "/posts/python-set-dict.html",
+      "summary": "Python set 与 dict 的底层实现、源码与常见用法。",
+      "tags": [
+        "编程语言",
+        "Python"
+      ],
+      "date": "2021-01-03",
+      "type": "series",
+      "chapter": 5,
+      "series": "编程语言",
+      "minutes": 12,
+      "text": "1. collections中的abc 先看一段代码： from collections.abc import Mapping, MutableMapping a = {} print(isinstance(a, MutableMapping)) # True 可以看到dict和set是一个MutableMapping类型 MutableMapping继承Mapping类，下面我们从Mapping类的源码开始。 1.1. Mapping 类 Lib/collections/abc.py from _collections_abc import * from _collections_abc import __all__ 接下来看__all__ Lib/_collections_abc.py __all__ = [\"Awaitable\", \"Coroutine\", \"AsyncIterable\", \"AsyncIterator\", \"AsyncGenerator\", \"Hashable\", \"Iterable\", \"Iterator\", \"Generator\", \"Reversible\", \"Sized\", \"Container\", \"Callable\", \"Collection\", \"Set\", \"MutableSet\", \"Mapping\", \"MutableMapping\", \"MappingView\", \"KeysView\", \"ItemsView\", \"ValuesView\", \"Sequence\", \"MutableSequence\", \"ByteString\", ] 我们可以看到其中有Mapping和MutableMapping 和list不同，这次我们重点看一下MutableMapping类 Lib/_collections_abc.py class MutableMapping(Mapping): __slots__ = () \"\"\"A MutableMapping is a generic container for associating key/value pairs. This class provides concrete generic implementations of all methods except for __getitem__, __setitem__, __delitem__, __iter__, and __len__. \"\"\" @abstractmethod def __setitem__(self, key, value): raise KeyError @abstractmethod def __delitem__(self, key): raise KeyError __marker = object() def pop(self, key, default=__marker): '''D.pop(k[,d]) -> v, remove specified key and return the corresponding value. If key is not found, d is returned if given, otherwise KeyError is raised. ''' try: value = self[key] except KeyError: if default is self.__marker: raise return default else: del self[key] return value def popitem(self): '''D.popitem() -> (k, v), remove and return some (key, value) pair as a 2-tuple; but raise KeyError if D is empty. ''' try: key = next(iter(self)) except StopIteration: raise KeyError from None value = self[key] del self[key] return key, value def clear(self): 'D.clear() -> None. Remove all items from D.' try: while True: self.popitem() except KeyError: pass def update(*args, **kwds): ''' D.update([E, ]**F) -> None. Update D from mapping/iterable E and F. If E present and has a .keys() method, does: for k in E: D[k] = E[k] If E present and lacks .keys() method, does: for (k, v) in E: D[k] = v In either case, this is followed by: for k, v in F.items(): D[k] = v ''' if not args: raise TypeError(\"descriptor 'update' of 'MutableMapping' object \" \"needs an argument\") self, *args = args if len(args) > 1: raise TypeError('update expected at most 1 arguments, got %d' % len(args)) if args: other = args[0] if isinstance(other, Mapping): for key in other: self[key] = other[key] elif hasattr(other, \"keys\"): for key in other.keys(): self[key] = other[key] else: for key, value in other: self[key] = value for key, value in kwds.items(): self[key] = value def setdefault(self, key, default=None): 'D.setdefault(k[,d]) -> D.get(k,d), also set D[k]=d if k not in D' try: return self[key] except KeyError: self[key] = default return default MutableMapping.register(dict) 在MutableMapping类里有两个抽象方法， setitem__和__getitem 接下来我们看MutableMapping继承的Mapping类 Lib/_collections_abc.py class Mapping(Collection): __slots__ = () \"\"\"A Mapping is a generic container for associating key/value pairs. This class provides concrete generic implementations of all methods except for __getitem__, __iter__, and __len__. \"\"\" @abstractmethod def __getitem__(self, key): raise KeyError def get(self, key, default=None): 'D.get(k[,d]) -> D[k] if k in D, else d. d defaults to None.' try: return self[key] except KeyError: return default def __contains__(self, key): try: self[key] except KeyError: return False else: return True def keys(self): \"D.keys() -> a set-like object providing a view on D's keys\" return KeysView(self) def items(self): \"D.items() -> a set-like object providing a view on D's items\" return ItemsView(self) def values(self): \"D.values() -> an object providing a view on D's values\" return ValuesView(self) def __eq__(self, other): if not isinstance(other, Mapping): return NotImplemented return dict(self.items()) == dict(other.items()) __reversed__ = None Mapp…"
+    },
+    {
+      "title": "进程管理",
+      "url": "/posts/linux-process.html",
+      "summary": "进程查看、控制、优先级与常用监控命令。",
+      "tags": [
+        "Linux"
+      ],
+      "date": "2020-12-06",
+      "type": "series",
+      "chapter": 5,
+      "series": "Linux",
+      "minutes": 5,
+      "text": "查看进程 ps、pstree、top # ps # ps -e // 查看所有进程 # ps -el // 显示UID等更多其它信息 # ps -elf // 显示线程 其它更多用法可以使用 man ps # pstree # top top 按1 可以显示所有逻辑cpu的信息 top 按s 可以修改刷新时间间隔 进程的控制 进程优先级调整 nice、renice # nice -n 10 ./a.sh // 这种方式会启动一个新的a.sh进程 # renice -n 10 1982 // 这种方式会将已经启动的进程1982的优先级调整为10 进程前后台运行、切换 # ./a.sh & // 后台运行 # jobs // 查看所有后台进程 # fg 1 // 将1号后台进程调入到前台 然后使用Ctrl + z 可以将进程调入后台 进程间通信与信号 # kill -l // 查看所有信号 然后我们可以使用kill + 信号 来发送信息到进程，比如kill -9 守护进程 nohup可以实现和守护进程差不多的效果，使用nohup与& 符号运行一个命令，nohup命令使进程忽略hangup(挂起)信号 # nohup tail -f /var/log/messages & // 关掉终端还继续运行 忽略输入并把输出追加到当前目录的“nohup.out”文件 此时，我们可以去/proc目录查看进程信息，proc目录下是将进程的内存信息以文件的形式保存起来的 假设上面的tail进程的进程号是2810 # cd /proc/2810 // 进入到进程2810的目录 # ls -l cwd // 当前在哪个位置，这个取决于运行这个程序的终端使用的是哪个用户，如果是root，那对应的就是/root # ls -l fd // 输入输出信息 0 标准输入 1、2 标准输出 可以查看一个daemon的例子 # ps -ef | grep sshd // 查看sshd的进程ID # cd /proc/ssh进程ID # ls -l cwd // 当前所在的位置是/目录 通过上面nohup和daemon的对比，我们可以看到最大区别在于所以目录的不一样，nohup取决于当前用户，并且挂载的目录是不能卸载的。deamin始终都是在根目录，只有当系统重启或关闭的时候才有机会卸载。总结下来就是nohup会占用目录导致不能卸载。 使用Screen命令 Screen命令可以在终端退出的时候进程不退出，同时可以实时显示执行结果。 # screen // 进入终端执行以下命令 // ctrl + a 然后按 d 退出 # screen -ls // 查看有哪些screen会话 # screen -r sessionid 恢复会话 系统日志 /var/log/messages 常规日志 /var/log/dmesg 内核相关信息 /var/log/secure 安全相关 /var/log/cron 计划任务相关 Service 服务管理 service服务里的1号进程是init /etc/init.d # cd /etc/init.d # vi network 上面的network是一个shell脚本，对于其它的服务的也是一样的，在init.d目录下都有一个对应的shell脚本 可以使用chkconfig --list 来查看启动级别，服务对应的级别的开启状态 注：该输出结果只显示 SysV 服务，并不包含 原生 systemd 服务。SysV 配置数据 可能被原生 systemd 配置覆盖。 要列出 systemd 服务，请执行 'systemctl list-unit-files'。 查看在具体 target 启用的服务请执行 'systemctl list-dependencies [target]'。 netconsole 0:关 1:关 2:关 3:关 4:关 5:关 6:关 network 0:关 1:关 2:开 3:开 4:开 5:开 6:关 Systemctl管理服务 Systemctl里面的1号进程是systemd /usr/lib/systemd/system/ # cd /usr/lib/systemd/system # vi ssh.service 常用操作 systemctl start|restart|reload|enable|disable|status # systemctl start ssh.service # systemctl stop ssh.service # systemctl restart ssh.service # systemctl status ssh.service 查看服务级别 # ls *.target 上面可以列出所有runlevel0.target的文件，再进一步 # ls -l runlevel*.target 结果如下： lrwxrwxrwx. 1 root root 15 11月 25 00:01 runlevel0.target -> poweroff.target lrwxrwxrwx. 1 root root 13 11月 25 00:01 runlevel1.target -> rescue.target lrwxrwxrwx. 1 root root 17 11月 25 00:01 runlevel2.target -> multi-user.target lrwxrwxrwx. 1 root root 17 11月 25 00:01 runlevel3.target -> multi-user.target lrwxrwxrwx. 1 root root 17 11月 25 00:01 runlevel4.target -> multi-user.target lrwxrwxrwx. 1 root root 16 11月 25 00:01 runlevel5.target -> graphical.target lrwxrwxrwx. 1 root root 13 11月 25 00:01 runlevel6.target -> reboot.target 对应来看 runlevel0.target -> poweroff.target 对应init里的0 关机 runlevel1.target -> rescue.target 对应init里的1 runlevel2.target -> multi-user.target 对应init里的2 runlevel3.target -> multi-user.target 对应init里的3 runlevel4.target -> multi-user.target 对应init里的4 runlevel5.target -> graphical.target 对应init里的5 图形级别 runlevel6.target -> reboot.target 对应init里的6 重启 查看当前系统运行在哪个级别 # systemctl get-default 设置默认启动级别 # systemctl set-default multi-user.target 解决服务启动的依赖顺序 假如ssh.service启动依赖我们自己的一个服务a.service，我们可以进入到/usr/lib/systemd/system # vi ssh.service 然后在[util]一栏里的After增加a.service，增加一行Requires=a.service"
+    },
+    {
+      "title": "文件系统与磁盘管理",
+      "url": "/posts/linux-disk.html",
+      "summary": "内存、磁盘、Swap、RAID 与 LVM 的查看和管理。",
+      "tags": [
+        "Linux"
+      ],
+      "date": "2020-12-06",
+      "type": "series",
+      "chapter": 7,
+      "series": "Linux",
+      "minutes": 5,
+      "text": "# free # free -m # free -h # top 磁盘查看 # fdisk # df -h # ls -lh /xxx # du /xxx //实际占用空间 # dd if=/dev/zero bs=4M count=10 of=afile // 表示从dev/zero里面每次读4M一共读10次，写入afile # dd if=/dev/zero bs=4M count=10 seek=20 of=afile // seek=20表示跳过20个块之后再开始写入 文件系统 ext4、xfs、NTFS ext4文件系统基本结构 超级块 ​ 记录了文件系统、分区中文件总数，在创建文件的时候计算的 超级块副本 ​ 超级块的副本 i节点（inode） ​ 记录每个文件的信息，名称、大小、编号、权限，文件名记录在文件节点父节点的i节点 # ls -i // 查看i节点信息 数据块（datablock） ​ 实际数据存放的位置，如果一个数据块装不下，会创建多个数据块挂在i节点 在统计文件个数和大小的时候，ls查看的是i节点的信息，du统计的是数据块的实际信息，所以这两者有一定的差别 i节点和数据块操作 以一个文件afile为例 # touch afile # ls -li afile 结果如下： 12053 -rw-r--r--. 1 root root 0 12月 6 02:32 afile 其中12053就是i结节编号 文件创建默认是4K， 如何创建小文件？？ 对于cp来讲 复制出来的文件的i节点和datablock都是新的 对于mv来讲 只会修改父目录里记录的文件名，但如果mv是将文件移动到其它分区，会重建i节点和datablock 对于vim来讲 修改文件会修改文件的i节点 对于rm来讲 将文件名和i节点断开 ln增加i节点链接 硬链 硬链会将两个文件指向同一个i节点 # ln afile bfile 软链 软链两个文件的i节点是不一样的，会创建一个新的文件 # ln -s afile aafile 文件权限管理facl # getfacl afile # setfacl -m u:user1:r afile // -m表示赋予权限，-x表示收回权限 -u表示用户 -g表示组 分区和挂载 fdisk mkfs parted 大于2T的硬盘 mount 配置文件 /etc/fstab # fdisk -l // 查看设备 # fdisk /dev/sdc // 对sdc分区 > n // 新建分区 > p // 显示分区 > w // 保存 # mkfs.ext4 /dev/sdc1 // 格式化 # mkdir /mnt/sdc1 # mount -t ext4 /dev/sdc1 /mnt/sdc1 # mount -t auto /dev/sdc1 /mnt/sdc1 # mount /dev/sdc1 /mnt/sdc1 # mount // 查看挂载情况 修改/etc/fstab文件固化 UUID=2df301b1-8c07-4d01-b861-b6f447368046 / ext4 defaults,noatime 0 0 UUID=4BCA-2C96 /boot vfat defaults,noatime 0 0 UUID=58dfd3b7-8eb2-41d6-b98f-e01e03127478 swap swap defaults,noatime 0 0 增加如下配置 /dev/sdc1 /mnt/sdc1 ext4 defaults 0 0 用户磁盘配额 这里以xfs文件系统为例 # mkfs.xfs /dev/sdb1 # mkdir /mnt/disk1 # mount -o uquota,gquota /dev/sb1 /mnt/disk1 # chmod 1777 /mnt/disk1 # xfs_quota -x -c 'report -ugibh' /mnt/disk1 # xfs_quota -x -c 'limit -u isoft=5 ihard=10 user1' /mnt/disk1 交换分区查看与创建 使用分区方式 # fdisk /dev/sdd // 建立分区 # mkswap /dev/sdd1 # swapon /dev/sdd1 # free -m # swapoff /dev/sdd1 使用文件方式 需要准备一个对应大小的文件 # dd if=/dev/zero bs=4M count=1024 of=/swapfile # chmod 600 /swapfile # mkswap /swapfile # swapon /swapfile # free -m 固化/etc/fstab /swapfile swap swap defaults 0 0 软件RAID的使用 RAID常见级别 RAID 0 striping 条带方式，提高单盘吞吐率 RAID 1 mirroring 镜像方式，提高可靠性 RAID 5 有奇偶校验 RAID 10 是RAID 1与RAID 0的结合 # yum install mdadm ... 创建三个大小一样的分区 sdb1 sda1 sdc1 // -a 表示同意创建分区 // -l 级别 // -n 几块硬盘是活动的 # mdadm -C /dev/md0 -a yes -l1 -n2 /dev/sd[a,b]1 # mdadm -D /dev/md0 // 查看信息 // 增加配置项 # echo DEVICE /dev/sd[a,b]1 # echo DEVICE /dev/sd[a,b]1 >> /etc/mdadm.conf # mdadm -Evs >> /etc/mdadm.conf // 格式化 # mkfs.xfs /dev/md0 # mkdir /mnt/md0 # mount /dev/md0 /mnt/md0 # mdadm --stop /dev/md0 # dd if=/dev/zero of=/dev/sdb1 bs=1M count=1 // 破坏分区 ​ 此时就可以往/mnt/md0写数据了 逻辑卷LVM的使用 添加硬盘 这里假如我们有sda1、sdb1、sdc1 创建逻辑卷 shell # pvcreate /dev/sd[a,b,c]1 # vgcreate vg1 /dev/sdb1 /dev/sdc1 // 将sdb1和sdc1加入到逻辑卷组vg1 # pvs // 查看卷组信息 # vgs // 查看有哪些卷组 # lvcreate -L 100M -n lv1 vg1 // 创建逻辑卷 -n表示名字 vg1表示从vg1逻辑卷组创建 # mkdir /mnt/lv1 # mkfs.xfs /dev/vg1/lv1 # mount /dev/vg1/lv1 /mnt/lv1 如果要固化，编辑/etc/fstab ​ 在上面其实还可以加一层RAID 扩充root目录LV shell # mount | grep root # lvs # vgextend centos /dev/sdd1扩充LV 扩充LV shell # lvextend -L +50G /dev/centos/root # lvs 文件系统扩充 shell # df -h # xfs_growfs /dev/centos/root # df -h 实例1：解决树莓派空间缩水的问题 # df -h # cat /sys/block/mmcblk0/mmcblk0p2/start // 查看第二分区的起始地址，后面分区的时候的起始位置 # fdisk /dev/mmcblk0 > d 删除分区 > n 创建分区 > p 创建主分区 > 输入第一次得到的起始扇区 > w # reboot # resize2fs /dev/mmcblk0p2"
+    },
+    {
+      "title": "系统综合状态观测",
+      "url": "/posts/linux-monitor.html",
+      "summary": "用 sar、iftop 等工具观察系统整体状态。",
+      "tags": [
+        "Linux",
+        "性能优化"
+      ],
+      "date": "2020-12-06",
+      "type": "series",
+      "chapter": 8,
+      "series": "Linux",
+      "minutes": 1,
+      "text": "使用sar命令 # sar -u 1 10 // cpu每隔1秒采集一次，采集10次 # sar -r 1 10 // 内存读写情况 # sar -b 1 10 // io # sar -d 1 10 // 磁盘 # sar -q 1 10 // 进程的使用 使用第三方命令 # yum install epel-release # yum install iftop # iftop -P // 网络情况，默认监听eth0"
+    },
+    {
+      "title": "CMake 编译安装",
+      "url": "/posts/linux-cmake.html",
+      "summary": "从源码编译安装 CMake 的步骤。",
+      "tags": [
+        "Linux"
+      ],
+      "date": "2020-12-06",
+      "type": "series",
+      "chapter": 11,
+      "series": "Linux",
+      "minutes": 1,
+      "text": "安装依赖包 yum install -y gcc gcc-c++ make automake openssl-devel 下载Cmake wget https://cmake.org/files/v3.6/cmake-3.6.2.tar.gz 解压Cmake tar xvf cmake-3.6.2.tar.gz && cd cmake-3.6.2/ 编译安装cmake ./bootstrap gmake gmake install 查看编译后的cmake版本 /usr/local/bin/cmake --version 移除原来的cmake版本 yum remove cmake -y 新建软连接 ln -s /usr/local/bin/cmake /usr/bin/ 终端查看版本 cmake --version"
+    },
+    {
+      "title": "SELinux",
+      "url": "/posts/linux-selinux.html",
+      "summary": "SELinux 的原理、状态查看与关闭方法。",
+      "tags": [
+        "Linux"
+      ],
+      "date": "2020-12-06",
+      "type": "series",
+      "chapter": 9,
+      "series": "Linux",
+      "minutes": 1,
+      "text": "SELinux的原理是比对各个服务、用户、文件的target，如果对得上说明是安全的 查看SELinux # getenforce # /usr/sbin/sestatus // 下面是查看target方式 # ps -Z # ls -Z # id -Z 关闭SELinux 临时关闭 # setenforce 0 永久关闭 /etc/selinux/sysconfig"
+    },
+    {
+      "title": "内核安装与升级",
+      "url": "/posts/linux-kernel.html",
+      "summary": "通过 RPM 或源码编译升级 Linux 内核。",
+      "tags": [
+        "Linux"
+      ],
+      "date": "2020-12-05",
+      "type": "series",
+      "chapter": 4,
+      "series": "Linux",
+      "minutes": 1,
+      "text": "查看内核版本 # uname -r 升级内核版本 # yum install kernel-3.10.0 升级已安装的其它软件包和补丁 # yum update 源代码编译安装内核 安装依赖 # yum install gcc gcc-c++ make ncurses-devel openssl-devel elfutils-libelf-devel 小技巧 # yum install epel-release -y // 扩展centos 的软件仓库 下载并解压内核 https://www.kernel.org # tar xvf linux-5.1.10.tar.xz -C /usr/src/kernels 配置内核编译参数 # cd /usr/src/kernels/linux-5.1.10/ // menuconfig 是菜单式的配置 // allyesconfig 有的功能全都配置上 // allnoconfig 最小内核，这种是有可能启动不了的 # make menuconfig/allyesconfig/allnoconfig 除了自己make一个配置文件，还可以使用已有的配置文件 # cp /boot/config-kernelversion.platform /usr/src/kernels/linux-5.1.10/.config 查看cpu信息 # lscpu // -j2 是根据lscpu里的信息来设置的 # make -j2 all // all表示所有的都要安装 安装内核 # make modules_install # make install"
+    },
+    {
+      "title": "软件包管理",
+      "url": "/posts/linux-packages.html",
+      "summary": "RPM 包的查询、安装、卸载与光盘挂载。",
+      "tags": [
+        "Linux"
+      ],
+      "date": "2020-12-05",
+      "type": "series",
+      "chapter": 3,
+      "series": "Linux",
+      "minutes": 2,
+      "text": "prm常用参数 -q 查询软件包 -i 安装软件包 -e 卸载软件包 获取rpm包一般有两种方式，一种是从网上下载，还有一种是通过系统光盘，系统光盘一般是在/dev/sr0 我们可以使用dd命令来制作iso文件，如下： # dd if=/dev/sr0 of=/xxx/xxx.iso 找到光盘之后我们可以将光盘挂载到系统的某个目录下： # mount /dev/sr0 /mnt 然后使用rpm进行操作 # rpm -qa // 列出所有能过rpm安装的软件 # rpm -qa | more // 分屏显示 # rpm -q vi-common // 查询vi-common是否安装 # rpm -i vi-common-x.x.x-x.x.x.x86_64.rpm # rpm -e vi-common // 卸载 YUM安装 源地址： CentOS 官方源：http://mirror.centos.org/centos/7/ 国内阿里镜像：https://developer.aliyun.com/mirror/centos 修改为阿里镜像 备份 # mv /etc/yum.repos.d/CentOS-Base.repo /etc/yum.repos.d/CentOS-Base.repo.backup 下载新的CentOS-Base.repo到/etc/yum.repos.d CentOS 6 # wget -O /etc/yum.repos.d/CentOS-Base.repo https://mirrors.aliyun.com/repo/Centos-6.repo // 或者 # curl -o /etc/yum.repos.d/CentOS-Base.repo https://mirrors.aliyun.com/repo/Centos-6.repo CentOS 7 # wget -O /etc/yum.repos.d/CentOS-Base.repo https://mirrors.aliyun.com/repo/Centos-7.repo // 或者 # curl -o /etc/yum.repos.d/CentOS-Base.repo https://mirrors.aliyun.com/repo/Centos-7.repo CentOS 8 # wget -O /etc/yum.repos.d/CentOS-Base.repo https://mirrors.aliyun.com/repo/Centos-8.repo // 或者 # curl -o /etc/yum.repos.d/CentOS-Base.repo https://mirrors.aliyun.com/repo/Centos-8.repo 生成缓存 # yum makecache 非阿里云ECS用户出现Couldn't resolve host 'mirrors.cloud.aliyuncs.com' # sed -i -e '/mirrors.cloud.aliyuncs.com/d' -e '/mirrors.aliyuncs.com/d' /etc/yum.repos.d/CentOS-Base.repo 安装 # yum install xxx # yum install -y xxx # yum update # yum update xxx # yum remove xxx # yum list # yum grouplist 源代码安装 # ./configure --prefix=/xx/xx # make # make install # make -j2 // 使用两个逻辑核心编译 gmake 跨平台编译"
+    },
+    {
+      "title": "GRUB 配置",
+      "url": "/posts/linux-grub.html",
+      "summary": "GRUB 引导项管理与忘记 root 密码的恢复方法。",
+      "tags": [
+        "Linux"
+      ],
+      "date": "2020-12-05",
+      "type": "series",
+      "chapter": 6,
+      "series": "Linux",
+      "minutes": 1,
+      "text": "列出当前默认引导的第几个内核版本 # grub2-editenv list 查找所有内核版本 # grep ^menu /boot/grub2/grub.cfg 然后设置默认引导内核 # grub2-set-default 0 // 这里的0是查找到的内核版本列表的第几个 场景1：忘记root密码 重启系统，选择对应的引导内核版本，按e键进入编辑界面 然后找到linux16 /vmlinuzxxxx这一行最后添加一个设置项 single，如果是centos7应该是rd.break 然后Ctrl + x 进入到内存虚拟的文件系统的根目录，要注意这个根目录并非是系统的根目录。此时，系统的目录在 /sysroot下面 进入到系统根目录 # mount -o remount,rw // rw 表示读写 # chroot /sysroot // 将sysroot当作根目录使用 设置root用户密码 # echo new_password | passwd --stdin root 关闭SELinux # vi /etc/selinux/config 将SELINUX的值改为 disabled 重启 # exit # reboot"
+    }
+  ]
+}

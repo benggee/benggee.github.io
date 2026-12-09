@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://benggee.github.io/sitemap.xml

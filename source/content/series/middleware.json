@@ -1,0 +1,15 @@
+{
+  "slug": "middleware",
+  "title": "中间件",
+  "description": "MySQL、Redis、Kafka、Etcd 的安装、配置与常见问题。",
+  "visibility": "public",
+  "status": "complete",
+  "startDate": "2022-08-13",
+  "tags": [
+    "中间件",
+    "MySQL",
+    "Redis",
+    "Etcd"
+  ],
+  "order": 6
+}

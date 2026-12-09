@@ -1,0 +1,142 @@
+---
+{
+  "title": "进程管理",
+  "slug": "linux-process",
+  "type": "series",
+  "date": "2020-12-06",
+  "summary": "进程查看、控制、优先级与常用监控命令。",
+  "tags": [
+    "Linux"
+  ],
+  "series": "linux",
+  "chapter": 5,
+  "section": "基础",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h4>查看进程</h4>
+<p>ps、pstree、top</p>
+<pre><code class="language-shell"># ps 
+# ps -e  // 查看所有进程
+# ps -el // 显示UID等更多其它信息
+# ps -elf // 显示线程
+</code></pre>
+<p>其它更多用法可以使用 man  ps   </p>
+<pre><code class="language-shell"># pstree 
+</code></pre>
+<pre><code class="language-shell"># top
+</code></pre>
+<p>top 按1  可以显示所有逻辑cpu的信息</p>
+<p>top 按s  可以修改刷新时间间隔</p>
+<h2>进程的控制</h2>
+<p><strong>进程优先级调整</strong></p>
+<p>nice、renice</p>
+<pre><code class="language-shell"># nice -n 10 ./a.sh    // 这种方式会启动一个新的a.sh进程
+# renice -n 10 1982    // 这种方式会将已经启动的进程1982的优先级调整为10
+</code></pre>
+<p>进程前后台运行、切换</p>
+<pre><code class="language-shell"># ./a.sh  &amp;    // 后台运行 
+# jobs    // 查看所有后台进程
+# fg  1   // 将1号后台进程调入到前台
+</code></pre>
+<p>然后使用Ctrl + z 可以将进程调入后台</p>
+<p><strong>进程间通信与信号</strong></p>
+<pre><code class="language-shell"># kill -l   // 查看所有信号
+</code></pre>
+<p>然后我们可以使用kill  + 信号 来发送信息到进程，比如kill -9 </p>
+<h2>守护进程</h2>
+<p>nohup可以实现和守护进程差不多的效果，使用nohup与&amp; 符号运行一个命令，nohup命令使进程忽略hangup(挂起)信号</p>
+<pre><code class="language-shell"># nohup tail -f /var/log/messages  &amp; // 关掉终端还继续运行
+</code></pre>
+<p>忽略输入并把输出追加到当前目录的“nohup.out”文件</p>
+<p>此时，我们可以去/proc目录查看进程信息，proc目录下是将进程的内存信息以文件的形式保存起来的</p>
+<p>假设上面的tail进程的进程号是2810</p>
+<pre><code class="language-shell"># cd /proc/2810   // 进入到进程2810的目录
+# ls -l cwd   // 当前在哪个位置，这个取决于运行这个程序的终端使用的是哪个用户，如果是root，那对应的就是/root
+# ls -l fd    // 输入输出信息  0 标准输入 1、2 标准输出 
+</code></pre>
+<p>可以查看一个daemon的例子</p>
+<pre><code class="language-shell"># ps -ef | grep sshd  // 查看sshd的进程ID
+# cd /proc/ssh进程ID
+# ls -l cwd   // 当前所在的位置是/目录
+</code></pre>
+<p>通过上面nohup和daemon的对比，我们可以看到最大区别在于所以目录的不一样，nohup取决于当前用户，并且挂载的目录是不能卸载的。deamin始终都是在根目录，只有当系统重启或关闭的时候才有机会卸载。总结下来就是nohup会占用目录导致不能卸载。</p>
+<h4>使用Screen命令</h4>
+<p>Screen命令可以在终端退出的时候进程不退出，同时可以实时显示执行结果。</p>
+<pre><code class="language-shell"># screen   // 进入终端执行以下命令
+// ctrl + a  然后按 d  退出 
+# screen  -ls // 查看有哪些screen会话
+# screen -r sessionid 恢复会话
+</code></pre>
+<h4>系统日志</h4>
+<p>/var/log/messages     常规日志</p>
+<p>/var/log/dmesg    内核相关信息</p>
+<p>/var/log/secure    安全相关</p>
+<p>/var/log/cron    计划任务相关</p>
+<h2>Service 服务管理</h2>
+<p>service服务里的1号进程是init</p>
+<p>/etc/init.d </p>
+<pre><code class="language-shell"># cd /etc/init.d
+# vi network 
+</code></pre>
+<p>上面的network是一个shell脚本，对于其它的服务的也是一样的，在init.d目录下都有一个对应的shell脚本 </p>
+<p>可以使用chkconfig --list 来查看启动级别，服务对应的级别的开启状态</p>
+<pre><code>注：该输出结果只显示 SysV 服务，并不包含
+原生 systemd 服务。SysV 配置数据
+可能被原生 systemd 配置覆盖。
+
+      要列出 systemd 服务，请执行 'systemctl list-unit-files'。
+      查看在具体 target 启用的服务请执行
+      'systemctl list-dependencies [target]'。
+
+netconsole      0:关 1:关 2:关 3:关 4:关 5:关 6:关
+network         0:关 1:关 2:开 3:开 4:开 5:开 6:关
+</code></pre>
+<h2>Systemctl管理服务</h2>
+<p>Systemctl里面的1号进程是systemd</p>
+<p>/usr/lib/systemd/system/</p>
+<pre><code class="language-shell"># cd /usr/lib/systemd/system
+# vi ssh.service
+</code></pre>
+<p>常用操作</p>
+<p>systemctl start|restart|reload|enable|disable|status</p>
+<pre><code class="language-shell"># systemctl start ssh.service
+# systemctl stop ssh.service
+# systemctl restart ssh.service
+# systemctl status ssh.service
+</code></pre>
+<p>查看服务级别</p>
+<pre><code class="language-shell"># ls *.target 
+</code></pre>
+<p>上面可以列出所有runlevel0.target的文件，再进一步</p>
+<pre><code class="language-shell"># ls -l runlevel*.target
+</code></pre>
+<p>结果如下：</p>
+<pre><code>lrwxrwxrwx. 1 root root 15 11月 25 00:01 runlevel0.target -&gt; poweroff.target
+lrwxrwxrwx. 1 root root 13 11月 25 00:01 runlevel1.target -&gt; rescue.target
+lrwxrwxrwx. 1 root root 17 11月 25 00:01 runlevel2.target -&gt; multi-user.target
+lrwxrwxrwx. 1 root root 17 11月 25 00:01 runlevel3.target -&gt; multi-user.target
+lrwxrwxrwx. 1 root root 17 11月 25 00:01 runlevel4.target -&gt; multi-user.target
+lrwxrwxrwx. 1 root root 16 11月 25 00:01 runlevel5.target -&gt; graphical.target
+lrwxrwxrwx. 1 root root 13 11月 25 00:01 runlevel6.target -&gt; reboot.target
+</code></pre>
+<p>对应来看</p>
+<p>runlevel0.target  -&gt;  poweroff.target       对应init里的0    关机</p>
+<p>runlevel1.target   -&gt;  rescue.target          对应init里的1 </p>
+<p>runlevel2.target   -&gt; multi-user.target      对应init里的2</p>
+<p>runlevel3.target   -&gt; multi-user.target      对应init里的3</p>
+<p>runlevel4.target   -&gt; multi-user.target     对应init里的4</p>
+<p>runlevel5.target   -&gt; graphical.target      对应init里的5    图形级别</p>
+<p>runlevel6.target   -&gt; reboot.target          对应init里的6     重启</p>
+<p>查看当前系统运行在哪个级别</p>
+<pre><code class="language-shell"># systemctl get-default
+</code></pre>
+<p>设置默认启动级别</p>
+<pre><code class="language-shell"># systemctl set-default  multi-user.target
+</code></pre>
+<p>解决服务启动的依赖顺序</p>
+<p>假如ssh.service启动依赖我们自己的一个服务a.service，我们可以进入到/usr/lib/systemd/system</p>
+<pre><code class="language-shell"># vi ssh.service  
+</code></pre>
+<p>然后在[util]一栏里的After增加a.service，增加一行Requires=a.service</p>

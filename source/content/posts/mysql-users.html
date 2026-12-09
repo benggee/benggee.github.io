@@ -1,0 +1,101 @@
+---
+{
+  "title": "MySQL 用户与权限管理",
+  "slug": "mysql-users",
+  "type": "series",
+  "date": "2022-08-13",
+  "summary": "MySQL 用户、权限、host 与密码管理。",
+  "tags": [
+    "中间件",
+    "MySQL"
+  ],
+  "series": "middleware",
+  "chapter": 3,
+  "section": "MySQL",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h2>用户创建</h2>
+<pre><code class="language-mysql">create user username@'host' # mysql5.7版本不支持
+create user username@'host' identified by 'passwd'
+grant all on *.* to username@'host' identified by 'passwd'
+</code></pre>
+<h3>host说明</h3>
+<pre><code>root@'localhost'
+
+root@'%'   
+
+root@'10.0.0.%'
+
+root@'10.0.%.%'
+
+root@'10.%.%.%'
+
+root@'10.0.0.5%'    范围：50-59  
+
+root@'10.0.0.0/255.255.255.0'
+</code></pre>
+<h3>查找用户</h3>
+<pre><code class="language-mysql">select * from mysql.user;
+</code></pre>
+<h2>修改用户密码</h2>
+<pre><code class="language-mysql">@ grant 
+grant all on *.* to username@'host' identified by 'passwd'
+
+@ mysqladmin
+mysqladmin -uusername -ppasswd password 'new passwd'
+
+@ update
+update mysql.user set password=PASSWORD('new passwod') where user='username' and host ='host'
+# 5.7版本以后使用此方法
+update mysql.user set authentication_string=PASSWORD('new password') where user='username' and host='host' 
+# 刷新权限 
+flush privileges
+
+@ set 修改当前用户密码
+set password=PASSWORD('new passwd')
+
+@ alter 从5.7.6开始建议使用此方法
+ALTER USER 'username'@'host' IDENTIFIED BY 'new passwd'
+# 如果当前用户是匿名用户
+ALTER USER USER() IDENTIFIED BY 'new passwd';
+
+</code></pre>
+<h2>修改用户名</h2>
+<pre><code class="language-mysql">@ update
+update mysql.user set user='username1' where user='username'
+# 修改完记得grant 
+alter user 'username1'@'host' indentified by 'passwd' 
+
+@ rename 
+rename user username@'host' to username1@'host'
+</code></pre>
+<h3>删除用户</h3>
+<pre><code class="language-mysql">drop user username@'::1'
+delete from mysql.user where user='username' and host='::1'
+flush privileges
+</code></pre>
+<h2>权限</h2>
+<pre><code class="language-mysql">show grants # 查看权限 
+grant select on testdb.* to 'username'@'host'
+flush privileges 
+
+grant update(name,math) on dbtest.tabletest to 'username'@'host' 
+flush privileges 
+
+grant all on *.* to 'username'@'host' identified by 'passwd' 
+flush privileges 
+</code></pre>
+<h3>权限相关表</h3>
+<p>mysql.user   mysql.db   mysql.table_priv   mysql.columns_priv  mysql.procs_priv </p>
+<h3>权限回收</h3>
+<pre><code class="language-mysql">revoke select on mysql.user from username@host;  
+revoke all privileges,grant option from username@'host';
+</code></pre>
+<h3>忘记root密码</h3>
+<pre><code class="language-mysql">systemctl stop mysqld 
+mysql_safe --skip-grant-tables --skip-networking &amp; 
+update mysql.user set password=PASSWORD('new passwd') where user='root' and host='host';
+flush privileges 
+</code></pre>

@@ -1,79 +1,10 @@
-# 程序员班吉
+# 程序员班吉 · benggee.github.io
 
-> 我懂你的温柔，你不懂我的二进制！
+这是已发布的静态站点，使用 [source/README.md](source/README.md) 中的 Paperline 静态构建器生成。
 
-**访问域名**：[www.benggee.com](http://www.benggee.com)
+- 站点：<https://benggee.github.io/>
+- 源码：[`source/`](source/)
+- 原 Docsify 版本：`docsify-archive` 分支
+- 修改内容后，在 `source/` 中运行 `npm run build:github`，把 `dist/` 同步到仓库根目录。
 
----
-
-## 站点简介
-
-这是一个面向程序员的**个人知识库**，旨在整理软件开发中的核心知识点和常用工具。
-
-很多时候，重要的工具和知识点因为平时使用频率不高而容易遗忘。当需要解决特定问题时，四处查找资料非常浪费时间。本站点的目标是系统性地整理开发中用到的各种基础知识和工具，方便快速查阅。
-
----
-
-## 知识体系
-
-内容按以下结构组织：
-
-### 第一层：基础知识（地基）
-
-| 领域 | 说明 |
-|------|------|
-| [数据结构算法](/datastruct/) | 算法基础与数据结构 |
-| [网络与协议](/network-protocol/) | TCP/IP、抓包分析等 |
-| [Linux](/linux/) | 系统管理、Shell编程、性能优化 |
-| [编程语言](/programing-language/) | Golang、Python、C/C++、Rust、Java |
-| [编译原理](/compilers/) | 编译器基础理论 |
-| [设计模式](/design-pattern/) | 软件设计模式 |
-
-### 第二层：应用知识（房子）
-
-| 领域 | 说明 |
-|------|------|
-| [云原生](/cloud-native/) | Kubernetes、Docker、gRPC、go-zero |
-| [中间件](/middleware/) | MySQL、Redis、Kafka、Etcd |
-| [嵌入式&单片机](/embedded/) | 嵌入式开发与单片机 |
-
-### 第三层：开发工具（工具）
-
-| 工具 | 说明 |
-|------|------|
-| [vim](/work-desktop/vim/) | Vim编辑器配置与使用 |
-| [git](/work-desktop/git/) | Git版本控制 |
-| [Mac](/work-desktop/mac/) | Mac开发环境 |
-| [GDB](/work-desktop/gdb/) | GDB调试器 |
-| [编码问题](/work-desktop/code/) | 字符编码与乱码解决 |
-
----
-
-## 认知提升
-
-除了技术知识外，本站还包含 **[认知提升](/cognition/)** 模块，分享精选书单，涵盖哲学、经济、心理、技术等领域。
-
----
-
-## 内容来源
-
-内容分为两部分：
-
-1. **Markdown 文档**：基础知识、工具使用等内容，以 Markdown 形式维护在本项目中，网站同步更新
-
-2. **微信公众号文章**：原理性强、知识体系复杂的内容，发表在「程序员班吉」微信公众号，并以链接形式关联
-
----
-
-## 关于错误
-
-由于作者也在持续学习，内容难免存在错误，欢迎指正交流！
-
-- QQ群：239985796
-- 微信公众号：
-
-![公众号二维码](/_media/wechat-qr.jpg)
-
----
-
-**备案信息**：鄂ICP备20001545号-2 | 川公网安备 51010602001781号
+内容版权归程序员班吉所有。

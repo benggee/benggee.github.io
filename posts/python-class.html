@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>Python 类与对象 · 程序员班吉</title>
+  <meta name="description" content="Python 的 type、object、class 关系与实例化过程。" />
+  <link rel="canonical" href="https://benggee.github.io/posts/python-class.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="Python 类与对象" />
+  <meta property="og:description" content="Python 的 type、object、class 关系与实例化过程。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/posts/python-class.html" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  <meta property="article:published_time" content="2021-01-03" />
+    <meta property="article:modified_time" content="2021-01-03" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Python 类与对象" />
+  <meta name="twitter:description" content="Python 的 type、object、class 关系与实例化过程。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Python 类与对象","description":"Python 的 type、object、class 关系与实例化过程。","datePublished":"2021-01-03","dateModified":"2021-01-03","author":{"@type":"Person","name":"班吉"},"publisher":{"@type":"Organization","name":"程序员班吉"},"inLanguage":"zh-CN","articleSection":["编程语言","Python"],"mainEntityOfPage":"https://benggee.github.io/posts/python-class.html"}</script>
+</head>
+<body class="page-post page-chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/" class="is-active" aria-current="page">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+    <details class="mobile-toc">
+    <summary>
+      <span>系列目录 · 第 6 / 14 章</span>
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="mobile-toc__body">
+      <div class="mobile-series">
+        <a class="mobile-series__title" href="/series/programming/">编程语言</a>
+        <ol class="rail-chapters">
+          <li class="rail-chapters__group"><span>Golang</span></li><li class=""><a href="/posts/golang.html"><span class="rail-chapters__num">01</span><span class="rail-chapters__title">Golang</span></a></li><li class=""><a href="/posts/golang-effective.html"><span class="rail-chapters__num">02</span><span class="rail-chapters__title">Effective Go 笔记</span></a></li><li class="rail-chapters__group"><span>Python</span></li><li class=""><a href="/posts/python.html"><span class="rail-chapters__num">03</span><span class="rail-chapters__title">Python</span></a></li><li class=""><a href="/posts/python-object.html"><span class="rail-chapters__num">04</span><span class="rail-chapters__title">Python 对象、引用与垃圾回收</span></a></li><li class=""><a href="/posts/python-set-dict.html"><span class="rail-chapters__num">05</span><span class="rail-chapters__title">Python set 与 dict</span></a></li><li class="is-current"><a href="/posts/python-class.html" aria-current="page"><span class="rail-chapters__num">06</span><span class="rail-chapters__title">Python 类与对象</span></a></li><li class=""><a href="/posts/python-metaclass.html"><span class="rail-chapters__num">07</span><span class="rail-chapters__title">Python 元类与属性</span></a></li><li class=""><a href="/posts/python-sequence.html"><span class="rail-chapters__num">08</span><span class="rail-chapters__title">Python 自定义序列类</span></a></li><li class=""><a href="/posts/python-iterator.html"><span class="rail-chapters__num">09</span><span class="rail-chapters__title">Python 迭代器与生成器</span></a></li><li class=""><a href="/posts/python-module.html"><span class="rail-chapters__num">10</span><span class="rail-chapters__title">创建 Python 模块</span></a></li><li class="rail-chapters__group"><span>C/C++</span></li><li class=""><a href="/posts/cpp.html"><span class="rail-chapters__num">11</span><span class="rail-chapters__title">C/C++ 编程语言</span></a></li><li class="rail-chapters__group"><span>Rust</span></li><li class=""><a href="/posts/rust.html"><span class="rail-chapters__num">12</span><span class="rail-chapters__title">Rust 编程语言</span></a></li><li class="rail-chapters__group"><span>Java</span></li><li class=""><a href="/posts/java.html"><span class="rail-chapters__num">13</span><span class="rail-chapters__title">Java</span></a></li><li class=""><a href="/posts/java-bean.html"><span class="rail-chapters__num">14</span><span class="rail-chapters__title">Spring Bean 的使用</span></a></li>
+        </ol>
+        
+      </div>
+      <nav class="toc toc--mobile" aria-label="本页目录">
+  <p class="rail-label">本页目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>1. type、object、class之间的关系</a></li><li class="toc__item toc__item--h2"><a href="#section-2" data-toc-link>1. 鸭子类型和多态</a></li><li class="toc__item toc__item--h3"><a href="#section-3" data-toc-link>1.1. 鸭子类型</a></li><li class="toc__item toc__item--h3"><a href="#section-4" data-toc-link>1.2. 多态</a></li><li class="toc__item toc__item--h2"><a href="#section-5" data-toc-link>2. 抽象基类（abc模块）</a></li><li class="toc__item toc__item--h3"><a href="#section-6" data-toc-link>2.1. 检查某个类是否有某种方法（hasattr)</a></li><li class="toc__item toc__item--h3"><a href="#section-7" data-toc-link>2.2. 判断某个对象的类型（isinstance)</a></li><li class="toc__item toc__item--h3"><a href="#section-8" data-toc-link>2.3. 如果模拟一个抽象类</a></li><li class="toc__item toc__item--h2"><a href="#section-9" data-toc-link>3. 使用isinstance而不是type</a></li><li class="toc__item toc__item--h2"><a href="#section-10" data-toc-link>4. 类变量和对象变量</a></li><li class="toc__item toc__item--h2"><a href="#section-11" data-toc-link>5. 类属性和实例属性以及查找顺序</a></li><li class="toc__item toc__item--h3"><a href="#section-12" data-toc-link>5.1. 深度优先</a></li><li class="toc__item toc__item--h3"><a href="#section-13" data-toc-link>5.2. 广度优先</a></li><li class="toc__item toc__item--h3"><a href="#section-14" data-toc-link>5.3. python3.X使用C3算法</a></li><li class="toc__item toc__item--h2"><a href="#section-15" data-toc-link>6. 静态方法、类方法以及对象方法</a></li><li class="toc__item toc__item--h3"><a href="#section-16" data-toc-link>6.1. 静态方法</a></li><li class="toc__item toc__item--h3"><a href="#section-17" data-toc-link>6.2. 类方法</a></li><li class="toc__item toc__item--h3"><a href="#section-18" data-toc-link>6.3. 对象方法</a></li><li class="toc__item toc__item--h2"><a href="#section-19" data-toc-link>7. 数据封装和私有属性</a></li><li class="toc__item toc__item--h2"><a href="#section-20" data-toc-link>8. python对象的自省机制</a></li><li class="toc__item toc__item--h3"><a href="#section-21" data-toc-link>8.1. dict</a></li><li class="toc__item toc__item--h3"><a href="#section-22" data-toc-link>8.2. dir()</a></li><li class="toc__item toc__item--h2"><a href="#section-23" data-toc-link>9. super函数</a></li><li class="toc__item toc__item--h2"><a href="#section-24" data-toc-link>10. 多继承使用的经验</a></li><li class="toc__item toc__item--h2"><a href="#section-25" data-toc-link>11. python中的with语句</a></li><li class="toc__item toc__item--h3"><a href="#section-26" data-toc-link>11.1. try except</a></li><li class="toc__item toc__item--h3"><a href="#section-27" data-toc-link>11.2. with</a></li><li class="toc__item toc__item--h2"><a href="#section-28" data-toc-link>12. contextlib实现上下文管理器</a></li>
+  </ol>
+</nav>
+    </div>
+  </details>
+    <div class="article-layout has-rail">
+      <article class="article">
+        <header class="article-head">
+          <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/series/programming/">编程语言</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Python 类与对象</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span>第 6 章 · 编程语言</p>
+          <h1>Python 类与对象</h1>
+          <p class="article-summary">Python 的 type、object、class 关系与实例化过程。</p>
+          <div class="article-meta">
+            <span class="meta-item"><time datetime="2021-01-03">2021 年 1 月 3 日</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><span>9 分钟阅读</span></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><a href="/series/programming/">编程语言 · 第 6 章</a></span>
+          </div>
+        </header>
+        <div class="prose">
+          <h2 id="section-1">1. type、object、class之间的关系</h2>
+<p>在python中，所有类都继承object类，所有类本身都是是type的实例</p>
+<p><strong>python中的type</strong> </p>
+<p>type是一切对象的实例，包括type自己</p>
+<pre><code class="language-python">&gt;&gt;&gt; a = &quot;abc&quot;
+&gt;&gt;&gt; type(a)    // class 'str'
+&gt;&gt;&gt; type(str)  // class 'type'
+&gt;&gt;&gt; type(type) // class 'type' 
+&gt;&gt;&gt; type(object) // class 'type'
+</code></pre>
+<p><strong>python中的object:</strong></p>
+<p>可以通过__bases__查看父类</p>
+<pre><code class="language-python">&gt;&gt;&gt; class MyClass:
+&gt;&gt;&gt;     def func1():
+&gt;&gt;&gt;         return &quot;abc&quot;    
+&gt;&gt;&gt; MyClass.__bases__    // class 'object'
+&gt;&gt;&gt; object.__bases__     // class 'object'
+&gt;&gt;&gt; type.__bases__       // class 'object'
+</code></pre>
+<p>\2. python中的常见内置类型</p>
+<p>python中对象可以通过id()来查看唯一id</p>
+<pre><code class="language-python">&gt;&gt;&gt; class MyClass:
+&gt;&gt;&gt; id(MyClass)
+</code></pre>
+<p>python中全局只有一个None对象</p>
+<pre><code class="language-python">&gt;&gt;&gt; a = None
+&gt;&gt;&gt; b = None
+&gt;&gt;&gt; id(a)==id(b)   // True
+</code></pre>
+<p>python中的内置类型：</p>
+<ul>
+<li>None(全局只有一个)</li>
+<li>数值</li>
+<li>int</li>
+<li>float</li>
+<li>complex（复数）</li>
+<li>bool</li>
+<li>迭代类型</li>
+<li>序列类型</li>
+<li>list</li>
+<li>Bytes、bytearray、memoryview(二进制序列)</li>
+<li>range</li>
+<li>tuple</li>
+<li>str</li>
+<li>array</li>
+<li>映射（dict）</li>
+<li>集合</li>
+<li>set</li>
+<li>frozenset</li>
+<li>上下文管理类型（with）</li>
+<li>其它</li>
+<li>模块类型</li>
+<li>class和实例</li>
+<li>函数类型</li>
+<li>方法类型</li>
+<li>代码类型</li>
+<li>object对象</li>
+<li>type类型</li>
+<li>ellipsis类型</li>
+<li>notimplemented类型</li>
+</ul>
+<h2 id="section-2">1. 鸭子类型和多态</h2>
+<h3 id="section-3">1.1. 鸭子类型</h3>
+<p>在python中，并不严格规定类型一致，而是鼓励使用一种类型的，比如extend接收一个可以迭代的参数，其不关心参数是list还是dict</p>
+<h3 id="section-4">1.2. 多态</h3>
+<pre><code class="language-python">class Cat(object):
+    def say(self):
+        print(&quot;I am a cat&quot;)
+
+class Dog(object):
+    def say(self):
+        print(&quot;I am a Dog&quot;)
+
+class Duck(object):
+    def say(self):
+        print(&quot;I am a Duck&quot;)
+
+animal_list = [Cat, Dog, Duck]
+for anima in animal_list:
+    anima().say()
+</code></pre>
+<h2 id="section-5">2. 抽象基类（abc模块）</h2>
+<h3 id="section-6">2.1. 检查某个类是否有某种方法（hasattr)</h3>
+<pre><code class="language-python">class Company(object):
+    def __init__(self, employee_list):
+        self.employee = employee_list
+    # 魔术方法__len__可以使类在支持len()方法
+    def __len__(self):
+        return len(self.employee)
+
+com = Company([&quot;bobby1&quot;, &quot;bobby2&quot;])
+print(hasattr(com, &quot;__len__&quot;))   // 结果为True
+</code></pre>
+<h3 id="section-7">2.2. 判断某个对象的类型（isinstance)</h3>
+<pre><code class="language-python"># 以以上Company对象实例 com为例
+from collections.abc import Sized
+print(isinstance(com, Sized))
+</code></pre>
+<pre><code class="language-python">class A:
+    pass
+class B:
+    pass
+b = B()
+# 表示判断b是否是A类型的实例
+print(isinstance(b,A))  # False  
+</code></pre>
+<p>如果B继承A的话，判断出来的结果应该是True</p>
+<pre><code class="language-python">class A:
+    pass 
+class B(A):
+    pass 
+b = B()
+print(isinstance(b,A))  # True
+</code></pre>
+<h3 id="section-8">2.3. 如果模拟一个抽象类</h3>
+<p>实现抽象类必须实现抽象类所有方法，类似于JAVA的接口</p>
+<p>第一种方法：</p>
+<pre><code class="language-python">import abc
+from collections.abc import *
+class CacheBase()
+    def get(self,key):
+        raise NotImplementedError
+    def set(self,key,val):
+        raise NotImplementedError
+
+class RedisCache(CaheckBase):
+    def set(self, key, val):
+        pass 
+</code></pre>
+<p>这种方法是利用在父类里面抛出异常来模拟的，但是有一个缺点，就是在真正调用的时候才会抛出异常，下面我们来看第二种方法：</p>
+<pre><code class="language-python">import abc
+from clollections.abc import *
+class CacheBase(metaclass=abc.ABCMeta):
+    @abc.abstractmethod
+    def get(self,key):
+        pass
+    @abc.abstractmethod
+    def set(self,key,val):
+        pass 
+class RedisCache(CacheBase):
+    def set(self, key, val):
+        pass 
+redis_cache = RedisCache()   # 实例化的时候会抛异常
+</code></pre>
+<p>这种方法，在实例化的时候就会抛出异常</p>
+<h2 id="section-9">3. 使用isinstance而不是type</h2>
+<p>type的背后，实际上比较的是类的ID, 而isinstance背后比较的是类型，如下实例：</p>
+<pre><code class="language-python">class A:
+    pass
+class B(A):
+    pass
+
+b = B()
+print(isinstance(b,B))  # True
+print(isinstance(b,A))  # True
+
+print(type(b)==A) # False
+print(type(b)==B) # True
+</code></pre>
+<h2 id="section-10">4. 类变量和对象变量</h2>
+<pre><code class="language-python">class A:
+    aa = 1
+    def __init__(self,x,y):
+        self.x = x
+        self.y = y
+
+a = A(2,3)
+
+A.aa = 11
+a.aa = 100
+print(a.x)    # 2
+print(a.y)    # 3
+print(a.aa)   # 100
+print(A.aa)   # 11
+
+b = A(3,5)    
+print(b.aa)   # 11
+</code></pre>
+<h2 id="section-11">5. 类属性和实例属性以及查找顺序</h2>
+<h3 id="section-12">5.1. 深度优先</h3>
+<p>现有a继承c , c继承d。a同继承b, b继承e ， 那么以深度优先的算法进行遍历，顺序为a,c,d,b,e</p>
+<h3 id="section-13">5.2. 广度优先</h3>
+<p>现有a继承d和c, d和c都继承e， 那么以广度优先进行遍历，顺序为a,c,d,e</p>
+<h3 id="section-14">5.3. python3.X使用C3算法</h3>
+<p>C3算法可以自动识别是应该使用深度优先还是广度优先算法</p>
+<h2 id="section-15">6. 静态方法、类方法以及对象方法</h2>
+<h3 id="section-16">6.1. 静态方法</h3>
+<p>使用@staticmethod标注</p>
+<p>使用类名直接调用</p>
+<p>不需要传self参数</p>
+<p>使用类名调用，也是一个缺点，只能使用类名调用</p>
+<h3 id="section-17">6.2. 类方法</h3>
+<p>使用@classmethod标注</p>
+<p>使用类名直接调用</p>
+<p>会默认似一个cls参数，这个参数名字可以自定义</p>
+<p>在方法体内可以使用cls来动态调用</p>
+<h3 id="section-18">6.3. 对象方法</h3>
+<p>通常我们声明的方法都是对象方法</p>
+<p>只能通过类的实例才可以调用</p>
+<pre><code class="language-python">class Date:
+    # 构造方法
+    def __init__(self, year,month,day):
+        self.year = year
+        self.month = month
+        self.day   = day
+    # 对象方法 
+    def tomorrow(self):
+        self.day += 1
+    # 静态方法
+    # 使用staticmethod标注这是一个静态方法
+    @staticmethod
+    def parse_from_string(date_str):
+        year,month,day = tuple(date_str.split(&quot;-&quot;))
+        return Date(int(year), int(month), int(day))
+    # 静态方法
+    @staticmethod
+    def valid_str(date_str):
+        year,month,day = tuple(date_str.split(&quot;-&quot;))
+        if int(year)&gt;0 and (int(month)&gt;0) and (int(month)&lt;=12) and (int(day)&gt;0) and int(day)&lt;=31:
+            return True
+        else:
+            return False
+    # 类方法 
+    # 使用@classmethod声明一个类方法， 可以看到传入了一个cls,
+    # 这个cls类传于静态方法里面使用Date()调用的方法
+    @classmethod
+    def from_string(cls, date_str):
+        year,month,day = tuple(date_str.split(&quot;-&quot;))
+        return cls(int(year),int(month),int(day))
+
+    def __str__(self):
+        return &quot;{year}/{month}/{day}&quot;.format(year=self.year,month=self.month,day=self.day)
+
+if __name__ == &quot;__main__&quot;:
+    new_day = Date(2018, 12, 31)
+    new_day.tomorrow()
+    print(new_day)
+
+    date_str = &quot;2018-12-31&quot;
+    year,month,day = tuple(date_str.split(&quot;-&quot;))
+    new_day = Date(int(year),int(month),int(day))
+    print(new_day)
+
+    new_day = Date.parse_from_string(date_str)
+    print(new_day)
+
+    new_day = Date.from_string(date_str)
+    print(new_day)
+
+    print(Date.valid_str(&quot;2018-12-32&quot;))
+</code></pre>
+<h2 id="section-19">7. 数据封装和私有属性</h2>
+<p>通过“__”双下划线可以控制类属性的可见性。但是，在python中实际上是没严格意义上的私有属性。</p>
+<p>例如以下例子，我们将birthday设为私有属性，但其实可以通过user._User__birthday来取到birthday的值。</p>
+<pre><code class="language-python">class User:
+    def __init__(self, birthday):
+        self.__birthday = birthday
+
+    def get_age(self):
+        return 2018 - self.__birthday
+
+if __name__ == &quot;__main__&quot;:
+    user = User(1990)
+   print(user._User__birthday)
+   print(user.get_age())
+</code></pre>
+<h2 id="section-20">8. python对象的自省机制</h2>
+<p>python对象的自省机制，类似于PHP、JAVA中的反射，可以通过一些方法获取到对象内部的结构。</p>
+<h3 id="section-21">8.1. <strong>dict</strong></h3>
+<p>对于对象实例来说，__dict__只会列出对象属性</p>
+<p>对于类来说，__dict__会列出关于关于类的所有信息</p>
+<h3 id="section-22">8.2. dir()</h3>
+<p>dir()相较__dict__来说，会获取更多详细的信息。所以，一般是推荐使用dir()</p>
+<pre><code class="language-python">class Person:
+    &quot;&quot;&quot;
+    这是一段注释
+    &quot;&quot;&quot;
+    name = &quot;user&quot;
+class Student(Person):
+    def __init__(self, scool_name):
+        self.scool_name = scool_name
+if __name__ == &quot;__main__&quot;:
+    user = Student(&quot;HEADS&quot;)
+    # 通过__dict__查询属性
+    print(user.__dict__)
+    user.__dict__[&quot;scool_addr&quot;] = &quot;上海市&quot;
+    print(user.scool_addr)
+    print(Student.__dict__)
+    print(user.name)
+    a = [1,2]
+    print(dir(a))
+
+# 以下是结果
+{'scool_name': 'HEADS'}
+上海市
+{'__module__': '__main__', '__init__': &lt;function Student.__init__ at 0x000001A88797A8C8&gt;, '__doc__': None}
+user
+['__add__', '__class__', '__contains__', '__delattr__', '__delitem__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__getitem__', '__gt__', '__hash__', '__iadd__', '__imul__', '__init__', '__init_subclass__', '__iter__', '__le__', '__len__', '__lt__', '__mul__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__reversed__', '__rmul__', '__setattr__', '__setitem__', '__sizeof__', '__str__', '__subclasshook__', 'append', 'clear', 'copy', 'count', 'extend', 'index', 'insert', 'pop', 'remove', 'reverse', 'sort']
+
+</code></pre>
+<h2 id="section-23">9. super函数</h2>
+<p>super函数可以调用父类的方法，如果有继承多个类，那么调用顺序和类的属性查找顺序一致，都是使用C3算法</p>
+<pre><code class="language-python">from threading import Thread
+
+class MyThread(Thread):
+    def __init__(self,name,user):
+        self.user = user
+        super().__init__(name=name)
+
+# super的调用顺序
+class A:
+    def __init__(self):
+        print(&quot;A&quot;)
+
+class B(A):
+    def __init__(self):
+        print(&quot;B&quot;)
+        super().__init__()
+class C(A):
+    def __init__(self):
+        print(&quot;C&quot;)
+        super().__init__()
+
+class D(B,C):
+    def __init__(self):
+        print(&quot;D&quot;)
+        super(D,self).__init__()
+
+if __name__==&quot;__main__&quot;:
+    print(D.__mro__)
+    d = D()
+
+# 结果如下
+(&lt;class '__main__.D'&gt;, &lt;class '__main__.B'&gt;, &lt;class '__main__.C'&gt;, &lt;class '__main__.A'&gt;, &lt;class 'object'&gt;)
+D
+B
+C
+A
+</code></pre>
+<h2 id="section-24">10. 多继承使用的经验</h2>
+<p>多继承一般是被继承的类功能单一简单，通过多继承将各单一的模块整合到一起组成一个大的对象。这就类似于堆积木，可以使用不同的单元模块组装成具有某组功能的类</p>
+<h2 id="section-25">11. python中的with语句</h2>
+<h3 id="section-26">11.1. try except</h3>
+<p>finally表示不管发生什么情况都会执行，要注意的是，如果在except和finally里面都有return，那么最终以finally为准，except的return值会先压到栈空间，finally会压到栈的最上面，当函数返回时，会取栈空间最上面的值</p>
+<pre><code class="language-python">def exe_try():
+    try:
+        print(&quot;code started&quot;)
+        raise KeyError
+        return 1
+    except KeyError as e:
+        print(&quot;key error&quot;)
+        return 2
+    else:  # 表示如果没不是KeyError异常
+        print(&quot;other error&quot;)
+        return 3
+    finally:
+        print(&quot;finally&quot;)
+        return 4
+if __name__ == &quot;__main__&quot;:
+    result = exe_try()
+    print(result)
+
+# 结果为
+code started
+key error
+finally
+4
+</code></pre>
+<h3 id="section-27">11.2. with</h3>
+<p>with是比try  except更优雅的一种有方式，可以配合__enter__和__exit__魔术方法实现类似于PHP中的构造和析构方法</p>
+<pre><code class="language-python">class Sample:
+    # __enter__方法配合with使用，在实例化最开始执行
+    def __enter__(self):
+        print(&quot;enter&quot;)
+        return self
+    # __exit__方法配合with使用，在对象结束之前执行
+    def __exit__(self, exc_type, exc_val, exc_tb):
+        print(&quot;exit&quot;)
+    def do_something(self):
+        print(&quot;doing something&quot;)
+
+with Sample() as sample:
+    sample.do_something()
+# 结果为
+enter
+doing something
+exit
+</code></pre>
+<h2 id="section-28">12. contextlib实现上下文管理器</h2>
+<p>使用生成器实现上下文管理</p>
+<pre><code class="language-python">import contextlib
+
+@contextlib.contextmanager
+def file_open(file_name):
+    print(&quot;file open&quot;)
+    yield {}
+    print(&quot;file end&quot;)
+
+with file_open(&quot;bobby.txt&quot;) as f_open:
+    print(&quot;file processing&quot;)
+</code></pre>
+        </div>
+        
+        <nav class="chapter-pager" aria-label="系列章节导航">
+    <a class="pager-card pager-card--prev" href="/posts/python-set-dict.html"><span class="pager-card__label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg> 上一章</span><strong>Python set 与 dict</strong></a>
+    <a class="pager-card pager-card--next" href="/posts/python-metaclass.html"><span class="pager-card__label">下一章 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span><strong>Python 元类与属性</strong></a>
+  </nav>
+        <footer class="article-foot">
+          <div class="end-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="article-foot__row">
+            <div class="article-tags"><a class="tag tag--article" href="/tags/programming/">#编程语言</a><a class="tag tag--article" href="/tags/python/">#Python</a></div>
+            <a class="text-link article-return" href="/series/programming/">返回系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <p class="article-colophon">写于 2021.01.03。文中内容仅代表个人当时的理解。</p>
+        </footer>
+      </article>
+      <aside class="article-rail" aria-label="系列目录与本页目录">
+        <div class="rail-series">
+    <p class="rail-label">系列</p>
+    <h2 class="rail-series__title"><a href="/series/programming/">编程语言</a></h2>
+    <div class="rail-series__progress">
+      <span>第 6 / 14 章</span>
+      <span>43%</span>
+    </div>
+    <div class="rail-bar" aria-hidden="true"><span style="width:43%"></span></div>
+    <ol class="rail-chapters">
+      <li class="rail-chapters__group"><span>Golang</span></li><li class="">
+          <a href="/posts/golang.html">
+            <span class="rail-chapters__num">01</span>
+            <span class="rail-chapters__title">Golang</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/golang-effective.html">
+            <span class="rail-chapters__num">02</span>
+            <span class="rail-chapters__title">Effective Go 笔记</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Python</span></li><li class="">
+          <a href="/posts/python.html">
+            <span class="rail-chapters__num">03</span>
+            <span class="rail-chapters__title">Python</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-object.html">
+            <span class="rail-chapters__num">04</span>
+            <span class="rail-chapters__title">Python 对象、引用与垃圾回收</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-set-dict.html">
+            <span class="rail-chapters__num">05</span>
+            <span class="rail-chapters__title">Python set 与 dict</span>
+            
+          </a>
+        </li><li class="is-current">
+          <a href="/posts/python-class.html" aria-current="page">
+            <span class="rail-chapters__num">06</span>
+            <span class="rail-chapters__title">Python 类与对象</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-metaclass.html">
+            <span class="rail-chapters__num">07</span>
+            <span class="rail-chapters__title">Python 元类与属性</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-sequence.html">
+            <span class="rail-chapters__num">08</span>
+            <span class="rail-chapters__title">Python 自定义序列类</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-iterator.html">
+            <span class="rail-chapters__num">09</span>
+            <span class="rail-chapters__title">Python 迭代器与生成器</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/python-module.html">
+            <span class="rail-chapters__num">10</span>
+            <span class="rail-chapters__title">创建 Python 模块</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>C/C++</span></li><li class="">
+          <a href="/posts/cpp.html">
+            <span class="rail-chapters__num">11</span>
+            <span class="rail-chapters__title">C/C++ 编程语言</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Rust</span></li><li class="">
+          <a href="/posts/rust.html">
+            <span class="rail-chapters__num">12</span>
+            <span class="rail-chapters__title">Rust 编程语言</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Java</span></li><li class="">
+          <a href="/posts/java.html">
+            <span class="rail-chapters__num">13</span>
+            <span class="rail-chapters__title">Java</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/java-bean.html">
+            <span class="rail-chapters__num">14</span>
+            <span class="rail-chapters__title">Spring Bean 的使用</span>
+            
+          </a>
+        </li>
+    </ol>
+    
+    <nav class="toc toc--rail" aria-label="本文目录">
+  <p class="rail-label">本文目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>1. type、object、class之间的关系</a></li><li class="toc__item toc__item--h2"><a href="#section-2" data-toc-link>1. 鸭子类型和多态</a></li><li class="toc__item toc__item--h3"><a href="#section-3" data-toc-link>1.1. 鸭子类型</a></li><li class="toc__item toc__item--h3"><a href="#section-4" data-toc-link>1.2. 多态</a></li><li class="toc__item toc__item--h2"><a href="#section-5" data-toc-link>2. 抽象基类（abc模块）</a></li><li class="toc__item toc__item--h3"><a href="#section-6" data-toc-link>2.1. 检查某个类是否有某种方法（hasattr)</a></li><li class="toc__item toc__item--h3"><a href="#section-7" data-toc-link>2.2. 判断某个对象的类型（isinstance)</a></li><li class="toc__item toc__item--h3"><a href="#section-8" data-toc-link>2.3. 如果模拟一个抽象类</a></li><li class="toc__item toc__item--h2"><a href="#section-9" data-toc-link>3. 使用isinstance而不是type</a></li><li class="toc__item toc__item--h2"><a href="#section-10" data-toc-link>4. 类变量和对象变量</a></li><li class="toc__item toc__item--h2"><a href="#section-11" data-toc-link>5. 类属性和实例属性以及查找顺序</a></li><li class="toc__item toc__item--h3"><a href="#section-12" data-toc-link>5.1. 深度优先</a></li><li class="toc__item toc__item--h3"><a href="#section-13" data-toc-link>5.2. 广度优先</a></li><li class="toc__item toc__item--h3"><a href="#section-14" data-toc-link>5.3. python3.X使用C3算法</a></li><li class="toc__item toc__item--h2"><a href="#section-15" data-toc-link>6. 静态方法、类方法以及对象方法</a></li><li class="toc__item toc__item--h3"><a href="#section-16" data-toc-link>6.1. 静态方法</a></li><li class="toc__item toc__item--h3"><a href="#section-17" data-toc-link>6.2. 类方法</a></li><li class="toc__item toc__item--h3"><a href="#section-18" data-toc-link>6.3. 对象方法</a></li><li class="toc__item toc__item--h2"><a href="#section-19" data-toc-link>7. 数据封装和私有属性</a></li><li class="toc__item toc__item--h2"><a href="#section-20" data-toc-link>8. python对象的自省机制</a></li><li class="toc__item toc__item--h3"><a href="#section-21" data-toc-link>8.1. dict</a></li><li class="toc__item toc__item--h3"><a href="#section-22" data-toc-link>8.2. dir()</a></li><li class="toc__item toc__item--h2"><a href="#section-23" data-toc-link>9. super函数</a></li><li class="toc__item toc__item--h2"><a href="#section-24" data-toc-link>10. 多继承使用的经验</a></li><li class="toc__item toc__item--h2"><a href="#section-25" data-toc-link>11. python中的with语句</a></li><li class="toc__item toc__item--h3"><a href="#section-26" data-toc-link>11.1. try except</a></li><li class="toc__item toc__item--h3"><a href="#section-27" data-toc-link>11.2. with</a></li><li class="toc__item toc__item--h2"><a href="#section-28" data-toc-link>12. contextlib实现上下文管理器</a></li>
+  </ol>
+</nav>
+  </div>
+      </aside>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

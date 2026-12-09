@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>程序员班吉</title>
+    <link>https://benggee.github.io</link>
+    <description>程序员班吉的个人知识库：数据结构、网络、Linux、编程语言、中间件与云原生，以及日常开发工具。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Mon, 02 Mar 2026 16:00:00 GMT</lastBuildDate>
+    <generator>BENGGEE static blog</generator>
+  <atom:link href="https://benggee.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>编译原理</title>
+      <link>https://benggee.github.io/posts/compilers.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/compilers.html</guid>
+      <pubDate>Mon, 02 Mar 2026 16:00:00 GMT</pubDate>
+      <description>编译器的核心流程：词法、语法、语义、优化与目标代码生成。</description>
+      <category>编译原理</category><category>编程语言</category>
+    </item>
+    <item>
+      <title>配置管理</title>
+      <link>https://benggee.github.io/posts/conf.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/conf.html</guid>
+      <pubDate>Mon, 02 Mar 2026 16:00:00 GMT</pubDate>
+      <description>分布式配置中心的选型与 Apollo 索引。</description>
+      <category>云原生</category><category>配置管理</category>
+    </item>
+    <item>
+      <title>嵌入式与单片机</title>
+      <link>https://benggee.github.io/posts/embedded.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/embedded.html</guid>
+      <pubDate>Mon, 02 Mar 2026 16:00:00 GMT</pubDate>
+      <description>嵌入式开发与单片机学习路线，从 51、STM32 到嵌入式 Linux。</description>
+      <category>嵌入式</category><category>硬件</category>
+    </item>
+    <item>
+      <title>设计模式</title>
+      <link>https://benggee.github.io/posts/design-pattern.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/design-pattern.html</guid>
+      <pubDate>Mon, 02 Mar 2026 16:00:00 GMT</pubDate>
+      <description>常见设计模式的分类与索引：创建型、结构型与行为型。</description>
+      <category>设计模式</category><category>设计</category>
+    </item>
+    <item>
+      <title>C/C++ 编程语言</title>
+      <link>https://benggee.github.io/posts/cpp.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/cpp.html</guid>
+      <pubDate>Mon, 02 Mar 2026 16:00:00 GMT</pubDate>
+      <description>C/C++ 的学习路径：内存、对象、STL 与现代 C++。</description>
+      <category>编程语言</category><category>C/C++</category>
+    </item>
+    <item>
+      <title>Docker</title>
+      <link>https://benggee.github.io/posts/docker.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/docker.html</guid>
+      <pubDate>Mon, 02 Mar 2026 16:00:00 GMT</pubDate>
+      <description>Docker 核心概念、安装与 Dockerfile 文档索引。</description>
+      <category>云原生</category><category>Docker</category>
+    </item>
+    <item>
+      <title>go-zero</title>
+      <link>https://benggee.github.io/posts/gozero.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/gozero.html</guid>
+      <pubDate>Mon, 02 Mar 2026 16:00:00 GMT</pubDate>
+      <description>go-zero 的核心特性与微服务治理能力。</description>
+      <category>云原生</category><category>go-zero</category>
+    </item>
+    <item>
+      <title>gRPC</title>
+      <link>https://benggee.github.io/posts/grpc.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/grpc.html</guid>
+      <pubDate>Mon, 02 Mar 2026 16:00:00 GMT</pubDate>
+      <description>gRPC 核心概念与 Protobuf 文档。</description>
+      <category>云原生</category><category>gRPC</category>
+    </item>
+    <item>
+      <title>Kubernetes</title>
+      <link>https://benggee.github.io/posts/kubernetes.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/kubernetes.html</guid>
+      <pubDate>Mon, 02 Mar 2026 16:00:00 GMT</pubDate>
+      <description>Kubernetes 核心概念、安装与延伸阅读。</description>
+      <category>云原生</category><category>Kubernetes</category>
+    </item>
+    <item>
+      <title>Rust 编程语言</title>
+      <link>https://benggee.github.io/posts/rust.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/rust.html</guid>
+      <pubDate>Mon, 02 Mar 2026 16:00:00 GMT</pubDate>
+      <description>Rust 的学习路径：所有权、类型系统、并发与异步。</description>
+      <category>编程语言</category><category>Rust</category>
+    </item>
+    <item>
+      <title>Vim 完全指南</title>
+      <link>https://benggee.github.io/posts/vim.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/vim.html</guid>
+      <pubDate>Thu, 06 Oct 2022 16:00:00 GMT</pubDate>
+      <description>Vim 模式、移动、编辑、选择与搜索的完整速查。</description>
+      <category>工具</category><category>Vim</category>
+    </item>
+    <item>
+      <title>文本查找与匹配</title>
+      <link>https://benggee.github.io/posts/linux-grep-find.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/linux-grep-find.html</guid>
+      <pubDate>Sun, 11 Sep 2022 16:00:00 GMT</pubDate>
+      <description>正则元字符、grep、cut、find 与 whereis 的使用。</description>
+      <category>Linux</category>
+    </item>
+    <item>
+      <title>sed 快速上手</title>
+      <link>https://benggee.github.io/posts/linux-sed.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/linux-sed.html</guid>
+      <pubDate>Sun, 11 Sep 2022 16:00:00 GMT</pubDate>
+      <description>sed 的模式空间、编辑命令、分组与保持空间。</description>
+      <category>Linux</category>
+    </item>
+    <item>
+      <title>AWK 原理与使用</title>
+      <link>https://benggee.github.io/posts/linux-awk.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/linux-awk.html</guid>
+      <pubDate>Sat, 10 Sep 2022 16:00:00 GMT</pubDate>
+      <description>AWK 的执行流程、字段处理、操作符与常用示例。</description>
+      <category>Linux</category>
+    </item>
+    <item>
+      <title>MySQL 命令行指南</title>
+      <link>https://benggee.github.io/posts/mysql.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/mysql.html</guid>
+      <pubDate>Sat, 10 Sep 2022 16:00:00 GMT</pubDate>
+      <description>MySQL 命令行操作、双主部署与用户管理索引。</description>
+      <category>中间件</category><category>MySQL</category>
+    </item>
+    <item>
+      <title>网络与协议</title>
+      <link>https://benggee.github.io/posts/network.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/network.html</guid>
+      <pubDate>Wed, 24 Aug 2022 16:00:00 GMT</pubDate>
+      <description>网络工具、协议与网络编程相关的文章索引。</description>
+      <category>网络</category><category>网络协议</category>
+    </item>
+    <item>
+      <title>Linux 性能优化</title>
+      <link>https://benggee.github.io/posts/linux-performance.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/linux-performance.html</guid>
+      <pubDate>Tue, 16 Aug 2022 16:00:00 GMT</pubDate>
+      <description>Linux 性能优化索引：CPU、内存、I/O 与网络。</description>
+      <category>Linux</category><category>性能优化</category>
+    </item>
+    <item>
+      <title>Python</title>
+      <link>https://benggee.github.io/posts/python.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/python.html</guid>
+      <pubDate>Tue, 16 Aug 2022 16:00:00 GMT</pubDate>
+      <description>Python 学习笔记索引：对象、容器、迭代器与元类。</description>
+      <category>编程语言</category><category>Python</category>
+    </item>
+    <item>
+      <title>Redis</title>
+      <link>https://benggee.github.io/posts/redis.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/redis.html</guid>
+      <pubDate>Tue, 16 Aug 2022 16:00:00 GMT</pubDate>
+      <description>Redis 安装与集群部署。</description>
+      <category>中间件</category><category>Redis</category>
+    </item>
+    <item>
+      <title>字符编码与 ASCII</title>
+      <link>https://benggee.github.io/posts/encoding.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/encoding.html</guid>
+      <pubDate>Sat, 13 Aug 2022 16:00:00 GMT</pubDate>
+      <description>ASCII 编码表、控制字符与常见乱码排查。</description>
+      <category>工具</category><category>编码</category>
+    </item>
+  </channel>
+</rss>

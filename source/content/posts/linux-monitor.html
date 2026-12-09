@@ -1,0 +1,30 @@
+---
+{
+  "title": "系统综合状态观测",
+  "slug": "linux-monitor",
+  "type": "series",
+  "date": "2020-12-06",
+  "summary": "用 sar、iftop 等工具观察系统整体状态。",
+  "tags": [
+    "Linux",
+    "性能优化"
+  ],
+  "series": "linux",
+  "chapter": 8,
+  "section": "基础",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h3>使用sar命令</h3>
+<pre><code class="language-shell"># sar -u 1 10  // cpu每隔1秒采集一次，采集10次
+# sar -r 1 10  // 内存读写情况
+# sar -b 1 10  // io
+# sar -d 1 10  // 磁盘
+# sar -q 1 10  // 进程的使用
+</code></pre>
+<h3>使用第三方命令</h3>
+<pre><code class="language-shell"># yum install epel-release 
+# yum install iftop
+# iftop  -P  // 网络情况，默认监听eth0
+</code></pre>

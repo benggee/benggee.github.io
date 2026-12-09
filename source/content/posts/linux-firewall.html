@@ -1,0 +1,171 @@
+---
+{
+  "title": "Linux 防火墙",
+  "slug": "linux-firewall",
+  "type": "series",
+  "date": "2021-05-12",
+  "summary": "iptables 规则表、链与 firewalld 的常用配置。",
+  "tags": [
+    "Linux",
+    "网络"
+  ],
+  "series": "linux",
+  "chapter": 10,
+  "section": "基础",
+  "visibility": "public",
+  "listed": true
+}
+---
+<h2>Linux防火墙</h2>
+<h3>iptables逻辑</h3>
+<p>iptables包防火墙，底层是内核netfilter去过滤</p>
+<h4>规则表 iptables 能支持的功能</h4>
+<p>filter   规则过滤</p>
+<p>nat   网络地址转换</p>
+<p>mangle </p>
+<p>raw </p>
+<h4>规则链</h4>
+<p>INPUT  OUTPUT  FORWARD（转发）</p>
+<p>PREROUTING（路由前置化）  POSTROUTING（路由后置化）  选路之前或者之后进行前置化操作</p>
+<p>iptables -t filter 命令  规则链  规则</p>
+<h4>命令</h4>
+<p>-L</p>
+<p>-A -l</p>
+<p>-D -F -P</p>
+<p>-N -X -E</p>
+<h4>规则</h4>
+<p>-p</p>
+<p>-s -d</p>
+<p>-i -o</p>
+<p>-j</p>
+<h3>示例:</h3>
+<h4>查看filter规则链</h4>
+<pre><code class="language-bash">[root@localhost ~]# iptables -t filter -L
+Chain INPUT (policy ACCEPT)
+target     prot opt source               destination
+
+Chain FORWARD (policy ACCEPT)
+target     prot opt source               destination
+
+Chain OUTPUT (policy ACCEPT)
+target     prot opt source               destination
+</code></pre>
+<h4>添加一条规则链</h4>
+<pre><code class="language-bash">[root@localhost ~]# iptables -t filter -A INPUT -s 192.168.1.225 -j DROP
+</code></pre>
+<h4>查看规则链（更详细）</h4>
+<ul>
+<li>-v 表示显示更详细的信息</li>
+<li>-n 表示不解析ip背后的域名</li>
+</ul>
+<pre><code class="language-bash">[root@localhost ~]# iptables -t filter -vnL 
+Chain INPUT (policy ACCEPT 156 packets, 11604 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+  153 12466 DROP       all  --  *      *       192.168.1.225        0.0.0.0/0
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+
+Chain OUTPUT (policy ACCEPT 100 packets, 8800 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+</code></pre>
+<h4>添加规则链到第一条</h4>
+<p>iptables的规则链是由上到下解析的，以最上面一条为准，所以顺序很重要，可以使用-I 参数来添加到第一条。</p>
+<pre><code class="language-bash">[root@localhost ~]# iptables -t filter -I INPUT -s 192.168.1.225 -j ACCEPT
+</code></pre>
+<p>阻止所有请求，开放一部分的规则配置</p>
+<h4>配置默认规则</h4>
+<pre><code class="language-bash">[root@localhost ~]# iptables -P INPUT DROP 
+[root@localhost ~]# iptables -vnL
+Chain INPUT (policy DROP 91 packets, 7124 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+   57  5688 ACCEPT     all  --  *      *       192.168.1.225        0.0.0.0/0
+
+Chain FORWARD (policy ACCEPT 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+
+Chain OUTPUT (policy ACCEPT 69 packets, 6280 bytes)
+ pkts bytes target     prot opt in     out     source               destination
+</code></pre>
+<p>注意，如果是用ssh连接到主机上，这个操作会使当前链接立即断开</p>
+<h4>清除所有规则</h4>
+<pre><code class="language-bash">[root@localhost ~]# iptables -F 
+</code></pre>
+<h4>删除规则</h4>
+<pre><code class="language-bash">[root@localhost ~]# iptables -D INPUT -s 192.168.1.225 -j ACCEPT
+</code></pre>
+<h4>允许某一段IP</h4>
+<pre><code class="language-bash">[root@localhost ~]# iptables -A INPUT -s 10.0.0.0/24  -j  ACCEPT
+</code></pre>
+<h4>限制网卡、端口、协议</h4>
+<pre><code class="language-bash">[root@localhost ~]# iptables -t filter -A INPUT -i eth0 -s 10.0.0.2 -p tcp --dport 80 -j ACCEPT 
+</code></pre>
+<h4>设置所有规则</h4>
+<pre><code class="language-bash">[root@localhost ~]# iptables -t filter -A INPUT -j ACCEPT # 或者DROP
+</code></pre>
+<h4>iptables -t nat 命令  规则链   规则</h4>
+<p>PREROUTING  目的地址转换</p>
+<pre><code class="language-bash">[root@localhost ~]# iptables -t nat -A PREROUTING -i eth0 -d 114.115.116.117 -p tcp --dport 80 -j DNAT --to-destination 10.0.0.1
+</code></pre>
+<p>POSTROUTING  源地址转换</p>
+<p>将本地ip伪装成外网ip</p>
+<pre><code class="language-bash">[root@localhost ~]# iptables -t nat -A POSTROUTING -s 10.0.0.0/24 -o eth1 -j SNAT --to-source 111.112.113.114
+</code></pre>
+<h4>iptables 配置文件</h4>
+<p>/etc/sysconfig/iptables</p>
+<p>centos6</p>
+<p>service  iptables  save | start | stop | restart</p>
+<p>centos7</p>
+<pre><code class="language-bash">yum install iptables-services
+</code></pre>
+<p>保存配置文件</p>
+<pre><code class="language-bash">[root@localhost ~]# iptables-save &gt; /etc/sysconfig/iptables
+</code></pre>
+<h3>Firewalld</h3>
+<pre><code class="language-bash">[root@localhost ~]# firwall-cmd --state
+running
+[root@localhost ~]# firwall-cmd --list-all
+public (active)
+  target: default
+  icmp-block-inversion: no
+  interfaces: eth0
+  sources:
+  services: dhcpv6-client ssh
+  ports: 22/tcp
+  protocols:
+  masquerade: no
+  forward-ports:
+  source-ports:
+  icmp-blocks:
+  rich rules:
+</code></pre>
+<h4>查看信息</h4>
+<pre><code class="language-bash">[root@localhost ~]# firewall-cmd --zone=public --list-interfaces 
+eth0
+[root@localhost ~]# firewall-cmd --list-interfaces 
+eth0
+[root@localhost ~]# firewall-cmd --list-ports 
+22/tcp
+[root@localhost ~]# firewall-cmd --list-services 
+dhcpv6-client ssh
+[root@localhost ~]# firewall-cmd --get-zones 
+block dmz drop external home internal public trusted work
+[root@localhost ~]# firewall-cmd --get-default-zone
+public
+[root@localhost ~]# firewall-cmd --get-active-zone 
+public
+  interfaces: eth0
+</code></pre>
+<h4>添加规则</h4>
+<pre><code class="language-bash">[root@localhost ~]# firewall-cmd --add-service=https
+success
+[root@localhost ~]# firewall-cmd --add-port=81/tcp
+success
+</code></pre>
+<h4>持久化</h4>
+<pre><code class="language-bash">[root@localhost ~]# firewall-cmd --add-prot=82/tcp --permanent
+[root@localhost ~]# firewall-cmd --reload
+</code></pre>
+<h4>删除规则</h4>
+<pre><code class="language-bash">[root@localhost ~]# firewall-cmd --remove-source=10.0.0.1
+</code></pre>

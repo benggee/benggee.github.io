@@ -1,0 +1,26 @@
+---
+{
+  "title": "etcdctl 常用命令",
+  "slug": "etcdctl",
+  "type": "series",
+  "date": "2022-08-13",
+  "summary": "etcdctl 常用命令与 v3 API 设置。",
+  "tags": [
+    "中间件",
+    "Etcd"
+  ],
+  "series": "middleware",
+  "chapter": 7,
+  "section": "Etcd",
+  "visibility": "public",
+  "listed": true
+}
+---
+<p class="lead">Etcdctl使用指南</p>
+<p>github地址：https://github.com/etcd-io/etcd/tree/main/etcdctl</p>
+<p>指定Etcdctl版本：</p>
+<p>export ETCDCTL_API=3</p>
+<h2>etcdct常用命令</h2>
+<p>查看所key</p>
+<pre><code class="language-shell">$ etcdctl --endpoints=http://localhost:2379 ls /
+</code></pre>

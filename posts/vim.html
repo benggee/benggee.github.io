@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>Vim 完全指南 · 程序员班吉</title>
+  <meta name="description" content="Vim 模式、移动、编辑、选择与搜索的完整速查。" />
+  <link rel="canonical" href="https://benggee.github.io/posts/vim.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="Vim 完全指南" />
+  <meta property="og:description" content="Vim 模式、移动、编辑、选择与搜索的完整速查。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/posts/vim.html" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  <meta property="article:published_time" content="2022-10-07" />
+    <meta property="article:modified_time" content="2022-10-07" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Vim 完全指南" />
+  <meta name="twitter:description" content="Vim 模式、移动、编辑、选择与搜索的完整速查。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Vim 完全指南","description":"Vim 模式、移动、编辑、选择与搜索的完整速查。","datePublished":"2022-10-07","dateModified":"2022-10-07","author":{"@type":"Person","name":"班吉"},"publisher":{"@type":"Organization","name":"程序员班吉"},"inLanguage":"zh-CN","articleSection":["工具","Vim"],"mainEntityOfPage":"https://benggee.github.io/posts/vim.html"}</script>
+</head>
+<body class="page-post page-chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/" class="is-active" aria-current="page">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+    <details class="mobile-toc">
+    <summary>
+      <span>系列目录 · 第 1 / 9 章</span>
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="mobile-toc__body">
+      <div class="mobile-series">
+        <a class="mobile-series__title" href="/series/workbench/">程序员工作台</a>
+        <ol class="rail-chapters">
+          <li class="rail-chapters__group"><span>Vim</span></li><li class="is-current"><a href="/posts/vim.html" aria-current="page"><span class="rail-chapters__num">01</span><span class="rail-chapters__title">Vim 完全指南</span></a></li><li class=""><a href="/posts/vim-config.html"><span class="rail-chapters__num">02</span><span class="rail-chapters__title">Vim 配置</span></a></li><li class=""><a href="/posts/vim-commands.html"><span class="rail-chapters__num">03</span><span class="rail-chapters__title">Vim 命令</span></a></li><li class="rail-chapters__group"><span>Git</span></li><li class=""><a href="/posts/git.html"><span class="rail-chapters__num">04</span><span class="rail-chapters__title">Git</span></a></li><li class=""><a href="/posts/git-config.html"><span class="rail-chapters__num">05</span><span class="rail-chapters__title">Git 配置</span></a></li><li class="rail-chapters__group"><span>Mac</span></li><li class=""><a href="/posts/mac.html"><span class="rail-chapters__num">06</span><span class="rail-chapters__title">Mac</span></a></li><li class=""><a href="/posts/mac-tools.html"><span class="rail-chapters__num">07</span><span class="rail-chapters__title">Mac 常用开发工具</span></a></li><li class="rail-chapters__group"><span>GDB</span></li><li class=""><a href="/posts/gdb.html"><span class="rail-chapters__num">08</span><span class="rail-chapters__title">GDB 调试指南</span></a></li><li class="rail-chapters__group"><span>编码</span></li><li class=""><a href="/posts/encoding.html"><span class="rail-chapters__num">09</span><span class="rail-chapters__title">字符编码与 ASCII</span></a></li>
+        </ol>
+        
+      </div>
+      <nav class="toc toc--mobile" aria-label="本页目录">
+  <p class="rail-label">本页目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>各个系统的快捷键配置</a></li><li class="toc__item toc__item--h2"><a href="#section-2" data-toc-link>1. vim模式</a></li><li class="toc__item toc__item--h2"><a href="#section-3" data-toc-link>2. 移动</a></li><li class="toc__item toc__item--h2"><a href="#section-4" data-toc-link>3. 修改</a></li><li class="toc__item toc__item--h2"><a href="#section-5" data-toc-link>4. 选择/删除</a></li><li class="toc__item toc__item--h2"><a href="#section-6" data-toc-link>5. 屏幕移动</a></li><li class="toc__item toc__item--h2"><a href="#section-7" data-toc-link>6. 重复操作</a></li><li class="toc__item toc__item--h2"><a href="#section-8" data-toc-link>7. 块操作</a></li><li class="toc__item toc__item--h2"><a href="#section-9" data-toc-link>8. 多文件</a></li><li class="toc__item toc__item--h2"><a href="#section-10" data-toc-link>9. 调试/跳转</a></li><li class="toc__item toc__item--h2"><a href="#section-11" data-toc-link>10. 编程语言支持</a></li><li class="toc__item toc__item--h2"><a href="#section-12" data-toc-link>11. 命令行快捷操作</a></li><li class="toc__item toc__item--h2"><a href="#section-13" data-toc-link>12. 配置</a></li>
+  </ol>
+</nav>
+    </div>
+  </details>
+    <div class="article-layout has-rail">
+      <article class="article">
+        <header class="article-head">
+          <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/series/workbench/">程序员工作台</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Vim 完全指南</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span>第 1 章 · 程序员工作台</p>
+          <h1>Vim 完全指南</h1>
+          <p class="article-summary">Vim 模式、移动、编辑、选择与搜索的完整速查。</p>
+          <div class="article-meta">
+            <span class="meta-item"><time datetime="2022-10-07">2022 年 10 月 7 日</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><span>5 分钟阅读</span></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><a href="/series/workbench/">程序员工作台 · 第 1 章</a></span>
+          </div>
+        </header>
+        <div class="prose">
+          <h2 id="section-1">各个系统的快捷键配置</h2>
+<p><strong>将将CapsLock配置成Esc键</strong></p>
+<p>Mac下 </p>
+<pre><code>系统偏好 &gt; 键盘 &gt; 修饰键 &gt; Capslock或者中/英文：Escape/Control
+</code></pre>
+<p>Windows下</p>
+<p>将下面代码保存为 capslock2esc.reg：</p>
+<pre><code>Windows Registry Editor Version 5.00
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layout]
+&quot;Scancode Map&quot;=hex:00,00,00,00,00,00,00,00,02,00,00,00,01,00,3a,00,00,00,00,00
+</code></pre>
+<p>注：上面不是互换，如果要互换，则用下面代码：</p>
+<pre><code>Windows Registry Editor Version 5.00
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layout]
+&quot;Scancode Map&quot;=hex:00,00,00,00,00,00,00,00,03,00,00,00,3a,00,01,00,01,00,3a,00,00,00,00,00
+</code></pre>
+<p>还原按键时，只需要在注册表的路径([HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\Keyboard Layout])下，删除Scancode Map键即可。</p>
+<h2 id="section-2">1. vim模式</h2>
+<p><img alt="image.gif" src="/files/vim/vim-master.gif" / loading="lazy" decoding="async"></p>
+<p><img alt="image.gif" src="/files/vim/vim-edit.gif" / loading="lazy" decoding="async"></p>
+<p><img alt="image.gif" src="/files/vim/vim-operator.gif" / loading="lazy" decoding="async"></p>
+<p><img alt="image.gif" src="/files/vim/vim-yank.gif" / loading="lazy" decoding="async"></p>
+<p><img alt="image.gif" src="/files/vim/vim-searching.gif" / loading="lazy" decoding="async"></p>
+<p><img alt="image.gif" src="/files/vim/vim-marks.gif" / loading="lazy" decoding="async"></p>
+<p><img alt="image.gif" src="/files/vim/vim-various-motions.gif" / loading="lazy" decoding="async"></p>
+<p><img alt="image.gif" src="/files/vim/vim-various-commands.gif" / loading="lazy" decoding="async"></p>
+<h2 id="section-3">2. 移动</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>h / j / k /</td>
+<td>左 / 下 / 上 / 右</td>
+</tr>
+<tr>
+<td>Shift+$</td>
+<td>行尾</td>
+</tr>
+<tr>
+<td>Shift+0  / Shift+^</td>
+<td>行首，^移动到行首第一个非空字符</td>
+</tr>
+<tr>
+<td>b / w  、 B / W</td>
+<td>向后 / 向前移动一个单词，小写认为单词由数字、字母、下划线组成，大写认为空格相格的都是单词</td>
+</tr>
+<tr>
+<td>f / t  、 F / T</td>
+<td>找到命令下一个输入字符，f包含这个字符，t不包含。大写是反向查找</td>
+</tr>
+<tr>
+<td>( / )</td>
+<td>上一句 / 下一句</td>
+</tr>
+<tr>
+<td>{ / }</td>
+<td>上一段  /  下一段</td>
+</tr>
+<tr>
+<td>gg  /  G</td>
+<td>行首 /  最后一行</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-4">3.  修改</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dd</td>
+<td>删除一行，光标跳到下一行开头</td>
+</tr>
+<tr>
+<td>D</td>
+<td>删除一行，光标位置不变</td>
+</tr>
+<tr>
+<td>cc / C</td>
+<td>删除一行，进入插入模式，cc删除光标所在行，C删除光标所在行光标以后的所有内容</td>
+</tr>
+<tr>
+<td>s</td>
+<td>替换一个字符，删除光标后一个字符，进入插入模式</td>
+</tr>
+<tr>
+<td>S</td>
+<td>替换一整行，相当于cc</td>
+</tr>
+<tr>
+<td>i</td>
+<td>在当前字符前进入插入模式</td>
+</tr>
+<tr>
+<td>I</td>
+<td>大写i，光标移动到第一个非空字符前，进入插入模式</td>
+</tr>
+<tr>
+<td>a</td>
+<td>在当前字符后进入插入模式</td>
+</tr>
+<tr>
+<td>A</td>
+<td>移动到行尾进入插入模式</td>
+</tr>
+<tr>
+<td>o</td>
+<td>在当前行下插入新行</td>
+</tr>
+<tr>
+<td>O</td>
+<td>在当前行上插入新行</td>
+</tr>
+<tr>
+<td>r</td>
+<td>替换光标下的字符</td>
+</tr>
+<tr>
+<td>R</td>
+<td>进入替换模式，每按一下字符替换一个</td>
+</tr>
+<tr>
+<td>u</td>
+<td>撤销最近一次修改</td>
+</tr>
+<tr>
+<td>U</td>
+<td>撤销当前行上的所有修改</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-5">4. 选择/删除</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dw</td>
+<td>删除一个词，从当前位置往后</td>
+</tr>
+<tr>
+<td>diw</td>
+<td>删除光标所在词</td>
+</tr>
+<tr>
+<td>daw</td>
+<td>删除光标所在词和后面的空格</td>
+</tr>
+<tr>
+<td>diW</td>
+<td>删除光标所在词，及相邻符号</td>
+</tr>
+<tr>
+<td>daW</td>
+<td>删除光标所在词， 及相邻符号和后面的空格</td>
+</tr>
+<tr>
+<td>di"</td>
+<td>删除" "内的所有内容，还可以搭配 '' / () / {} / [] / &lt;&gt; / `` / t (xml/html标签) / s（句子） / p（段落）</td>
+</tr>
+<tr>
+<td>da"</td>
+<td>删除" "内的所有内容及双引号，还可以搭配 '' / () / {} / [] / &lt;&gt; / `` / t (xml/html标签) / s（句子） / p（段落）</td>
+</tr>
+<tr>
+<td>数字+G</td>
+<td>跳转到对应行</td>
+</tr>
+<tr>
+<td>yy</td>
+<td>复制一行</td>
+</tr>
+<tr>
+<td>4yy</td>
+<td>复制4行</td>
+</tr>
+<tr>
+<td>p</td>
+<td>粘贴复制</td>
+</tr>
+<tr>
+<td>yw</td>
+<td>复制一个单词(包括后面的空白字符)</td>
+</tr>
+<tr>
+<td>ye</td>
+<td>复制一个单词(不包括单词后面的空白字符)</td>
+</tr>
+<tr>
+<td>yl</td>
+<td>复制当前光标下的字符</td>
+</tr>
+<tr>
+<td>yh</td>
+<td>复制光标前面的一个字符</td>
+</tr>
+<tr>
+<td>4yl</td>
+<td>复制当前光标下的字符、以及后面三个字符</td>
+</tr>
+<tr>
+<td>4yh</td>
+<td>复制当前光标前的四个字符(不包含当前光标所在字符)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-6">5. 屏幕移动</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H</td>
+<td>移动到屏幕顶部</td>
+</tr>
+<tr>
+<td>M</td>
+<td>移动到屏幕中部</td>
+</tr>
+<tr>
+<td>L</td>
+<td>移动到屏幕底部</td>
+</tr>
+<tr>
+<td>zt / zz / zb</td>
+<td>将当前行移动到屏幕顶部 / 中部 / 底部</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-7">6. 重复操作</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>;</td>
+<td>重复最近的字符查找</td>
+</tr>
+<tr>
+<td>,</td>
+<td>重复最近的字符查找，反向</td>
+</tr>
+<tr>
+<td>n</td>
+<td>重复最近的字符查找( / 和 ?)</td>
+</tr>
+<tr>
+<td>N</td>
+<td>重复最近的字符查找(/ 和 ?) , 反向</td>
+</tr>
+<tr>
+<td>.</td>
+<td>重复最近的修改操作</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-8">7. 块操作</h2>
+<p><strong>块选择</strong></p>
+<ol>
+<li>按v键</li>
+<li>使用y键复制、x剪切、d删除</li>
+</ol>
+<p><strong>纵向选择</strong></p>
+<ol>
+<li>Ctrl + v</li>
+<li>h / j / k / l  选择</li>
+<li>Shift + i 插入 或者del删除</li>
+<li>Esc </li>
+<li>:w    </li>
+</ol>
+<h2 id="section-9">8. 多文件</h2>
+<h2 id="section-10">9. 调试/跳转</h2>
+<h2 id="section-11">10. 编程语言支持</h2>
+<h2 id="section-12">11. 命令行快捷操作</h2>
+<table>
+<thead>
+<tr>
+<th>指令</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ctrl + l</td>
+<td>清屏</td>
+</tr>
+<tr>
+<td>Ctrl + a</td>
+<td>移动光标到行首</td>
+</tr>
+<tr>
+<td>Ctrl + e</td>
+<td>移动光标到行尾</td>
+</tr>
+<tr>
+<td>Ctrl + h</td>
+<td>往后删一个字符</td>
+</tr>
+<tr>
+<td>Ctrl + d</td>
+<td>往前删除一个字符</td>
+</tr>
+<tr>
+<td>Ctrl + b</td>
+<td>往后移动一个字符</td>
+</tr>
+<tr>
+<td>Ctrl + f</td>
+<td>往前移动一个字符</td>
+</tr>
+<tr>
+<td>Ctrl + w</td>
+<td>剪切前一个单词（空格间隔）</td>
+</tr>
+<tr>
+<td>Ctrl + u</td>
+<td>剪切到行首</td>
+</tr>
+<tr>
+<td>Ctrl + k</td>
+<td>剪切到行尾</td>
+</tr>
+<tr>
+<td>Ctrl + y</td>
+<td>粘贴剪切</td>
+</tr>
+<tr>
+<td>Ctrl + r</td>
+<td>查找历史执行命令</td>
+</tr>
+<tr>
+<td>Ctrl + p</td>
+<td>前一条指令</td>
+</tr>
+<tr>
+<td>Ctrl + n</td>
+<td>后一条指令</td>
+</tr>
+</tbody>
+</table>
+<h2 id="section-13">12. 配置</h2>
+<pre><code class="language-shell">set nocompatible
+set backspace=2
+syntax on
+set tabstop=4
+set autoindent
+set nu!
+set nobackup
+set scrolloff=1
+set undodir=~/.vim/undodir
+
+if !isdirectory(&amp;undodir)
+    call mkdir(&amp;undodir, 'p', 0700)
+endif
+
+
+let g:go_version_warning=0
+
+if has('mouse')
+    if has('gui_running') || (&amp;term =~ 'xterm' &amp;&amp; !has('mac'))
+        set mouse=a
+    else
+        set mouse=nvi
+    endif
+endif
+
+if exists('g:loaded_minpac')
+  &quot; Minpac is loaded.
+    call minpac#init()
+    call minpac#add('k-takata/minpac', {'type': 'opt'})
+
+    &quot; Other plugins
+    call minpac#add('tpope/vim-eunuch')
+    call minpac#add('yegappan/mru')
+    call minpac#add('preservim/nerdtree')
+endif
+
+if has('eval')
+    &quot; Minpac commands
+    command! PackUpdate packadd minpac | source $MYVIMRC | call minpac#update()
+    command! PackClean  packadd minpac | source $MYVIMRC | call minpac#clean()
+    command! PackStatus packadd minpac | source $MYVIMRC | call minpac#status()
+endif
+
+
+if !has('gui_running')
+  &quot; 设置文本菜单
+    if has('wildmenu')
+        set wildmenu
+        set cpoptions-=&lt;
+        set wildcharm=&lt;C-Z&gt;
+        nnoremap &lt;F10&gt;      :emenu &lt;C-Z&gt;
+        inoremap &lt;F10&gt; &lt;C-O&gt;:emenu &lt;C-Z&gt;
+    endif
+endif
+
+if !has('patch-8.0.210')
+    &quot; 进入插入模式时启用括号粘贴模式
+    let &amp;t_SI .= &quot;\&lt;Esc&gt;[?2004h&quot;
+    &quot; 退出插入模式时停用括号粘贴模式
+    let &amp;t_EI .= &quot;\&lt;Esc&gt;[?2004l&quot;
+    &quot; 见到&lt;Esc&gt;[200~就调用XTermPasteBegin
+    inoremap &lt;special&gt; &lt;expr&gt; &lt;Esc&gt;[200~ XTermPasteBegin()
+
+    function! XTermPasteBegin()
+        &quot; 设置使用&lt;Esc&gt;[201~ 关闭粘贴模式
+        set pastetoggle=&lt;Esc&gt;[201~
+        &quot; 开启粘贴模式
+        set paste
+        return &quot;&quot;
+    endfunction
+endif
+</code></pre>
+        </div>
+        
+        <nav class="chapter-pager" aria-label="系列章节导航">
+    <a class="pager-card pager-card--prev" href="/series/workbench/"><span class="pager-card__label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg> 系列目录</span><strong>程序员工作台</strong></a>
+    <a class="pager-card pager-card--next" href="/posts/vim-config.html"><span class="pager-card__label">下一章 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span><strong>Vim 配置</strong></a>
+  </nav>
+        <footer class="article-foot">
+          <div class="end-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="article-foot__row">
+            <div class="article-tags"><a class="tag tag--article" href="/tags/tools/">#工具</a><a class="tag tag--article" href="/tags/vim/">#Vim</a></div>
+            <a class="text-link article-return" href="/series/workbench/">返回系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <p class="article-colophon">写于 2022.10.07。文中内容仅代表个人当时的理解。</p>
+        </footer>
+      </article>
+      <aside class="article-rail" aria-label="系列目录与本页目录">
+        <div class="rail-series">
+    <p class="rail-label">系列</p>
+    <h2 class="rail-series__title"><a href="/series/workbench/">程序员工作台</a></h2>
+    <div class="rail-series__progress">
+      <span>第 1 / 9 章</span>
+      <span>11%</span>
+    </div>
+    <div class="rail-bar" aria-hidden="true"><span style="width:11%"></span></div>
+    <ol class="rail-chapters">
+      <li class="rail-chapters__group"><span>Vim</span></li><li class="is-current">
+          <a href="/posts/vim.html" aria-current="page">
+            <span class="rail-chapters__num">01</span>
+            <span class="rail-chapters__title">Vim 完全指南</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/vim-config.html">
+            <span class="rail-chapters__num">02</span>
+            <span class="rail-chapters__title">Vim 配置</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/vim-commands.html">
+            <span class="rail-chapters__num">03</span>
+            <span class="rail-chapters__title">Vim 命令</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Git</span></li><li class="">
+          <a href="/posts/git.html">
+            <span class="rail-chapters__num">04</span>
+            <span class="rail-chapters__title">Git</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/git-config.html">
+            <span class="rail-chapters__num">05</span>
+            <span class="rail-chapters__title">Git 配置</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Mac</span></li><li class="">
+          <a href="/posts/mac.html">
+            <span class="rail-chapters__num">06</span>
+            <span class="rail-chapters__title">Mac</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/mac-tools.html">
+            <span class="rail-chapters__num">07</span>
+            <span class="rail-chapters__title">Mac 常用开发工具</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>GDB</span></li><li class="">
+          <a href="/posts/gdb.html">
+            <span class="rail-chapters__num">08</span>
+            <span class="rail-chapters__title">GDB 调试指南</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>编码</span></li><li class="">
+          <a href="/posts/encoding.html">
+            <span class="rail-chapters__num">09</span>
+            <span class="rail-chapters__title">字符编码与 ASCII</span>
+            
+          </a>
+        </li>
+    </ol>
+    
+    <nav class="toc toc--rail" aria-label="本文目录">
+  <p class="rail-label">本文目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>各个系统的快捷键配置</a></li><li class="toc__item toc__item--h2"><a href="#section-2" data-toc-link>1. vim模式</a></li><li class="toc__item toc__item--h2"><a href="#section-3" data-toc-link>2. 移动</a></li><li class="toc__item toc__item--h2"><a href="#section-4" data-toc-link>3. 修改</a></li><li class="toc__item toc__item--h2"><a href="#section-5" data-toc-link>4. 选择/删除</a></li><li class="toc__item toc__item--h2"><a href="#section-6" data-toc-link>5. 屏幕移动</a></li><li class="toc__item toc__item--h2"><a href="#section-7" data-toc-link>6. 重复操作</a></li><li class="toc__item toc__item--h2"><a href="#section-8" data-toc-link>7. 块操作</a></li><li class="toc__item toc__item--h2"><a href="#section-9" data-toc-link>8. 多文件</a></li><li class="toc__item toc__item--h2"><a href="#section-10" data-toc-link>9. 调试/跳转</a></li><li class="toc__item toc__item--h2"><a href="#section-11" data-toc-link>10. 编程语言支持</a></li><li class="toc__item toc__item--h2"><a href="#section-12" data-toc-link>11. 命令行快捷操作</a></li><li class="toc__item toc__item--h2"><a href="#section-13" data-toc-link>12. 配置</a></li>
+  </ol>
+</nav>
+  </div>
+      </aside>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

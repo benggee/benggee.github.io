@@ -1,0 +1,35 @@
+---
+{
+  "title": "CMake 编译安装",
+  "slug": "linux-cmake",
+  "type": "series",
+  "date": "2020-12-06",
+  "summary": "从源码编译安装 CMake 的步骤。",
+  "tags": [
+    "Linux"
+  ],
+  "series": "linux",
+  "chapter": 11,
+  "section": "基础",
+  "visibility": "public",
+  "listed": true
+}
+---
+<p class="lead">安装依赖包
+yum install -y gcc gcc-c++ make automake openssl-devel</p>
+<p>下载Cmake
+wget https://cmake.org/files/v3.6/cmake-3.6.2.tar.gz</p>
+<p>解压Cmake
+tar xvf cmake-3.6.2.tar.gz &amp;&amp; cd cmake-3.6.2/</p>
+<p>编译安装cmake
+./bootstrap
+gmake
+gmake install</p>
+<p>查看编译后的cmake版本
+/usr/local/bin/cmake --version</p>
+<p>移除原来的cmake版本
+yum remove cmake -y</p>
+<p>新建软连接
+ln -s /usr/local/bin/cmake /usr/bin/</p>
+<p>终端查看版本
+cmake --version</p>

@@ -1,0 +1,21 @@
+# Build output
+dist/
+dist.tmp-*/
+.test/
+
+# Local preview / browser / nginx scratch
+.tmp-*/
+.node-*/
+node_modules/
+*.log
+
+# Generated on the server from permissions.json — rebuild, don't hand-edit
+deploy/nginx/access.conf
+deploy/nginx/access-map.json
+deploy/nginx/*.htpasswd
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

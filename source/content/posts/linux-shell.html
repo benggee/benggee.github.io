@@ -1,0 +1,1073 @@
+---
+{
+  "title": "Linux Shell 编程",
+  "slug": "linux-shell",
+  "type": "series",
+  "date": "2021-12-30",
+  "summary": "从 Linux 启动过程到 Shell 变量、数组、转义与文本处理。",
+  "tags": [
+    "Linux",
+    "Shell"
+  ],
+  "series": "linux",
+  "chapter": 2,
+  "section": "基础",
+  "visibility": "public",
+  "listed": true
+}
+---
+<p>linux的启动过程分为以下几个步骤：</p>
+<p>BIOS -&gt; MBR -&gt; BootLoader(grub) -&gt; Kernel -&gt; systemd -&gt; init -&gt; shell</p>
+<h4>查看MBR引导记录</h4>
+<p>dd  if=/dev/sda  of=mbr.bin  bs=512 count=1</p>
+<p>hexdump -C mbr.bin  | more</p>
+<h4>查看BootLoader(grub)</h4>
+<p>/boo/grub2</p>
+<p>grub2-editenv list    # 查看内核版本</p>
+<h4>查看Systemd</h4>
+<p>在centos6使用的是/usr/sbin/init</p>
+<p>/etc/rc.d 下有很多系统初始化的脚本 </p>
+<p>在centos7下会到/etc/systemd/system  </p>
+<p>然后会进入/usr/lib/systemd/system</p>
+<h3>常用命令</h3>
+<pre><code class="language-shell"># 查看进程
+$ ps aux | grep &quot;procceser&quot;
+# 查看端口
+$ netstat -anpl | grep &quot;8080&quot;
+$ lsof -i -P | grep &quot;8080&quot;  # 可以在mac下使用
+
+# 只要结果的某一列
+$ docker ps -a | awk '{print $3}'
+</code></pre>
+<h2>SHELL脚本的规则</h2>
+<h2>! /bin/bash</h2>
+<p>“#” 单行注释 </p>
+<p>chmod  u+rx  ./test.sh   加可读和可执行权限</p>
+<h3>运行：</h3>
+<p>开一个子进程   用cd命令不会对当前目录有影响</p>
+<p>base  test.sh  需要有执行权限 </p>
+<p>./test.sh</p>
+<p>在当前进程运行  用cd命令会进入到脚本里的目录 </p>
+<p>source ./test.sh</p>
+<p>. test.sh</p>
+<h2>管道和重定向</h2>
+<p>重定向符号：|</p>
+<p>重定向</p>
+<p>输入重定向 &lt;</p>
+<p>read var &lt; /path/to/a/file</p>
+<p>输出重定向符号  </p>
+<pre><code class="language-shell">&gt; 清空文件，输出内容到文件
+&gt;&gt; 追加
+2&gt; 错误输出
+&amp;&gt; 无论正确错误全部输出到文件
+</code></pre>
+<h2>变量的高级用法</h2>
+<h2>变量替换</h2>
+<table>
+<thead>
+<tr>
+<th>替换规则</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>${变量#匹配规则}</td>
+<td>从头开始匹配，最短删除</td>
+</tr>
+<tr>
+<td>${变量##匹配规则}</td>
+<td>从头开始匹配，最长删除</td>
+</tr>
+<tr>
+<td>${变量%匹配规则}</td>
+<td>从尾开始匹配，最短删除</td>
+</tr>
+<tr>
+<td>${变量%%匹配规则}</td>
+<td>从尾开始匹配，最长删除</td>
+</tr>
+<tr>
+<td>${变量/旧字符串/新字符串}</td>
+<td>替换变量内的旧字符串为新字符串，只替换第一个</td>
+</tr>
+<tr>
+<td>${变量//旧字符串/新字符串}</td>
+<td>替换变量内的旧字符串为新字符串，全部替换</td>
+</tr>
+</tbody>
+</table>
+<h3>举例</h3>
+<pre><code class="language-shell">variable_1 = &quot;I love you, Do you love me&quot;
+var1=${variable_1#*ov}
+var2=${variable_1##*ov}
+var3=${variable_1%ov*}
+var4=${variable_1%%ov*}
+var5=${PATH/bin/BIN}
+var6=${PATH//bin/BIN}
+</code></pre>
+<h3>变量测试</h3>
+<table>
+<thead>
+<tr>
+<th>变量配置方式</th>
+<th>str没有配置</th>
+<th>str为空字符串</th>
+<th>str已配置且非空</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>var=${str-expr}</td>
+<td>var=expr</td>
+<td>var=</td>
+<td>var=$str</td>
+</tr>
+<tr>
+<td>var=${str:-expr}</td>
+<td>var=expr</td>
+<td>var=expr</td>
+<td>var=$str</td>
+</tr>
+<tr>
+<td>var=${str+expr}</td>
+<td>var=</td>
+<td>var=expr</td>
+<td>var=expr</td>
+</tr>
+<tr>
+<td>var=${str:+expr}</td>
+<td>var=</td>
+<td>var=</td>
+<td>var=expr</td>
+</tr>
+<tr>
+<td>var=${str=expr}</td>
+<td>var=expr</td>
+<td>var=</td>
+<td>var=$str</td>
+</tr>
+<tr>
+<td>var={str:=expr}</td>
+<td>var=expr</td>
+<td>var=expr</td>
+<td>var=$str</td>
+</tr>
+</tbody>
+</table>
+<h3>字符串处理</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>语法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方法1</td>
+<td>${#string}</td>
+<td>无</td>
+</tr>
+<tr>
+<td>方法2</td>
+<td>expr length "$string"</td>
+<td>string有空格，则必须加双引号</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-shell">&gt; str1=&quot;therr are many companies connected with the computer&quot;
+# str_len就是str2的长度
+&gt; str_len=${#str1}  
+# 或者
+&gt; str_len=`expr length &quot;$str1&quot;`
+</code></pre>
+<h3>获取子串在字符串中的索引位置</h3>
+<p>expr index $string $substring </p>
+<pre><code class="language-shell">idx_str1=`expr index &quot;$str1&quot; &quot;many&quot;`
+</code></pre>
+<h3>计算子串长度</h3>
+<p>expr  match  $string  substr</p>
+<pre><code class="language-shell">&gt; sub_str_len=`expr match &quot;$str1&quot; &quot;there&quot;`
+</code></pre>
+<p>注意：expre match 的子串必须是字符串第一个出现的</p>
+<h3>抽取子串</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>语法</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方法一</td>
+<td>${string:position}</td>
+<td>从string中的position开始</td>
+</tr>
+<tr>
+<td>方法二</td>
+<td>${string:position:length}</td>
+<td>从position开始，匹配长度为length</td>
+</tr>
+<tr>
+<td>方法三</td>
+<td>${string: -position}</td>
+<td>从右边开始匹配，-position前面有空格</td>
+</tr>
+<tr>
+<td>方法四</td>
+<td>${string:(position)}</td>
+<td>从左边开始匹配</td>
+</tr>
+<tr>
+<td>方法五</td>
+<td>Expr substr $string $position $length</td>
+<td>从position开始，匹配长度为length</td>
+</tr>
+</tbody>
+</table>
+<pre><code>&gt; sub_str=${str1:20}
+&gt; sub_str=${str1:10:10}
+# -10前面是有空格的
+&gt; sub_str=${str1: -10}  
+&gt; sub_str=${str1:(10)}
+&gt; sub_str=expr substr $str1 10 20
+</code></pre>
+<h3>命令替换</h3>
+<p>方法1：<code>command</code></p>
+<p>方法2：$(command)</p>
+<h4>cut命令</h4>
+<pre><code># 以“:”分隔并取第一列
+&gt; cat /etc/passwd | cut -d &quot;:&quot; -f 1 
+</code></pre>
+<p>在使用data+%j这类操作的时候，会自动在前面补零，导致在做运算的时候出现异常：</p>
+<p>Value too great for base (error token is "089")</p>
+<p>解决办法：将data + %j改为data + %-j就可以了</p>
+<h3>类型变量</h3>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-r</td>
+<td>将变量设为只读</td>
+</tr>
+<tr>
+<td>-i</td>
+<td>将变量设为整数</td>
+</tr>
+<tr>
+<td>-a</td>
+<td>将变量定义为数组</td>
+</tr>
+<tr>
+<td>-f</td>
+<td>显示此脚本前定义过的所有函数及内容</td>
+</tr>
+<tr>
+<td>-F</td>
+<td>仅显示此脚本定义过的函数名</td>
+</tr>
+<tr>
+<td>-x</td>
+<td>将变量声明为环境变量</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-shell">&gt; num1=10
+&gt; num2=num1+20
+&gt; echo $num2   # 结果为10+20是一个字符串
+&gt; expr $num1+10  # 结果为20
+&gt; declare -i num3
+&gt; num=$num1+90   # 结果为100
+</code></pre>
+<h2>SHELL语法</h2>
+<h2>变量</h2>
+<h4>变量定义</h4>
+<pre><code class="language-shell">
+# 变量“=”两侧不能出现空格
+a=123
+let a=10+20
+a=ls # 命令名赋值给a
+let c=$(ls -l /etc)  # 将命令执行结果赋值c
+let c=`ls -l /etc`  # 和()的效果一样
+
+# 字符串赋值需要使用单引号或者双引号，不然出现空格的时候会认为是两个表达式
+string1=&quot;hello bash&quot;
+string2='hello &quot;bash&quot;'
+</code></pre>
+<h3>变量的引用</h3>
+<pre><code class="language-shell">a=100
+$a 
+${a}
+echo $a
+echo ${a} # 100
+echo ${a}2345 # 1002345
+</code></pre>
+<h3>变量的作用域</h3>
+<p>变量默认只对当前bash生效，假设我们有如下一个脚本var.sh，脚本内容如下：</p>
+<pre><code class="language-shell">#!/bin/bash
+echo $var1
+</code></pre>
+<p>然后我们回到终端定义一个变量var1，来通过几种运行方式测试一下</p>
+<pre><code class="language-shell"># var1=&quot;hello bash&quot;
+# base ./var.sh    // 没有输出，因为bash会开一个子进程，此时var.sh里的var1是另一个子进程的变量
+# ./var.sh  // 和使用bash是一样的
+# . var.sh  // 输出 hello bash  这是因为在当前进行运行
+# source ./var.sh  // 输出hello bash 这是因为在当前进程运行的
+</code></pre>
+<p>如果我们要使变量在父进程也可见，我们可以使用export</p>
+<pre><code class="language-shell"># export var1=&quot;hello bash&quot;
+# bash ./var.sh // hello bash
+# ./var.sh  // hello bash
+</code></pre>
+<h2>数组</h2>
+<h3>定义数组</h3>
+<pre><code class="language-shell">IPTS=( 10.0.0.1  10.0.0.2  10.0.0.3 )
+</code></pre>
+<h3>显示所有元素</h3>
+<pre><code class="language-shell">echo ${IPTS[@]}
+</code></pre>
+<h3>显示元素个数</h3>
+<pre><code class="language-shell">echo ${#IPTS[@]}
+</code></pre>
+<h3>显示数组第一个元素</h3>
+<pre><code class="language-shell">echo ${IPTS[0]}
+</code></pre>
+<h3>输出第一个元素的长度</h3>
+<pre><code class="language-shell">echo ${#array[0]} # 输出第一个元素的长度
+</code></pre>
+<h2>转义和引用</h2>
+<h3>特殊字符</h3>
+<pre><code># ； \ &quot; '
+</code></pre>
+<h3>转义符号</h3>
+<pre><code>\n \r \t
+\$ \&quot; \\ 
+</code></pre>
+<h3>引用</h3>
+<pre><code>&quot; 双引号  不完全引用  如果里面有变量会被解析
+' 单引号  完全引用 原样输出
+` 反引号  执行命令
+</code></pre>
+<h2>运算符</h2>
+<pre><code># 赋值
+=
+# 运算
+expr 4 + 5   # 符号和数字之前有空格
++ - * / **(乘方) %
+
+num1=`expr 10 + 20`
+num2=`expr a + b`
+</code></pre>
+<h3>expr 只支持整形</h3>
+<pre><code>let &quot;变量名=变量值&quot;
+变量名使用0开头为八进制
+变量值使用0x开头为十六进制
+
+let的简化：
+((a=10))
+((a=10+5))
+((a++))
+echo $((10+20))
+</code></pre>
+<h2>TEST判断与比较</h2>
+<p>在我们自己的脚本里面我们可以使用exit来约定一个退出的编号判断是否成功与失败，比如：</p>
+<pre><code class="language-shell">#！/bin/bash
+# 1.sh
+pwd
+exit 0
+</code></pre>
+<pre><code class="language-shell">./1.sh  
+echo $?  # 0
+</code></pre>
+<p>在bash中，test内置了很多的判断，具体的内容我们可以使用man  test来查看</p>
+<pre><code class="language-shell">man test
+</code></pre>
+<p>test的使用方式有三种</p>
+<pre><code class="language-shell">test 1 -gt 2
+echo $?
+</code></pre>
+<pre><code class="language-shell">[ 1 -gt 2 ]   # 注意空格
+echo $?   # 1
+</code></pre>
+<pre><code class="language-shell">[[ 1 &lt; 2 ]]   # 注意空格
+echo $?   # 0
+</code></pre>
+<h2>IF语句</h2>
+<pre><code class="language-shell">if [ express ] # 返回值==0
+then  
+   # dome thne code
+elif [ express ]
+then 
+   # elif code
+else  
+   # some else code
+fi 
+</code></pre>
+<pre><code class="language-shell">if [ $UID=0 ]
+then 
+    echo &quot;hello&quot;
+if 
+
+# hello
+</code></pre>
+<pre><code class="language-shell">if pwd 
+then 
+    echo &quot;this is mine&quot;
+fi
+</code></pre>
+<h2>CASE语句</h2>
+<pre><code>case &quot;$变量&quot;  in
+
+    &quot;case1&quot; )
+
+        命令..  ;;
+
+    &quot;case2&quot; )
+
+        命令.. ;;
+        * )
+        命令.. ;;
+esac
+
+</code></pre>
+<h3>示例程序：</h3>
+<pre><code class="language-shell">#!/bin/bash
+case &quot;$1&quot; in 
+    &quot;start&quot;|&quot;START&quot;)   # start 或者 START
+            echo $0 start...
+    ;;
+    &quot;stop&quot;)
+            echo $0 stop...
+    ;;
+    &quot;restart&quot;|&quot;reload&quot;)
+            echo $0 restart...
+    ;;
+    *)
+            echo &quot;Usage: $0 {start|stop|restart|reload}&quot;
+    ;;
+esac
+</code></pre>
+<h2>循环语句</h2>
+<pre><code>for  参数  in  列表
+
+do  // some code
+
+done
+</code></pre>
+<h3>示例1</h3>
+<pre><code class="language-shell">#!/bin/bash
+for i in {1..9}
+do
+    echo i
+done
+</code></pre>
+<h3>示例2</h3>
+<pre><code class="language-shell">#!/bin/bash
+for filename in `ls *.mp3`
+do
+    # basename filename  ext  表示获取文件不带扩展名的文件名
+    mv $filename $(basename $filename .mp3).mp4  
+done
+</code></pre>
+<h3>示例3</h3>
+<pre><code class="language-shell">#!/bin/bash
+for sc_name in /etc/profile.d/*.sh
+do 
+  # 判断是否有执行权限
+    if [ -x $sc_name ]; then
+      # 执行sh脚本
+        . $sc_name
+    fi
+done
+</code></pre>
+<h3>C语言风格的for</h3>
+<pre><code>for ((变量初始化;循环判断;变量变化))
+do
+    // some code
+done
+</code></pre>
+<h3>while循环</h3>
+<pre><code>while  [test condition]  // 条件成立
+do 
+    // some command
+done
+</code></pre>
+<h3>示例1</h3>
+<pre><code class="language-shell">#!/bin/bash
+# 死循环
+while :   
+do
+done 
+</code></pre>
+<h3>untils循环</h3>
+<pre><code class="language-shell">untils [test condition]   # 条件不成功
+do
+    # some command
+done 
+</code></pre>
+<h2>Break&amp;continue</h2>
+<pre><code class="language-shell">#!/bin/bash
+for num in {1..9}
+do 
+    if [ $num -eq 5 ]; then
+        break
+    fi
+    echo num
+done
+</code></pre>
+<pre><code class="language-shell">#!/bin/bash
+for num in {1..9}
+do 
+    if [ $num -eq 5 ]; then
+        continue
+    fi
+    echo num
+done
+</code></pre>
+<h2>循环读取位置参数(命令行参数)</h2>
+<p>$0   脚本名</p>
+<p>$*和$@代表所有位置参数</p>
+<p>$#代表位置参数的数量</p>
+<pre><code class="language-shell">#!/bin/bash
+for pos in $*
+do 
+    if [ &quot;$pos&quot; = &quot;help&quot; ]; then
+        echo $pos $pos  # 显示两次
+    fi
+done
+</code></pre>
+<pre><code class="language-shell">#!/bin/bash
+# 参数个数大于等于1的时候循环
+while [ $# -ge 1 ]
+do 
+    echo &quot;do somethine&quot;
+    # shift 表示将参数从第一个开始调一次删除一个
+    shift
+done
+</code></pre>
+<h2>函数</h2>
+<h2>自定义函数</h2>
+<h3>定义</h3>
+<pre><code>function fname(){
+
+}
+</code></pre>
+<h3>函数参数</h3>
+<pre><code class="language-shell">#!/bin/bash
+# function 可以省略
+cdls(){
+    # 表示取第一个参数
+    cd $1
+    ls 
+}
+</code></pre>
+<h3>局部变量</h3>
+<pre><code class="language-shell">#!/bin/bash
+checkpid(){
+    # 局部变量
+    local i
+    for i in $*; do 
+      # 如果存在对应进程号的目录返回0
+        [ -d &quot;proc/$i&quot; ] &amp;&amp; return 0
+    done
+    return 1
+}
+</code></pre>
+<p>函数封装在shell脚本文件里的时候，我们要使用. Filename.sh 或者source ./filename.sh的方法加载</p>
+<pre><code class="language-shell"># source ./checkpid.sh
+# checkpid 848
+# echo $?
+</code></pre>
+<h3>执行</h3>
+<pre><code>fname
+fname param1 param2
+</code></pre>
+<h3>系统函数</h3>
+<p>/etc/init.d/functions</p>
+<p>系统函数的使用</p>
+<pre><code class="language-shell"># source /etc/init.d/functions
+# echo_success 
+</code></pre>
+<h2>数学运算之BC（浮点数运算）</h2>
+<p>shell本身并不支持浮点数的运算，但可以借助bc工具来使用</p>
+<pre><code class="language-shell">&gt; bc &gt; scale=2  # 表示保留两位小数 
+&gt; 3/4   
+</code></pre>
+<p>可以通过命令行的方式一次性搞定</p>
+<pre><code class="language-shell">&gt; echo &quot;scale=4;23.3+35&quot; | bc
+</code></pre>
+<p>还可以接收返回值</p>
+<pre><code class="language-shell">&gt; num3=`echo &quot;scale=4;23.3/3&quot; | bc
+</code></pre>
+<h2>脚本资源控制</h2>
+<p>ulimit -a  当前终端资源限制查看</p>
+<h3>fork炸弹</h3>
+<pre><code class="language-shell"># .(){.|.&amp;};.
+# func() { func | func&amp; } ; func
+</code></pre>
+<h3>捕获信息</h3>
+<pre><code class="language-shell">#!/bin/bash
+# 捕获15号信号
+# catch.sh
+trap &quot;echo sig 15&quot; 15
+# 当前进程号
+echo $$
+while :
+do
+    :
+done
+</code></pre>
+<p>iterm1</p>
+<pre><code class="language-shell"># ./catch.sh   // 假设进程号为 1024
+</code></pre>
+<p>item2</p>
+<pre><code class="language-shell"># kill -15 1024
+</code></pre>
+<p>此时iterm1的catch.sh就会捕获到15号信息</p>
+<h2>计划任务</h2>
+<h3>一次性计划任务</h3>
+<pre><code>at  18:31  
+
+echo   hello  &gt; /emp/hello.txt
+
+&lt;EOT&gt;
+</code></pre>
+<pre><code>atq  查看一次任务
+</code></pre>
+<h3>周期计划任务</h3>
+<p>crontab -e </p>
+<p>crontab -l</p>
+<p>分钟  小时  日期  月份  星期  执行的命令</p>
+<p>/var/log/cron   运行日志</p>
+<p>/etc/cron.d/0hourly    # 如果在一小时内执行过就不再执行</p>
+<pre><code class="language-shell"># Run the hourly jobs
+SHELL=/bin/bash
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=root
+01 * * * * root run-parts /etc/cron.hourly
+</code></pre>
+<p>/etc/anacrontab</p>
+<pre><code class="language-shell"># /etc/anacrontab: configuration file for anacron
+
+# See anacron(8) and anacrontab(5) for details.
+
+SHELL=/bin/sh
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+MAILTO=root
+# the maximal random delay added to the base delay of the jobs
+RANDOM_DELAY=45
+# the jobs will be started during the following hours only
+START_HOURS_RANGE=3-22
+
+#period in days   delay in minutes   job-identifier   command
+1       5       cron.daily              nice run-parts /etc/cron.daily
+7       25      cron.weekly             nice run-parts /etc/cron.weekly
+@monthly 45     cron.monthly            nice run-parts /etc/cron.monthly
+</code></pre>
+<p>/etc/cron.daily/logrotate     # 日志拆分</p>
+<h3>计划任务锁</h3>
+<p>flock  -xn  "/tmp/f.lock"  -c "/root/a.sh"</p>
+<pre><code class="language-shell"># flock -xn &quot;/tmp/f.lock&quot; -c &quot;/root/a.sh&quot;
+</code></pre>
+<p>此时，如果另外的进程使用flock去运行的时候shell就没有机会执行</p>
+<h2>特殊字符&amp;关键字</h2>
+<h2>引号</h2>
+<pre><code>'  完全引用，内容原样输出
+&quot;  不完全引用，会解析变量
+`  执行命令
+</code></pre>
+<h2>括号</h2>
+<pre><code>() (()) $() 
+   单独使用圆括号会产生一个子shell(xyz=123)
+   数组初始化IPS=(ip1  ip2 ip3)
+
+[] [[]]
+     单独使用是测试或获取数组元素 [ a -gt 2 ] 或者 ${a[0]}
+     两个方括号表示测试表达式 if [[ a &lt; 1 ]]
+
+&lt;&gt; 
+   重定向符号
+
+{} 
+     输出范围   for num in {1..9}
+     文件复制 cp /etc/passwd{,.bak}
+
++ - * / % 
+     算术运算
+
+&gt;&lt;= 
+     比较运算符
+
+&amp;&amp; || ！ 
+     逻辑运算符
+
+# 注释
+; 命令分隔
+  case 语句的分隔符要转义;;
+. 和source命令相同
+~ 家目录 
+, 分隔目录
+* 通配符
+？条件测试 或 通配符
+| 管道符
+&amp; 后台运行
+_ 空格
+</code></pre>
+<h2>环境变量</h2>
+<pre><code class="language-shell">$path
+$user
+$uid
+$?  // 是一次命令是否正确执行 0 成功  1 失败
+$$  // 当前进程PID
+$0  // 当前运行程序名
+</code></pre>
+<h3>Shell脚本的参数</h3>
+<pre><code class="language-shell">$1 $2 $3 $4 $5 $6 $7 $8 $9 // 分别代表第1~9个参数  
+${10} // 表示第10个参数
+// 给参数加默认值
+${1}a  // 如果第一个参数没传则默认为a,如果传了参数比如：-l那最终就是-la
+// 给参数加默认值，不追加到已传参数的后面
+${1-a} // 如果参数传了-l最终是-l,如果没传最终是a
+</code></pre>
+<h3>环境变量配置文件</h3>
+<p>/etc/profile    </p>
+<p>/etc/profile.d/</p>
+<p>/etc/bashrc</p>
+<p>~/.bash_profile</p>
+<p>~/.bashrc</p>
+<p>su  - root   # login shell 会加载全部环境变量配置文件，顺序如下：</p>
+<p>/etc/profile</p>
+<p>~/.bash_profile</p>
+<p>~/.bashrc</p>
+<p>/etc/bashrc</p>
+<p>su  root  // no login shell  加载的环境变量配置文件如下</p>
+<p>~/.bashrc</p>
+<p>/etc/bashrc</p>
+<h2>实例</h2>
+<h2>Nginx守护进程</h2>
+<pre><code class="language-shell">#/bin/bash 
+# 获取当前进程PID，如果脚本名包含了nginx关键字会被greg出来，这里获取PID以便过滤 
+this_pid=$$ 
+while true  
+do    
+    # 这里只需要命令执行成功与否，不需要输出    
+    ps -ef | grep nginx | grep -v grep | grep -v $this_pid &amp;&gt; /dev/null    
+    if [ $? -eq 0 ];then        
+        echo &quot;Nginx status is well&quot;        
+        sleep 2   
+else        
+    /usr/local/nginx/sbin/nginx       
+    echo &quot;Nginx is down,Start is...&quot;  
+done
+</code></pre>
+<p><strong>后台运行脚本：</strong></p>
+<pre><code class="language-shell">&gt; nohup sh demo_nginx.sh  &amp; # 可以通过tail 查看日志  &gt; tail -f nohup.log
+</code></pre>
+<h2>将文本数据导入MySQL</h2>
+<pre><code class="language-shell">#!/bin/bash
+
+user=&quot;dbuser&quot;
+password=&quot;123456&quot;
+host=&quot;127.0.0.1&quot;
+
+mysql_conn=&quot;mysql -u&quot;$user&quot; -p&quot;$password&quot; -h&quot;$host&quot;&quot;
+
+cat data.txt | while read id name birth sex
+do
+    if [ $id -gt 1014 ];then
+        $mysql_conn -e &quot;INSERT INTO school.student1 values('$id','$name','$birth','$sex')&quot;
+    fi
+done
+</code></pre>
+<p>文本格式如下：</p>
+<pre><code>1010    jerry   1991-12-13  male
+1011    mike    1991-12-13  female
+1012    tracy   1991-12-13  male
+1013    kobe    1991-12-13  male
+1014    allen   1991-12-13  female
+1015    curry   1991-12-13  male
+1016    tom 1991-12-13  female
+</code></pre>
+<h2>MySQL备份</h2>
+<pre><code class="language-shell">#!/bin/bash
+
+db_user=&quot;dbuser&quot;
+db_password=&quot;123456&quot;
+db_host=&quot;192.168.184.132&quot;
+
+ftp_user=&quot;ftp_user&quot;
+ftp_password=&quot;redhat&quot;
+ftp_host=&quot;192.168.184.3&quot;
+
+dst_dir=&quot;/data/backup&quot;
+time_date=&quot;`date +%Y%m%d%H%M%S`&quot;
+file_name=&quot;school_score_${time_date}.sql&quot;
+
+function auto_ftp
+{
+    ftp -niv &lt;&lt; EOF
+        open $ftp_host
+        user $ftp_user $ftp_password
+
+        cd $dst_dir
+        put $1
+        bye
+EOF
+}
+
+mysqldump -u&quot;$db_user&quot; -p&quot;$db_password&quot; -h&quot;$db_host&quot; school score &gt; ./$file_name &amp;&amp; auto_ftp ./$file_name
+</code></pre>
+<h2>获取指定应该状态信息</h2>
+<p>app_status.sh</p>
+<pre><code class="language-shell">#!/bin/bash
+#
+# Func: Get Porcess Status In process.cfg
+
+# Define Variables
+HOME_DIR=&quot;/root/&quot;
+CONFIG_FILE=&quot;process.cfg&quot;
+this_pid=$$
+
+
+function get_all_group
+{
+    G_LIST=`sed -n '/\[GROUP_LIST\]/,/\[.*\]/p' $HOME_DIR/$CONFIG_FILE | egrep -v &quot;(^$|\[.*\])&quot;`
+    echo &quot;$G_LIST&quot;
+}
+
+function get_all_process
+{
+    for g in `get_all_group`
+    do
+        P_LIST=`sed -n &quot;/\[$g\]/,/\[.*\]/p&quot; $HOME_DIR/$CONFIG_FILE | egrep -v &quot;(^$|\[.*\])&quot;`
+        echo &quot;$P_LIST&quot;
+    done
+}
+
+function get_process_pid_by_name
+{
+    if [ $# -ne 1 ];then
+        return 1
+    else
+        pids=`ps -ef | grep $1 | grep -v grep  | grep -v $0 | awk '{print $2}'`
+        echo $pids
+    fi
+}
+
+function get_process_info_by_pid
+{
+    if [ `ps -ef | awk -v pid=$1 '$2==pid{print }' | wc -l` -eq 1 ];then
+        pro_status=&quot;RUNNING&quot;
+    else
+        pro_status=&quot;STOPED&quot;
+    fi
+    pro_cpu=`ps aux | awk -v pid=$1 '$2==pid{print $3}'`
+    pro_mem=`ps aux | awk -v pid=$1 '$2==pid{print $4}'`
+    pro_start_time=`ps -p $1 -o lstart | grep -v STARTED`
+}
+
+function is_group_in_config
+{
+    for gn in `get_all_group`;do
+        if [ $gn == $1 ];then
+            return
+        fi
+    done
+    echo &quot;Group $1 is not in process.cfg&quot;
+    return 1
+}
+
+function is_process_in_config
+{
+    for pn in `get_all_process`;do
+        if [ $pn == $1 ];then
+            return
+        fi
+    done
+    echo &quot;Process $1 is not in process.cfg&quot;
+    return 1
+}
+
+function get_all_process_by_group
+{
+    is_group_in_config $1
+    if [ $? -eq 0 ];then
+        p_list=`sed -n &quot;/\[$1\]/,/\[.*\]/p&quot; $HOME_DIR/$CONFIG_FILE | egrep -v &quot;(^$|^#|\[.*\])&quot;`
+        echo $p_list
+    else
+         echo &quot;GroupName $1 is not in process.cfg&quot;
+    fi  
+}   
+
+function get_group_by_process_name
+{
+    for gn in `get_all_group`;do
+        for pn in `get_all_process_by_group $gn`;do
+            if [ $pn == $1 ];then
+                echo &quot;$gn&quot;
+            fi
+        done
+    done
+}
+
+function format_print
+{
+    ps -ef | grep $1 | grep -v grep | grep -v $this_pid &amp;&gt; /dev/null
+    if [ $? -eq 0 ];then
+        pids=`get_process_pid_by_name $1`
+        for pid in $pids;do
+            get_process_info_by_pid $pid
+            awk -v p_name=$1 \
+                -v g_name=$2 \
+                -v p_status=$pro_status \
+                -v p_pid=$pid   \
+                -v p_cpu=$pro_cpu \
+                -v p_mem=$pro_mem \
+                -v p_start_time=&quot;$pro_start_time&quot; \
+                'BEGIN{printf &quot;%-20s%-12s%-10s%-6s%-7s%-10s%-20s\n&quot;,p_name,g_name,p_status,p_pid,p_cpu,p_mem,p_start_time}'
+        done
+    else
+        awk -v p_name=$1 -v g_name=$2 'BEGIN{printf &quot;%-20s%-12s%-10s%-6s%-7s%-10s%-20s\n&quot;,p_name,g_name,&quot;STOPPED&quot;,&quot;NULL&quot;,&quot;NULL&quot;,&quot;NULL&quot;,&quot;NULL&quot;}'
+    fi
+}
+
+awk 'BEGIN{printf &quot;%-20s%-10s%-10s%-6s%-7s%-10s%-20s\n&quot;,&quot;ProcessName---------&quot;,&quot;GroupName---&quot;,&quot;Status----&quot;,&quot;PID---&quot;,&quot;CPU----&quot;,&quot;MEMORY----&quot;,&quot;StartTime---&quot;}'
+
+if [ $# -gt 0 ];then
+    if [ &quot;$1&quot; == &quot;-g&quot; ];then
+        shift
+        for gn in $@;do
+            is_group_in_config $gn || continue
+            for pn in `get_all_process_by_group $gn`;do
+                is_process_in_config $pn &amp;&amp; format_print $pn $gn
+            done
+        done 
+    else
+        for pn in $@;do
+            gn=`get_group_by_process_name $pn`
+            is_process_in_config $pn &amp;&amp; format_print $pn $gn
+        done
+    fi
+else
+    for pn in `get_all_process`;do
+        gn=`get_group_by_process_name $pn`
+                is_process_in_config $pn &amp;&amp; format_print $pn $gn
+    done
+fi 
+
+</code></pre>
+<p>process.cfg</p>
+<pre><code>[GROUP_LIST]
+WEB
+DB
+HADOOP
+YARN
+
+[WEB]
+nginx
+httpd
+
+[DB]
+mysql
+postgresql
+oracle
+
+[HADOOP]
+datanode
+namenode
+journalnode
+
+[YARN]
+resourcemanager
+nodemanager
+
+[nginx]
+description=&quot;Web Server 1&quot;
+program_name=tail
+parameter=-f /root/lesson/9.1/tmp/web-nginx.conf
+
+
+
+[httpd]
+description=&quot;Web Server 2&quot;
+program_name=tail
+parameter=-f /root/lesson/9.1/tmp/web-httpd.conf
+
+
+
+[mysql]
+description=&quot;High Performance DataBase&quot;
+program_name=tail
+parameter=-f /root/lesson/9.1/tmp/mysql.conf 
+
+
+
+[postgresql]
+description=&quot;PG Server&quot;
+program_name=tail
+parameter=-f /root/lesson/9.1/tmp/postgresql.conf
+
+
+
+[oracle]
+description=&quot;The Best DB Server In The World&quot;
+program_name=tail
+parameter=-f /root/lesson/9.1/tmp/oracle.conf
+
+
+
+[datanode]
+description=&quot;NODE: Storage Data For HDFS&quot;
+program_name=tail
+parameter=-f /root/lesson/9.1/tmp/hdfs-datanode.xml
+
+
+
+[namenode]
+description=&quot;NODE: Storage MetaData For HDFS&quot;
+program_name=tail
+parameter=-f /root/lesson/9.1/tmp/hdfs-namenode.xml
+
+
+
+[journalnode]
+description=&quot;Data synchronization For NameNode&quot;
+program_name=tail
+parameter=-f /root/lesson/9.1/tmp/hdfs-journalnode.xml
+
+
+
+[resourcemanager]
+description=&quot;Resource allocation, task scheduling&quot;
+program_name=tail
+parameter=-f /root/lesson/9.1/tmp/yarn-resourcemanager.xml
+
+
+[nodemanager]
+description=&quot;Compute nodes to perform tasks assigned by RM&quot;
+program_name=tail
+parameter=-f /root/lesson/9.1/tmp/yarn-nodemanager.xml
+</code></pre>
+<h2>常用命令集合</h2>
+<pre><code class="language-shell">wc -l  // 统计接下来输入的行数
+wc -l &lt; test.txt   // 统计test.txt文件的行数
+
+清除一个变量
+unset var1
+
+du -h  // 查看当前目录占用空间
+
+$PS1  // 修改终端样式
+
+# 以“:”分隔并取第一列
+&gt; cat /etc/passwd | cut -d &quot;:&quot; -f 1 
+</code></pre>

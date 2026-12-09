@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://benggee.github.io/schemas/article-v1.json",
+  "title": "BENGGEE article front matter v1",
+  "description": "位于 content/posts/<slug>.html 顶部 --- 之间的 JSON 元数据。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "slug", "type", "date", "summary", "tags"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "type": {
+      "enum": ["note", "series"]
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 260
+    },
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 24
+      }
+    },
+    "visibility": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "default": "public"
+    },
+    "listed": {
+      "type": "boolean",
+      "default": true
+    },
+    "series": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "chapter": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "section": {
+      "type": "string",
+      "maxLength": 40
+    },
+    "downloads": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "label"],
+        "properties": {
+          "file": {
+            "type": "string",
+            "pattern": "^files/[a-z0-9]+(?:-[a-z0-9]+)*/.+"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": { "type": { "const": "series" } },
+        "required": ["type"]
+      },
+      "then": {
+        "required": ["series", "chapter"]
+      }
+    },
+    {
+      "if": {
+        "properties": { "type": { "const": "note" } },
+        "required": ["type"]
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            { "required": ["series"] },
+            { "required": ["chapter"] },
+            { "required": ["section"] }
+          ]
+        }
+      }
+    }
+  ]
+}

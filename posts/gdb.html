@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>GDB 调试指南 · 程序员班吉</title>
+  <meta name="description" content="GDB 调试原理、基础命令与进阶用法。" />
+  <link rel="canonical" href="https://benggee.github.io/posts/gdb.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="GDB 调试指南" />
+  <meta property="og:description" content="GDB 调试原理、基础命令与进阶用法。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/posts/gdb.html" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  <meta property="article:published_time" content="2022-08-13" />
+    <meta property="article:modified_time" content="2022-08-13" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="GDB 调试指南" />
+  <meta name="twitter:description" content="GDB 调试原理、基础命令与进阶用法。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"GDB 调试指南","description":"GDB 调试原理、基础命令与进阶用法。","datePublished":"2022-08-13","dateModified":"2022-08-13","author":{"@type":"Person","name":"班吉"},"publisher":{"@type":"Organization","name":"程序员班吉"},"inLanguage":"zh-CN","articleSection":["工具","GDB"],"mainEntityOfPage":"https://benggee.github.io/posts/gdb.html"}</script>
+</head>
+<body class="page-post page-chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/" class="is-active" aria-current="page">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+    <details class="mobile-toc">
+    <summary>
+      <span>系列目录 · 第 8 / 9 章</span>
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="mobile-toc__body">
+      <div class="mobile-series">
+        <a class="mobile-series__title" href="/series/workbench/">程序员工作台</a>
+        <ol class="rail-chapters">
+          <li class="rail-chapters__group"><span>Vim</span></li><li class=""><a href="/posts/vim.html"><span class="rail-chapters__num">01</span><span class="rail-chapters__title">Vim 完全指南</span></a></li><li class=""><a href="/posts/vim-config.html"><span class="rail-chapters__num">02</span><span class="rail-chapters__title">Vim 配置</span></a></li><li class=""><a href="/posts/vim-commands.html"><span class="rail-chapters__num">03</span><span class="rail-chapters__title">Vim 命令</span></a></li><li class="rail-chapters__group"><span>Git</span></li><li class=""><a href="/posts/git.html"><span class="rail-chapters__num">04</span><span class="rail-chapters__title">Git</span></a></li><li class=""><a href="/posts/git-config.html"><span class="rail-chapters__num">05</span><span class="rail-chapters__title">Git 配置</span></a></li><li class="rail-chapters__group"><span>Mac</span></li><li class=""><a href="/posts/mac.html"><span class="rail-chapters__num">06</span><span class="rail-chapters__title">Mac</span></a></li><li class=""><a href="/posts/mac-tools.html"><span class="rail-chapters__num">07</span><span class="rail-chapters__title">Mac 常用开发工具</span></a></li><li class="rail-chapters__group"><span>GDB</span></li><li class="is-current"><a href="/posts/gdb.html" aria-current="page"><span class="rail-chapters__num">08</span><span class="rail-chapters__title">GDB 调试指南</span></a></li><li class="rail-chapters__group"><span>编码</span></li><li class=""><a href="/posts/encoding.html"><span class="rail-chapters__num">09</span><span class="rail-chapters__title">字符编码与 ASCII</span></a></li>
+        </ol>
+        
+      </div>
+      <nav class="toc toc--mobile" aria-label="本页目录">
+  <p class="rail-label">本页目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>1. 调试器的原理</a></li><li class="toc__item toc__item--h2"><a href="#section-2" data-toc-link>2. GDB基础命令</a></li><li class="toc__item toc__item--h3"><a href="#section-3" data-toc-link>2.1. 打印变量值</a></li><li class="toc__item toc__item--h3"><a href="#section-4" data-toc-link>2.2. 查看内存</a></li><li class="toc__item toc__item--h3"><a href="#section-5" data-toc-link>2.3. 自动换行</a></li><li class="toc__item toc__item--h3"><a href="#section-6" data-toc-link>2.4. 打印所有线程堆栈</a></li><li class="toc__item toc__item--h3"><a href="#section-7" data-toc-link>2.5. 查看某个地址详细信息</a></li><li class="toc__item toc__item--h3"><a href="#section-8" data-toc-link>2.6. 查看结构体定义</a></li><li class="toc__item toc__item--h3"><a href="#section-9" data-toc-link>2.7. 美化格式</a></li><li class="toc__item toc__item--h3"><a href="#section-10" data-toc-link>2.8. 打印数组</a></li><li class="toc__item toc__item--h3"><a href="#section-11" data-toc-link>2.9. 显示信息</a></li><li class="toc__item toc__item--h3"><a href="#section-12" data-toc-link>2.10. 指定动态库位置</a></li><li class="toc__item toc__item--h3"><a href="#section-13" data-toc-link>2.11. 打印当前进程map信息</a></li><li class="toc__item toc__item--h2"><a href="#section-14" data-toc-link>3. GDB进阶</a></li><li class="toc__item toc__item--h3"><a href="#section-15" data-toc-link>3.1. 多纯程调试</a></li><li class="toc__item toc__item--h3"><a href="#section-16" data-toc-link>3.2. 反汇编</a></li>
+  </ol>
+</nav>
+    </div>
+  </details>
+    <div class="article-layout has-rail">
+      <article class="article">
+        <header class="article-head">
+          <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/series/workbench/">程序员工作台</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">GDB 调试指南</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span>第 8 章 · 程序员工作台</p>
+          <h1>GDB 调试指南</h1>
+          <p class="article-summary">GDB 调试原理、基础命令与进阶用法。</p>
+          <div class="article-meta">
+            <span class="meta-item"><time datetime="2022-08-13">2022 年 8 月 13 日</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><span>3 分钟阅读</span></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><a href="/series/workbench/">程序员工作台 · 第 8 章</a></span>
+          </div>
+        </header>
+        <div class="prose">
+          <h2 id="section-1">1. 调试器的原理</h2>
+<ol>
+<li>编译程序的时候带上调试信息</li>
+</ol>
+<pre><code>// 对于gcc来讲
+gcc -g
+</code></pre>
+<ol start="2">
+<li>
+<p>调试信息包含：指令地址、对应源代码及行号</p>
+</li>
+<li>
+<p>指令完成后，回调调试器来获取CPU寄存器的信息</p>
+</li>
+</ol>
+<p>使用方式</p>
+<pre><code>&gt; gdb testsoft
+</code></pre>
+<h2 id="section-2">2. GDB基础命令</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Simplify</th>
+<th>Action</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>run</td>
+<td>r</td>
+<td>支行程序</td>
+<td>调试开始，注意在run之前要先设置断点</td>
+</tr>
+<tr>
+<td>break</td>
+<td>b</td>
+<td>设置断点</td>
+<td>b 函数名</td>
+</tr>
+<tr>
+<td>info</td>
+<td>i</td>
+<td>查看信息</td>
+<td>查看断点i b，等后面详细内容</td>
+</tr>
+<tr>
+<td>delete</td>
+<td>d</td>
+<td>删除断点</td>
+<td>d 断点编号</td>
+</tr>
+<tr>
+<td>disable</td>
+<td>disable</td>
+<td>禁用断点</td>
+<td>disable 断点编号</td>
+</tr>
+<tr>
+<td>backtrace</td>
+<td>bt,where</td>
+<td>查看栈帧</td>
+<td>bt N显示开头N个栈帧, bt -N最后N个栈帧</td>
+</tr>
+<tr>
+<td>print</td>
+<td>p</td>
+<td>打印信息</td>
+<td>p argc打印变量</td>
+</tr>
+<tr>
+<td>x</td>
+<td>x</td>
+<td>显示内存</td>
+<td>x 0xffffffff</td>
+</tr>
+<tr>
+<td>set</td>
+<td>set</td>
+<td>设置变量的值</td>
+<td>set variable &lt;变量&gt;=&lt;表达式&gt;;比如 set var test=3</td>
+</tr>
+<tr>
+<td>next</td>
+<td>n</td>
+<td>单步执行</td>
+<td>执行到下一步</td>
+</tr>
+<tr>
+<td>step</td>
+<td>s</td>
+<td>单步执行/进入函数</td>
+<td>如果下一行是函数，则进入到函数内</td>
+</tr>
+<tr>
+<td>continue</td>
+<td>c</td>
+<td>执行到最后</td>
+<td>c 可以设置执行次数，默认表示1次</td>
+</tr>
+<tr>
+<td>finish</td>
+<td>finish</td>
+<td></td>
+<td>从当前函数跳出，会执行完当前函数所有逻辑</td>
+</tr>
+<tr>
+<td>until</td>
+<td>until</td>
+<td></td>
+<td>执行完代码块</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-3">2.1. 打印变量值</h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>x</td>
+<td>p/x var 显示16进制</td>
+</tr>
+<tr>
+<td>d</td>
+<td>p/d var 显示10进制</td>
+</tr>
+<tr>
+<td>u</td>
+<td>p/u var 显示无符号10进制</td>
+</tr>
+<tr>
+<td>o</td>
+<td>p/o var 显示8进制</td>
+</tr>
+<tr>
+<td>t</td>
+<td>p/t var 显示2进制</td>
+</tr>
+<tr>
+<td>a</td>
+<td>p/a var 显示地址</td>
+</tr>
+<tr>
+<td>c</td>
+<td>p/c var 显示字符</td>
+</tr>
+<tr>
+<td>f</td>
+<td>p/f var 符点数</td>
+</tr>
+<tr>
+<td>s</td>
+<td>p/s var 显示字符串</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-4">2.2. 查看内存</h3>
+<pre><code>(gdb) x &amp;a 
+0xfffffffffdddd: 0x000000001
+
+(gdb) x 0xfffffffffdddd
+0xfffffffffdddd: 0x000000001
+</code></pre>
+<h3 id="section-5">2.3. 自动换行</h3>
+<pre><code>(gdb) set hight 0
+</code></pre>
+<h3 id="section-6">2.4. 打印所有线程堆栈</h3>
+<pre><code>(gdb) thread apply all bt
+</code></pre>
+<h3 id="section-7">2.5. 查看某个地址详细信息</h3>
+<p>这个似乎只针对函数有效</p>
+<pre><code>(gdb) info line 0xfffffffddddd
+</code></pre>
+<h3 id="section-8">2.6. 查看结构体定义</h3>
+<pre><code>(gdb) ptype pTimeVal
+</code></pre>
+<h3 id="section-9">2.7. 美化格式</h3>
+<pre><code>(gdb) set print pretty on
+</code></pre>
+<h3 id="section-10">2.8. 打印数组</h3>
+<pre><code>(gdb) p *pStTmp-&gt;pst@4
+</code></pre>
+<h3 id="section-11">2.9. 显示信息</h3>
+<pre><code>// display
+(gdb) display var  // 显示变量信息
+
+// info
+// info args 查看当前函数参数
+// info line 查看源代码在内存中地址，可以跟行号、函数名
+// info locals 显示当前函数的局部变量
+// info symbol 显示全局变量信息
+// info function 显示所有函数名
+// info thread 查看线程信息
+// info registers 列举寄存器的值
+</code></pre>
+<h3 id="section-12">2.10. 指定动态库位置</h3>
+<pre><code>(gdb) set solib-search-pathc ./libso/
+(gdb) set solib-absolute-prefix ./libso/
+</code></pre>
+<h3 id="section-13">2.11. 打印当前进程map信息</h3>
+<pre><code>(gdb) i proc map
+</code></pre>
+<h2 id="section-14">3. GDB进阶</h2>
+<h3 id="section-15">3.1. 多纯程调试</h3>
+<pre><code>(gdb) set scheduler-locking on
+(gdb) set scheduler-locking off
+
+// 锁定某个线程
+(gdb) b getTimeOfDay thread 23  // 23表示线程号
+</code></pre>
+<h3 id="section-16">3.2. 反汇编</h3>
+<pre><code>(gdb) disassemble /m
+</code></pre>
+<p>汇编单步调试</p>
+<pre><code>(gdb) nexti
+(gdb) stepi
+</code></pre>
+<p>汇编指令偏移</p>
+<pre><code>(gdb) b * main + 4
+</code></pre>
+        </div>
+        
+        <nav class="chapter-pager" aria-label="系列章节导航">
+    <a class="pager-card pager-card--prev" href="/posts/mac-tools.html"><span class="pager-card__label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg> 上一章</span><strong>Mac 常用开发工具</strong></a>
+    <a class="pager-card pager-card--next" href="/posts/encoding.html"><span class="pager-card__label">下一章 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span><strong>字符编码与 ASCII</strong></a>
+  </nav>
+        <footer class="article-foot">
+          <div class="end-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="article-foot__row">
+            <div class="article-tags"><a class="tag tag--article" href="/tags/tools/">#工具</a><a class="tag tag--article" href="/tags/gdb/">#GDB</a></div>
+            <a class="text-link article-return" href="/series/workbench/">返回系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <p class="article-colophon">写于 2022.08.13。文中内容仅代表个人当时的理解。</p>
+        </footer>
+      </article>
+      <aside class="article-rail" aria-label="系列目录与本页目录">
+        <div class="rail-series">
+    <p class="rail-label">系列</p>
+    <h2 class="rail-series__title"><a href="/series/workbench/">程序员工作台</a></h2>
+    <div class="rail-series__progress">
+      <span>第 8 / 9 章</span>
+      <span>89%</span>
+    </div>
+    <div class="rail-bar" aria-hidden="true"><span style="width:89%"></span></div>
+    <ol class="rail-chapters">
+      <li class="rail-chapters__group"><span>Vim</span></li><li class="">
+          <a href="/posts/vim.html">
+            <span class="rail-chapters__num">01</span>
+            <span class="rail-chapters__title">Vim 完全指南</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/vim-config.html">
+            <span class="rail-chapters__num">02</span>
+            <span class="rail-chapters__title">Vim 配置</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/vim-commands.html">
+            <span class="rail-chapters__num">03</span>
+            <span class="rail-chapters__title">Vim 命令</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Git</span></li><li class="">
+          <a href="/posts/git.html">
+            <span class="rail-chapters__num">04</span>
+            <span class="rail-chapters__title">Git</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/git-config.html">
+            <span class="rail-chapters__num">05</span>
+            <span class="rail-chapters__title">Git 配置</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>Mac</span></li><li class="">
+          <a href="/posts/mac.html">
+            <span class="rail-chapters__num">06</span>
+            <span class="rail-chapters__title">Mac</span>
+            
+          </a>
+        </li><li class="">
+          <a href="/posts/mac-tools.html">
+            <span class="rail-chapters__num">07</span>
+            <span class="rail-chapters__title">Mac 常用开发工具</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>GDB</span></li><li class="is-current">
+          <a href="/posts/gdb.html" aria-current="page">
+            <span class="rail-chapters__num">08</span>
+            <span class="rail-chapters__title">GDB 调试指南</span>
+            
+          </a>
+        </li><li class="rail-chapters__group"><span>编码</span></li><li class="">
+          <a href="/posts/encoding.html">
+            <span class="rail-chapters__num">09</span>
+            <span class="rail-chapters__title">字符编码与 ASCII</span>
+            
+          </a>
+        </li>
+    </ol>
+    
+    <nav class="toc toc--rail" aria-label="本文目录">
+  <p class="rail-label">本文目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#section-1" data-toc-link>1. 调试器的原理</a></li><li class="toc__item toc__item--h2"><a href="#section-2" data-toc-link>2. GDB基础命令</a></li><li class="toc__item toc__item--h3"><a href="#section-3" data-toc-link>2.1. 打印变量值</a></li><li class="toc__item toc__item--h3"><a href="#section-4" data-toc-link>2.2. 查看内存</a></li><li class="toc__item toc__item--h3"><a href="#section-5" data-toc-link>2.3. 自动换行</a></li><li class="toc__item toc__item--h3"><a href="#section-6" data-toc-link>2.4. 打印所有线程堆栈</a></li><li class="toc__item toc__item--h3"><a href="#section-7" data-toc-link>2.5. 查看某个地址详细信息</a></li><li class="toc__item toc__item--h3"><a href="#section-8" data-toc-link>2.6. 查看结构体定义</a></li><li class="toc__item toc__item--h3"><a href="#section-9" data-toc-link>2.7. 美化格式</a></li><li class="toc__item toc__item--h3"><a href="#section-10" data-toc-link>2.8. 打印数组</a></li><li class="toc__item toc__item--h3"><a href="#section-11" data-toc-link>2.9. 显示信息</a></li><li class="toc__item toc__item--h3"><a href="#section-12" data-toc-link>2.10. 指定动态库位置</a></li><li class="toc__item toc__item--h3"><a href="#section-13" data-toc-link>2.11. 打印当前进程map信息</a></li><li class="toc__item toc__item--h2"><a href="#section-14" data-toc-link>3. GDB进阶</a></li><li class="toc__item toc__item--h3"><a href="#section-15" data-toc-link>3.1. 多纯程调试</a></li><li class="toc__item toc__item--h3"><a href="#section-16" data-toc-link>3.2. 反汇编</a></li>
+  </ol>
+</nav>
+  </div>
+      </aside>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>
