@@ -276,6 +276,7 @@ export function layout(ctx, {
   <link rel="icon" href="${ctx.url('assets/favicon.svg')}" type="image/svg+xml" />
   <link rel="alternate" type="application/rss+xml" title="${escapeAttr(config.title)} RSS" href="${ctx.url('feed.xml')}" />
   <script src="${ctx.url('assets/js/theme-init.js')}"></script>
+  <script src="${ctx.url('assets/js/legacy-redirect.js')}"></script>
   <link rel="stylesheet" href="${ctx.url('assets/css/main.css')}" />
   ${ld}
 </head>
