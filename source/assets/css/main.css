@@ -2689,6 +2689,31 @@ main {
   margin-left: auto;
 }
 
+.footer-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding: 0 0 40px;
+  color: var(--faint);
+  font-family: var(--mono);
+  font-size: 8px;
+  line-height: 1.7;
+  letter-spacing: 0.03em;
+}
+
+.footer-legal a {
+  transition: color 0.2s var(--ease);
+}
+
+.footer-legal a:hover {
+  color: var(--accent);
+}
+
+.legal-sep {
+  color: var(--line-strong);
+}
+
 /* ------------------------------------------------------------------- search */
 
 .search-dialog {

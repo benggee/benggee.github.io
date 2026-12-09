@@ -95,6 +95,14 @@ export function siteFooter(ctx) {
   const github = ctx.config.github
     ? `<a href="${escapeAttr(ctx.config.github)}" target="_blank" rel="noopener noreferrer">${icon('github')}<span>GitHub</span></a>`
     : '';
+  const legal = [
+    ctx.config.icp
+      ? `<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">${escapeHtml(ctx.config.icp)}</a>`
+      : '',
+    ctx.config.police
+      ? `<a href="${escapeAttr(ctx.config.policeUrl || 'http://www.beian.gov.cn/')}" target="_blank" rel="noopener noreferrer">${escapeHtml(ctx.config.police)}</a>`
+      : '',
+  ].filter(Boolean).join('<span class="legal-sep" aria-hidden="true">·</span>');
   return `<footer class="site-footer">
   <div class="shell">
     <div class="footer-grid">
@@ -119,6 +127,7 @@ export function siteFooter(ctx) {
       <span>${escapeHtml(ctx.config.footerNote || '')}</span>
       <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
     </div>
+    ${legal ? `<div class="footer-legal">${legal}</div>` : ''}
   </div>
 </footer>`;
 }
