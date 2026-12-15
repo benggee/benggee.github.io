@@ -3,11 +3,19 @@
   <channel>
     <title>程序员班吉</title>
     <link>https://benggee.github.io</link>
-    <description>程序员班吉的个人知识库：数据结构、网络、Linux、编程语言、中间件与云原生，以及日常开发工具。</description>
+    <description>程序员班吉的个人知识库：数据结构、网络、Linux、编程语言、中间件、云原生与操作系统内核，以及日常开发工具。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Mon, 02 Mar 2026 16:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 16:00:00 GMT</lastBuildDate>
     <generator>BENGGEE static blog</generator>
   <atom:link href="https://benggee.github.io/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>x86-64 地基：从 8086 到长模式</title>
+      <link>https://benggee.github.io/posts/x86-8086-basics.html</link>
+      <guid isPermaLink="true">https://benggee.github.io/posts/x86-8086-basics.html</guid>
+      <pubDate>Mon, 14 Dec 2026 16:00:00 GMT</pubDate>
+      <description>写 64 位 x86 内核之前，先厘清从 8086 继承下来的地基：位宽、寄存器、小端内存、分段与分页的交接，以及 Intel 与 AT&amp;T 汇编语法。</description>
+      <category>x86</category><category>x86-64</category><category>操作系统</category><category>内核</category><category>汇编</category>
+    </item>
     <item>
       <title>编译原理</title>
       <link>https://benggee.github.io/posts/compilers.html</link>
@@ -159,14 +167,6 @@
       <pubDate>Tue, 16 Aug 2022 16:00:00 GMT</pubDate>
       <description>Redis 安装与集群部署。</description>
       <category>中间件</category><category>Redis</category>
-    </item>
-    <item>
-      <title>字符编码与 ASCII</title>
-      <link>https://benggee.github.io/posts/encoding.html</link>
-      <guid isPermaLink="true">https://benggee.github.io/posts/encoding.html</guid>
-      <pubDate>Sat, 13 Aug 2022 16:00:00 GMT</pubDate>
-      <description>ASCII 编码表、控制字符与常见乱码排查。</description>
-      <category>工具</category><category>编码</category>
     </item>
   </channel>
 </rss>

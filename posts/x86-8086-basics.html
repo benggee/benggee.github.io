@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN" data-base="/">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="generator" content="BENGGEE static blog" />
+  <meta name="author" content="班吉" />
+  
+  <title>x86-64 地基：从 8086 到长模式 · 程序员班吉</title>
+  <meta name="description" content="写 64 位 x86 内核之前，先厘清从 8086 继承下来的地基：位宽、寄存器、小端内存、分段与分页的交接，以及 Intel 与 AT&amp;T 汇编语法。" />
+  <link rel="canonical" href="https://benggee.github.io/posts/x86-8086-basics.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="程序员班吉" />
+  <meta property="og:title" content="x86-64 地基：从 8086 到长模式" />
+  <meta property="og:description" content="写 64 位 x86 内核之前，先厘清从 8086 继承下来的地基：位宽、寄存器、小端内存、分段与分页的交接，以及 Intel 与 AT&amp;T 汇编语法。" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:url" content="https://benggee.github.io/posts/x86-8086-basics.html" />
+  <meta property="og:image" content="https://benggee.github.io/assets/og-default.svg" />
+  <meta property="article:published_time" content="2026-12-15" />
+    <meta property="article:modified_time" content="2026-12-15" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="x86-64 地基：从 8086 到长模式" />
+  <meta name="twitter:description" content="写 64 位 x86 内核之前，先厘清从 8086 继承下来的地基：位宽、寄存器、小端内存、分段与分页的交接，以及 Intel 与 AT&amp;T 汇编语法。" />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="alternate" type="application/rss+xml" title="程序员班吉 RSS" href="/feed.xml" />
+  <script src="/assets/js/theme-init.js"></script>
+  <script src="/assets/js/legacy-redirect.js"></script>
+  <link rel="stylesheet" href="/assets/css/main.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"x86-64 地基：从 8086 到长模式","description":"写 64 位 x86 内核之前，先厘清从 8086 继承下来的地基：位宽、寄存器、小端内存、分段与分页的交接，以及 Intel 与 AT\u0026T 汇编语法。","datePublished":"2026-12-15","dateModified":"2026-12-15","author":{"@type":"Person","name":"班吉"},"publisher":{"@type":"Organization","name":"程序员班吉"},"inLanguage":"zh-CN","articleSection":["x86","x86-64","操作系统","内核","汇编"],"mainEntityOfPage":"https://benggee.github.io/posts/x86-8086-basics.html"}</script>
+</head>
+<body class="page-post page-chapter">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span data-reading-progress></span></div>
+  <header class="site-header" id="top">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label="程序员班吉 首页">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-copy">
+        <strong>程序员班吉</strong>
+        <small>BENGGEE</small>
+      </span>
+    </a>
+    <div class="header-right">
+      <nav class="site-nav" id="site-nav" aria-label="主导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/" class="is-active" aria-current="page">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav>
+      <div class="header-actions">
+        <button class="header-button search-open" type="button" data-search-open aria-label="搜索文章">
+          <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg><span class="search-open-label">搜索</span><kbd class="key-hint">/</kbd>
+        </button>
+        <button class="header-button icon-only theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式" title="切换深色模式">
+          <span class="theme-icon theme-icon-light"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 15.2A8.2 8.2 0 0 1 8.8 4a8.2 8.2 0 1 0 11.2 11.2Z"></path></svg></span>
+          <span class="theme-icon theme-icon-dark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2.2M12 19.8V22M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2 12h2.2M19.8 12H22M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path></svg></span>
+        </button>
+        <button class="header-button icon-only nav-toggle" type="button" data-nav-toggle aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">
+          <span class="nav-icon nav-icon-open"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span>
+          <span class="nav-icon nav-icon-close"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header><noscript><nav class="noscript-nav" aria-label="站点导航"><a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a></nav></noscript>
+  <main id="main" tabindex="-1">
+    <div class="shell">
+    <details class="mobile-toc">
+    <summary>
+      <span>系列目录 · 第 1 / 1 章</span>
+      <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg>
+    </summary>
+    <div class="mobile-toc__body">
+      <div class="mobile-series">
+        <a class="mobile-series__title" href="/series/x86-64-kernel/">从零手写64位X86操作系统内核</a>
+        <ol class="rail-chapters">
+          <li class="rail-chapters__group"><span>架构基础</span></li><li class="is-current"><a href="/posts/x86-8086-basics.html" aria-current="page"><span class="rail-chapters__num">01</span><span class="rail-chapters__title">x86-64 地基：从 8086 到长模式</span></a></li>
+        </ol>
+        
+      </div>
+      <nav class="toc toc--mobile" aria-label="本页目录">
+  <p class="rail-label">本页目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#from-8086-to-x86-64" data-toc-link>从 8086 到 x86-64</a></li><li class="toc__item toc__item--h2"><a href="#data-widths" data-toc-link>位、字节、字与四字</a></li><li class="toc__item toc__item--h2"><a href="#registers" data-toc-link>寄存器：从 AX 到 RAX</a></li><li class="toc__item toc__item--h2"><a href="#memory-and-endian" data-toc-link>内存：字节编址与小端</a></li><li class="toc__item toc__item--h2"><a href="#assembly" data-toc-link>汇编：Intel 与 AT&amp;T</a></li><li class="toc__item toc__item--h2"><a href="#recap" data-toc-link>带走这张地图</a></li>
+  </ol>
+</nav>
+    </div>
+  </details>
+    <div class="article-layout has-rail">
+      <article class="article">
+        <header class="article-head">
+          <nav class="breadcrumbs" aria-label="面包屑"><a href="/">首页</a><span class="crumb-sep" aria-hidden="true">/</span><a href="/series/x86-64-kernel/">从零手写64位X86操作系统内核</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">x86-64 地基：从 8086 到长模式</span></nav>
+          <p class="eyebrow"><span class="eyebrow-line"></span>第 1 章 · 从零手写64位X86操作系统内核</p>
+          <h1>x86-64 地基：从 8086 到长模式</h1>
+          <p class="article-summary">写 64 位 x86 内核之前，先厘清从 8086 继承下来的地基：位宽、寄存器、小端内存、分段与分页的交接，以及 Intel 与 AT&amp;T 汇编语法。</p>
+          <div class="article-meta">
+            <span class="meta-item"><time datetime="2026-12-15">2026 年 12 月 15 日</time></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><span>10 分钟阅读</span></span><span class="meta-sep" aria-hidden="true">·</span><span class="meta-item"><a href="/series/x86-64-kernel/">从零手写64位X86操作系统内核 · 第 1 章</a></span>
+          </div>
+        </header>
+        <div class="prose">
+          <p class="lead">写一个 64 位 x86 内核，绕不开 x86 的历史。8086 是这条架构线的起点，也是“向后兼容”四个字的源头。这一章不教 8086 复古编程，而是从它身上拎出会一路沿用到长模式的地基：位宽、寄存器、小端内存，以及分段为什么最终让位给分页。</p>
+
+<p>先把结论放在前面：今天的 x86-64 内核运行在<strong>长模式（long mode）</strong>，通用寄存器和指令指针都是 64 位，内存由分页管理。8086 的 16 位寄存器、20 位物理地址和段式寻址，主要留在开机早期的<strong>实模式（real mode）</strong>里。但寄存器命名、字节序、指令格式和汇编方言，都从 8086 继承了下来。</p>
+
+<h2 id="from-8086-to-x86-64">从 8086 到 x86-64</h2>
+
+<p>1978 年推出的 Intel 8086 有 8 个 16 位通用寄存器。它用四个段寄存器 CS、DS、SS、ES 和 16 位偏移拼出 20 位物理地址：先把段值左移 4 位，再加偏移，最多寻址 1 MB。因为段内偏移只有 16 位，一个段最多覆盖 64 KB。</p>
+
+<p>这条线的每一步都是向后兼容的扩展。80286 把物理地址扩展到 24 位，并引入保护模式；80386 把通用寄存器扩展到 32 位，并带来分页；之后 AMD 设计出 64 位扩展（AMD64），Intel 以 Intel 64 实现它，两者通常合称 x86-64。长模式新增了 64 位通用寄存器、RIP 和 R8–R15，同时保留兼容模式来运行 32 位代码。</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">阶段</th><th scope="col">通用寄存器</th><th scope="col">地址宽度</th><th scope="col">关键变化</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>8086</td><td>16 位</td><td>20 位物理地址</td><td>段式寻址，最大 1 MB</td></tr>
+      <tr><td>80286</td><td>16 位</td><td>24 位物理地址</td><td>保护模式、描述符与特权级</td></tr>
+      <tr><td>80386</td><td>32 位</td><td>32 位</td><td>分页，保护模式成熟</td></tr>
+      <tr><td>x86-64</td><td>64 位</td><td>48 / 57 位规范虚拟地址</td><td>长模式、分页与 64 位指令</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout callout--tip">
+  <strong>为什么还要看 8086</strong>
+  <p>不是为了在现代内核里手写段寄存器，而是为了读懂继承关系：AX 为什么又叫 RAX 的低 16 位，Intel 语法的目的操作数为什么在前，内存里的字为什么按小端排列。把 8086 当地基，不把它当今天的施工图。</p>
+</div>
+
+<h2 id="data-widths">位、字节、字与四字</h2>
+
+<p>“x86-64 是 64 位处理器”说的是通用寄存器和 ALU 的基本宽度，不是内存里每个格子有 64 位，也不是地址只有 64 位。先把尺子摆正：1 bit 是二进制位，8 bit 是字节（byte）；x86 中一个 <code>word</code> 是 16 位，<code>dword</code> 是 32 位，<code>qword</code> 是 64 位。</p>
+
+<figure>
+  <img src="/files/x86-8086-basics/bit-widths.svg" alt="字节、16 位字和 32 位双字的位宽关系示意图" loading="lazy" decoding="async">
+  <figcaption>字节、字与双字的位宽关系。x86 的 word 固定为 16 位；64 位宽的数据叫 qword，占 8 个字节。</figcaption>
+</figure>
+
+<p>注意 x86 术语里的 word 固定指 16 位，即使在 64 位模式下也不会变成 64 位。64 位宽的数据叫 qword（四字）。</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">单位</th><th scope="col">位数</th><th scope="col">字节数</th><th scope="col">在 x86 中的含义</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>位 <code>bit</code></td><td>1</td><td>—</td><td>一个二进制位，只能是 0 或 1。</td></tr>
+      <tr><td>字节 <code>byte</code></td><td>8</td><td>1</td><td>最小寻址单位；一个内存地址对应一个字节。</td></tr>
+      <tr><td>字 <code>word</code></td><td>16</td><td>2</td><td>8086 通用寄存器的宽度；在 x86 汇编里始终表示 16 位。</td></tr>
+      <tr><td>双字 <code>dword</code></td><td>32</td><td>4</td><td>80386 及以后通用寄存器的宽度；也常用于指针和偏移。</td></tr>
+      <tr><td>四字 <code>qword</code></td><td>64</td><td>8</td><td>64 位通用寄存器的宽度；x86-64 中的基本 64 位数据。</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout callout--warn">
+  <strong>不要把三种“宽度”混在一起</strong>
+  <p>寄存器宽度、地址宽度、总线宽度是三个概念。8086 一次最多运算 16 位，物理地址却有 20 位；x86-64 的通用寄存器是 64 位，虚拟地址通常只有 48 或 57 个有效位，物理地址宽度又由具体 CPU 决定。内核代码里看到 <code>uint64_t</code>、<code>size_t</code>、<code>uintptr_t</code> 时，先想清楚它在描述哪一层。</p>
+</div>
+
+<h2 id="registers">寄存器：从 AX 到 RAX</h2>
+
+<p>CPU 不能每做一次运算都回内存取数。通用寄存器是 CPU 手边最快的工作台：操作数先放到这里，运算在这里完成，结果再写回这里。8086 有 8 个 16 位通用寄存器：AX、BX、CX、DX、SI、DI、BP、SP。前四个还能拆成高、低两个 8 位寄存器，例如 AX 分成 AH 和 AL。</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">8 位（低 / 高）</th><th scope="col">16 位</th><th scope="col">32 位</th><th scope="col">64 位</th><th scope="col">常见用途</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>AL</code> / <code>AH</code></td><td><code>AX</code></td><td><code>EAX</code></td><td><code>RAX</code></td><td>累加、乘除、返回值</td></tr>
+      <tr><td><code>BL</code> / <code>BH</code></td><td><code>BX</code></td><td><code>EBX</code></td><td><code>RBX</code></td><td>通用数据、临时保存</td></tr>
+      <tr><td><code>CL</code> / <code>CH</code></td><td><code>CX</code></td><td><code>ECX</code></td><td><code>RCX</code></td><td>计数、循环、字符串操作</td></tr>
+      <tr><td><code>DL</code> / <code>DH</code></td><td><code>DX</code></td><td><code>EDX</code></td><td><code>RDX</code></td><td>数据、乘除高位、I/O 端口</td></tr>
+      <tr><td>—</td><td><code>SP</code></td><td><code>ESP</code></td><td><code>RSP</code></td><td>栈顶指针</td></tr>
+      <tr><td>—</td><td><code>BP</code></td><td><code>EBP</code></td><td><code>RBP</code></td><td>栈帧基址指针</td></tr>
+      <tr><td>—</td><td><code>SI</code></td><td><code>ESI</code></td><td><code>RSI</code></td><td>源变址、字符串操作</td></tr>
+      <tr><td>—</td><td><code>DI</code></td><td><code>EDI</code></td><td><code>RDI</code></td><td>目的变址、字符串操作</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>这些并不是 8 套彼此独立的寄存器。以 RAX 为例：RAX 是完整的 64 位寄存器，EAX 是它的低 32 位，AX 是低 16 位，AL 是最低 8 位，AH 则是低 16 位中的高 8 位。BX、CX、DX 也有同样的层级。给 EAX 赋值会同时改变 RAX 的低 32 位，并把高 32 位清零；而写 AX 只改低 16 位。</p>
+
+<p>SI、DI、BP、SP 在 8086 上只能按 16 位使用；到了 80386 扩展成 ESI、EDI、EBP、ESP，x86-64 再扩展成 RSI、RDI、RBP、RSP。x86-64 另外增加了 R8–R15 这 8 个通用寄存器，所以长模式下共有 16 个通用寄存器。</p>
+
+<p>AH、BH、CH、DH 这些 8 位名字在 64 位模式下仍然兼容，但带 REX 前缀的指令不能再引用它们。写底层汇编时要留意这一点。至于“哪个寄存器专门做什么”，多数只是约定俗成的用法：AX 常用于累加和返回值，CX 常用于计数，RSI、RDI 常用于字符串操作，RSP 指向栈顶，RBP 常作栈帧基址。不同 ABI 对传参寄存器的约定也不一样，这些都不是硬件强制的分工。</p>
+
+<div class="callout">
+  <strong>长模式里的特殊寄存器</strong>
+  <p>RIP 指向下一条顺序指令，跳转、调用、返回和中断都会改变它；RFLAGS 记录算术逻辑结果和处理器状态；CR0、CR2、CR3、CR4 等控制寄存器与 MSR 只能由内核在特权级 0 访问。长模式下 CS、DS、ES、SS 的段基址被固定为 0，做 TLS 和每 CPU 数据时主要依靠 FS、GS 的基址。</p>
+</div>
+
+<h2 id="memory-and-endian">内存：字节编址与小端</h2>
+
+<p>字节是最小寻址单位，一个地址对应一个 8 位字节。x86 从 8086 开始一直使用<strong>小端序（little-endian）</strong>：低字节放在低地址，高字节放在高地址。</p>
+
+<p>例如在地址 2F424H 存放 7EH、在 2F425H 存放 1AH，那么从 2F424H 读一个 16 位字，得到的是 1A7EH，而不是 7E1AH；其中 7EH 在低地址，是低字节，1AH 在高地址，是高字节。这条规则对 8086 的 16 位数据、今天的 64 位数据以及跨边界访问都成立。</p>
+
+<p>至于地址从哪来，8086 用段值左移 4 位再加偏移，形成 20 位物理地址：</p>
+
+<pre><code class="language-text">物理地址 = (段寄存器值 &lt;&lt; 4) + 偏移
+PA = (SEG &lt;&lt; 4) + OFF</code></pre>
+
+<p>长模式不再这样拼地址。64 位模式下 CPU 看到的虚拟地址是 64 位宽，主流实现使用 48 位（4 级页表）或 57 位（5 级页表）有效位，并要求高位保持规范（canonical）符号扩展。页表把虚拟页映射到物理页框，常见页大小是 4 KiB，也支持 2 MiB 和 1 GiB 大页；CR3 指向页表根。</p>
+
+<p>因此，写内核时：C 里的指针是虚拟地址，不是物理地址；访问某个物理地址前必须先建立映射；页表本身也放在物理内存中，由内核管理。</p>
+
+<div class="callout callout--warn">
+  <strong>不要把段式翻译搬进 64 位内核</strong>
+  <p>段寄存器 CS、DS、ES、SS 在长模式下仍存在，但基址固定为 0；保留分段语义的只有 FS、GS。以为“段:偏移”还能像实模式那样参与地址运算，或者用段寄存器去隔离用户程序，都会把代码带偏。隔离与映射在长模式下主要交给页表。</p>
+</div>
+
+<h2 id="assembly">汇编：Intel 与 AT&amp;T</h2>
+
+<p>CPU 只认识机器码，汇编语言用助记符表达同样的动作，由<strong>汇编器（assembler）</strong>翻译。写内核时两种方言都很常见：NASM 使用 Intel 风格，GAS 默认使用 AT&amp;T 风格；GAS 也能通过 <code>.intel_syntax noprefix</code> 切到 Intel 风格。</p>
+
+<pre><code class="language-asm">.intel_syntax noprefix
+
+mov rax, 0x5A
+mov rcx, 0x27
+add rcx, rax</code></pre>
+
+<p>Intel 风格里，目的操作数在前、源操作数在后。因此 <code>add rcx, rax</code> 表示把 RAX 加到 RCX 上，结果写回 RCX，RAX 不变。<code>mov</code> 也更接近“复制”：右边的值写进左边，右边的值仍留在原处。</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th scope="col">动作</th><th scope="col">Intel 风格（本系列使用）</th><th scope="col">AT&amp;T 风格</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>把立即数放进 RAX</td><td><code>mov rax, 0x5A</code></td><td><code>mov $0x5a, %rax</code></td></tr>
+      <tr><td>把立即数放进 RCX</td><td><code>mov rcx, 0x27</code></td><td><code>mov $0x27, %rcx</code></td></tr>
+      <tr><td>RCX ← RCX + RAX</td><td><code>add rcx, rax</code></td><td><code>add %rax, %rcx</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="callout callout--warn">
+  <strong>结果写到哪里</strong>
+  <p>记住一条就够：<strong>Intel 语法：目的操作数在左；AT&amp;T 语法：目的操作数在右。</strong>执行 <code>add rcx, rax</code> 后，变化的是 RCX，RAX 不变；它在 AT&amp;T 语法里写作 <code>add %rax, %rcx</code>。</p>
+</div>
+
+<p>AT&amp;T 语法里，寄存器前要写 <code>%</code>，立即数前要写 <code>$</code>，源操作数在前、目的操作数在后。GAS 默认使用 AT&amp;T 语法，GCC 的内联汇编也默认是 AT&amp;T。GAS 的 Intel 模式与 NASM 都采用“目的在前”，但伪指令、内存操作数写法和段定义仍有差异；常量也常写成 NASM 的 <code>5Ah</code> 而不是 GAS Intel 模式的 <code>0x5A</code>。</p>
+
+<p>从汇编源码到执行，中间还要经过汇编器、链接器和加载器：源文件 → 目标文件中的机器码 → 链接器 → 可执行文件 → 装入内存 → CPU 按 RIP 取指执行。源文件里的 <code>mov</code> 和 <code>add</code> 不会直接出现在内存里，真正放进代码段的是机器码字节。</p>
+
+<h2 id="recap">带走这张地图</h2>
+
+<p>这一章没有教你写第一条内核指令，而是先厘清 x86 的地基。把下面几条记住，后面的页表、异常处理和引导代码就不会变成孤立的名词。</p>
+
+<ul>
+  <li><strong>谱系：</strong>8086 用 16 位寄存器和 20 位段式地址；x86-64 运行在长模式，使用 64 位寄存器与分页。</li>
+  <li><strong>宽度：</strong>x86 的 word 固定为 16 位，dword 为 32 位，qword 为 64 位。</li>
+  <li><strong>寄存器：</strong>RAX → EAX → AX → AL/AH 是同一寄存器的不同层级；长模式共有 16 个通用寄存器，R8–R15 是 64 位扩展新增的。</li>
+  <li><strong>字节序：</strong>小端；低字节在低地址，高字节在高地址。</li>
+  <li><strong>内存保护：</strong>长模式下 CS、DS、ES、SS 的基址固定为 0，分段不再是隔离手段；FS、GS 保留基址，页表负责映射与保护。</li>
+  <li><strong>汇编：</strong>Intel 目的操作数在左，AT&amp;T 目的操作数在右；两种方言都值得能读，但项目中要统一书写风格。</li>
+</ul>
+
+<p>接下来的工作，是从引导程序开始准备长模式所需的页表，搭建最小的执行环境，再进入 64 位 C 代码。有了这一章的地图，寄存器、页表和汇编就不会再是三个互不相干的词。</p>
+        </div>
+        
+        <nav class="chapter-pager" aria-label="系列章节导航">
+    <a class="pager-card pager-card--prev" href="/series/x86-64-kernel/"><span class="pager-card__label"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg> 系列目录</span><strong>从零手写64位X86操作系统内核</strong></a>
+    <a class="pager-card pager-card--next" href="/series/x86-64-kernel/"><span class="pager-card__label">回到系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></span><strong>从零手写64位X86操作系统内核</strong></a>
+  </nav>
+        <footer class="article-foot">
+          <div class="end-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="article-foot__row">
+            <div class="article-tags"><a class="tag tag--article" href="/tags/x86/">#x86</a><a class="tag tag--article" href="/tags/x86-64/">#x86-64</a><a class="tag tag--article" href="/tags/operating-system/">#操作系统</a><a class="tag tag--article" href="/tags/kernel/">#内核</a><a class="tag tag--article" href="/tags/assembly/">#汇编</a></div>
+            <a class="text-link article-return" href="/series/x86-64-kernel/">返回系列 <svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15"></path><path d="m13 6 6 6-6 6"></path></svg></a>
+          </div>
+          <p class="article-colophon">写于 2026.12.15。文中内容仅代表个人当时的理解。</p>
+        </footer>
+      </article>
+      <aside class="article-rail" aria-label="系列目录与本页目录">
+        <div class="rail-series">
+    <p class="rail-label">系列</p>
+    <h2 class="rail-series__title"><a href="/series/x86-64-kernel/">从零手写64位X86操作系统内核</a></h2>
+    <div class="rail-series__progress">
+      <span>第 1 / 1 章</span>
+      <span>100%</span>
+    </div>
+    <div class="rail-bar" aria-hidden="true"><span style="width:100%"></span></div>
+    <ol class="rail-chapters">
+      <li class="rail-chapters__group"><span>架构基础</span></li><li class="is-current">
+          <a href="/posts/x86-8086-basics.html" aria-current="page">
+            <span class="rail-chapters__num">01</span>
+            <span class="rail-chapters__title">x86-64 地基：从 8086 到长模式</span>
+            
+          </a>
+        </li>
+    </ol>
+    
+    <nav class="toc toc--rail" aria-label="本文目录">
+  <p class="rail-label">本文目录</p>
+  <ol>
+    <li class="toc__item toc__item--h2"><a href="#from-8086-to-x86-64" data-toc-link>从 8086 到 x86-64</a></li><li class="toc__item toc__item--h2"><a href="#data-widths" data-toc-link>位、字节、字与四字</a></li><li class="toc__item toc__item--h2"><a href="#registers" data-toc-link>寄存器：从 AX 到 RAX</a></li><li class="toc__item toc__item--h2"><a href="#memory-and-endian" data-toc-link>内存：字节编址与小端</a></li><li class="toc__item toc__item--h2"><a href="#assembly" data-toc-link>汇编：Intel 与 AT&amp;T</a></li><li class="toc__item toc__item--h2"><a href="#recap" data-toc-link>带走这张地图</a></li>
+  </ol>
+</nav>
+  </div>
+      </aside>
+    </div>
+  </div>
+  </main>
+  <footer class="site-footer">
+  <div class="shell">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="程序员班吉 首页">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span class="brand-copy"><strong>程序员班吉</strong><small>BENGGEE</small></span>
+        </a>
+        <p>我懂你的温柔，你不懂我的二进制。</p>
+      </div>
+      <nav class="footer-nav" aria-label="页脚导航">
+        <a href="/">首页</a><a href="/notes/">笔记</a><a href="/series/">系列</a><a href="/archive.html">归档</a><a href="/about.html">关于</a>
+      </nav>
+      <div class="footer-links">
+        <a href="/feed.xml"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"></path><path d="M4 4a16 16 0 0 1 16 16"></path><circle cx="5" cy="19" r="1" fill="currentColor" stroke="none"></circle></svg><span>RSS</span></a>
+        
+        <a href="https://github.com/benggee" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1.1-.3-3.5 1.3a12.2 12.2 0 0 0-6.4 0C6.3 2.9 5.2 3.2 5.2 3.2a4.4 4.4 0 0 0-.1 3.3A4.7 4.7 0 0 0 3.8 9.8c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22"></path></svg><span>GitHub</span></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2020–2026 班吉 · 程序员班吉</span>
+      <span>我懂你的温柔，你不懂我的二进制。</span>
+      <span class="footer-colophon">静态生成 · 无跟踪 · 无 Cookie</span>
+    </div>
+    <div class="footer-legal"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鄂ICP备20001545号-2</a><span class="legal-sep" aria-hidden="true">·</span><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=51010602001781" target="_blank" rel="noopener noreferrer">川公网安备 51010602001781号</a></div>
+  </div>
+</footer>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title">
+  <div class="search-box">
+    <div class="search-top">
+      <span class="search-leading"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <label class="sr-only" for="search-input" id="search-title">搜索文章</label>
+      <input id="search-input" type="search" name="q" placeholder="搜索标题、标签或正文…" autocomplete="off" spellcheck="false" />
+      <button class="search-close" type="button" data-search-close aria-label="关闭搜索"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+    </div>
+    <div class="search-status-row">
+      <span class="search-status" id="search-status" aria-live="polite">输入关键词开始搜索</span>
+      <span class="search-keys"><kbd>↑</kbd><kbd>↓</kbd> 选择 <kbd>Enter</kbd> 打开 <kbd>Esc</kbd> 关闭</span>
+    </div>
+    <ul class="search-results" id="search-results" aria-label="搜索结果"></ul>
+    <div class="search-empty" id="search-empty" hidden>
+      <span class="search-empty-mark"><svg class="icon" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.5 4.5"></path></svg></span>
+      <p>没有找到相关文章。换一个词试试，或者去<a href="/archive.html" data-search-archive>归档</a>里翻翻。</p>
+    </div>
+    <div class="search-foot">
+      <span>只索引公开文章，受限内容不会出现在这里。</span>
+      <span class="search-brand">BENGGEE</span>
+    </div>
+  </div>
+</dialog>
+  <script src="/assets/js/main.js" defer></script>
+</body>
+</html>

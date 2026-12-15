@@ -52,5 +52,10 @@
   "认知": "cognition",
   "书单": "books",
   "配置管理": "config-management",
-  "go-zero": "gozero"
+  "go-zero": "gozero",
+  "x86": "x86",
+  "x86-64": "x86-64",
+  "操作系统": "operating-system",
+  "内核": "kernel",
+  "汇编": "assembly"
 }

@@ -1,0 +1,62 @@
+<svg width="900" height="440" viewBox="0 0 900 440" role="img" aria-label="字节、字和双字的位宽关系" xmlns="http://www.w3.org/2000/svg">
+          <title id="fig2-title">字节、字和双字的位宽关系</title>
+          <desc id="fig2-desc">一行展示一个 8 位字节的 8 个二进制位；一行展示 16 位的字，由高字节和低字节组成；一行展示 32 位的双字，由高字和低字组成。</desc>
+          <defs>
+            <marker id="fig2-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#64717d"/></marker>
+          </defs>
+          <rect width="900" height="440" fill="#ffffff"/>
+
+          <!-- 列说明 -->
+          <!-- 字节 -->
+          <text x="20" y="77" font-size="22" font-weight="700" fill="#6e3927">字节</text>
+          <text x="20" y="99" font-size="14" fill="#9a7564">Byte · 8 位</text>
+          <g>
+            <rect x="190" y="44" width="43.75" height="58" fill="#fbe4d8" stroke="#dca68f"/>
+            <rect x="233.75" y="44" width="43.75" height="58" fill="#fdf0e8" stroke="#dca68f"/>
+            <rect x="277.5" y="44" width="43.75" height="58" fill="#fbe4d8" stroke="#dca68f"/>
+            <rect x="321.25" y="44" width="43.75" height="58" fill="#fbe4d8" stroke="#dca68f"/>
+            <rect x="365" y="44" width="43.75" height="58" fill="#fdf0e8" stroke="#dca68f"/>
+            <rect x="408.75" y="44" width="43.75" height="58" fill="#fbe4d8" stroke="#dca68f"/>
+            <rect x="452.5" y="44" width="43.75" height="58" fill="#fbe4d8" stroke="#dca68f"/>
+            <rect x="496.25" y="44" width="43.75" height="58" fill="#fdf0e8" stroke="#dca68f"/>
+            <text x="211.9" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#6e3927">1</text>
+            <text x="255.6" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#6e3927">0</text>
+            <text x="299.4" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#6e3927">1</text>
+            <text x="343.1" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#6e3927">1</text>
+            <text x="386.9" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#6e3927">0</text>
+            <text x="430.6" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#6e3927">1</text>
+            <text x="474.4" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#6e3927">1</text>
+            <text x="518.1" y="82" text-anchor="middle" font-size="22" font-weight="700" fill="#6e3927">0</text>
+          </g>
+          <text x="211.9" y="36" text-anchor="middle" font-size="14" fill="#8c6a59">7</text>
+          <text x="255.6" y="36" text-anchor="middle" font-size="14" fill="#8c6a59">6</text>
+          <text x="299.4" y="36" text-anchor="middle" font-size="14" fill="#8c6a59">5</text>
+          <text x="343.1" y="36" text-anchor="middle" font-size="14" fill="#8c6a59">4</text>
+          <text x="386.9" y="36" text-anchor="middle" font-size="14" fill="#8c6a59">3</text>
+          <text x="430.6" y="36" text-anchor="middle" font-size="14" fill="#8c6a59">2</text>
+          <text x="474.4" y="36" text-anchor="middle" font-size="14" fill="#8c6a59">1</text>
+          <text x="518.1" y="36" text-anchor="middle" font-size="14" fill="#8c6a59">0</text>
+
+          <!-- 字 -->
+          <text x="20" y="224" font-size="22" font-weight="700" fill="#0f5d63">字</text>
+          <text x="20" y="246" font-size="14" fill="#568085">Word · 16 位</text>
+          <rect x="190" y="190" width="350" height="58" fill="#dff0ed" stroke="#8ebfb9"/>
+          <rect x="540" y="190" width="350" height="58" fill="#f2f8f6" stroke="#8ebfb9"/>
+          <text x="365" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#0c545a">高字节</text>
+          <text x="715" y="226" text-anchor="middle" font-size="20" font-weight="700" fill="#0c545a">低字节</text>
+          <text x="365" y="180" text-anchor="middle" font-size="14" fill="#4f777b">位 15–8</text>
+          <text x="715" y="180" text-anchor="middle" font-size="14" fill="#4f777b">位 7–0</text>
+
+          <!-- 双字 -->
+          <text x="20" y="368" font-size="22" font-weight="700" fill="#4c3f80">双字</text>
+          <text x="20" y="390" font-size="14" fill="#8073ac">Double word · 32 位</text>
+          <rect x="190" y="334" width="350" height="58" fill="#ebe6f6" stroke="#b3a5d5"/>
+          <rect x="540" y="334" width="350" height="58" fill="#f5f2fb" stroke="#b3a5d5"/>
+          <text x="365" y="370" text-anchor="middle" font-size="20" font-weight="700" fill="#433676">高字</text>
+          <text x="715" y="370" text-anchor="middle" font-size="20" font-weight="700" fill="#433676">低字</text>
+          <text x="365" y="324" text-anchor="middle" font-size="14" fill="#6b5f94">位 31–16</text>
+          <text x="715" y="324" text-anchor="middle" font-size="14" fill="#6b5f94">位 15–0</text>
+
+          <line x1="20" y1="418" x2="880" y2="418" stroke="#e8e0d3"/>
+          <text x="20" y="436" font-size="13.5" fill="#6f7781">位号从右往左递增：第 0 位是最低位；双字的第 31 位是最高位。</text>
+        </svg>
